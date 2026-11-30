@@ -47,10 +47,10 @@ export default function TeamAnalyticsCharts({ team }) {
   };
 
   const taskStatusData = [
-    { name: 'To Do', value: statusCounts.TODO, color: '#94a3b8' },
-    { name: 'In Progress', value: statusCounts.IN_PROGRESS, color: '#4338ca' },
-    { name: 'In Review', value: statusCounts.IN_REVIEW, color: '#0284c7' },
-    { name: 'Completed', value: statusCounts.COMPLETED, color: '#059669' },
+    { name: 'To Do', value: statusCounts.TODO, color: '#78716c' },
+    { name: 'In Progress', value: statusCounts.IN_PROGRESS, color: '#c25e38' },
+    { name: 'In Review', value: statusCounts.IN_REVIEW, color: '#d97706' },
+    { name: 'Completed', value: statusCounts.COMPLETED, color: '#0f766e' },
   ].filter(d => d.value > 0);
 
   // 3. Contribution Event Distribution Data

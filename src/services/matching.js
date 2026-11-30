@@ -649,3 +649,345 @@ export function generateTeamRecommendations(project, candidatePool = [], options
     .sort((a, b) => b.overallScore - a.overallScore)
     .slice(0, maxTeamsToReturn);
 }
+
+/**
+ * Helper to safely parse JSON-encoded arrays or comma-separated lists
+ */
+function parseStringList(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw.map(s => String(s).trim()).filter(Boolean);
+  if (typeof raw === 'string') {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.map(s => String(s).trim()).filter(Boolean);
+    } catch {
+      return raw.split(',').map(s => s.trim()).filter(Boolean);
+    }
+  }
+  return [];
+}
+
+/**
+ * Weighted Semantic Skill Affinity Graph
+ * Models domain transferability across adjacent technologies (0.70 - 0.90)
+ */
+const SKILL_AFFINITY_GRAPH = {
+  'next.js': { 'react': 0.88, 'typescript': 0.82, 'javascript': 0.78, 'node.js': 0.72 },
+  'react': { 'next.js': 0.88, 'typescript': 0.80, 'javascript': 0.82, 'tailwind css': 0.70 },
+  'typescript': { 'javascript': 0.90, 'react': 0.78, 'next.js': 0.78, 'node.js': 0.76 },
+  'javascript': { 'typescript': 0.85, 'react': 0.78, 'node.js': 0.78, 'next.js': 0.75 },
+  'node.js': { 'express': 0.88, 'typescript': 0.76, 'javascript': 0.78, 'next.js': 0.72, 'fastapi': 0.70 },
+  'postgresql': { 'sql': 0.88, 'prisma': 0.84, 'supabase': 0.86, 'mongodb': 0.72 },
+  'supabase': { 'postgresql': 0.88, 'sql': 0.80, 'next.js': 0.72 },
+  'mongodb': { 'postgresql': 0.72, 'node.js': 0.75 },
+  'python': { 'pytorch': 0.82, 'tensorflow': 0.82, 'fastapi': 0.84, 'machine learning': 0.80, 'pandas': 0.82 },
+  'pytorch': { 'tensorflow': 0.84, 'python': 0.82, 'machine learning': 0.86, 'deep learning': 0.88 },
+  'tensorflow': { 'pytorch': 0.84, 'python': 0.82, 'machine learning': 0.86 },
+  'fastapi': { 'python': 0.84, 'node.js': 0.72, 'docker': 0.70 },
+  'docker': { 'kubernetes': 0.85, 'devops': 0.84, 'ci/cd': 0.80, 'aws': 0.74 },
+  'kubernetes': { 'docker': 0.86, 'devops': 0.85, 'aws': 0.78 },
+  'aws': { 'docker': 0.75, 'devops': 0.80, 'postgresql': 0.70 },
+  'figma': { 'ui/ux design': 0.90, 'tailwind css': 0.72, 'react': 0.68 },
+  'ui/ux design': { 'figma': 0.90, 'tailwind css': 0.75, 'react': 0.68 },
+  'solidity': { 'web3': 0.88, 'typescript': 0.70, 'node.js': 0.68 },
+};
+
+/**
+ * Extract implicit technical & domain requirements from project text
+ */
+function extractProjectContextSkills(project, explicitMap) {
+  const corpus = `${project.title || ''} ${project.category || ''} ${project.description || ''}`.toLowerCase();
+  const knownTokens = Object.keys(SKILL_AFFINITY_GRAPH);
+  const implicitSkills = new Set();
+
+  for (const skill of knownTokens) {
+    if (!explicitMap.has(skill) && corpus.includes(skill.replace('.js', ''))) {
+      implicitSkills.add(skill);
+    }
+  }
+
+  if (corpus.includes('web') || corpus.includes('fullstack') || corpus.includes('full-stack')) {
+    ['react', 'next.js', 'node.js', 'postgresql', 'typescript'].forEach(s => {
+      if (!explicitMap.has(s)) implicitSkills.add(s);
+    });
+  }
+  if (corpus.includes('ai') || corpus.includes('ml') || corpus.includes('neural') || corpus.includes('predictive')) {
+    ['python', 'pytorch', 'fastapi', 'tensorflow'].forEach(s => {
+      if (!explicitMap.has(s)) implicitSkills.add(s);
+    });
+  }
+  return implicitSkills;
+}
+
+/**
+ * Rank and explain individual candidate contributors for a specific project.
+ * Senior AI Multi-Factor Model:
+ *  - Direct + Semantic Transferable Skill Fit (42%)
+ *  - Availability & Schedule Commitment (22%)
+ *  - Role Alignment (14%)
+ *  - Domain & Interest Alignment (12%)
+ *  - Workload Headroom & Burnout Prevention (10%)
+ */
+export function rankIndividualContributors(project, candidatePool = [], weights = DEFAULT_WEIGHTS) {
+  const reqs = project.requirements || [];
+  const reqSkillMap = new Map();
+  const targetRoles = new Set();
+
+  reqs.forEach(r => {
+    const name = (r.skill?.name || r.skillName || '').toLowerCase().trim();
+    if (name) {
+      reqSkillMap.set(name, {
+        displayName: r.skill?.name || r.skillName || name,
+        minProficiency: r.minProficiency || 2,
+        isRequired: r.isRequired !== false,
+        roleName: r.roleName || 'Engineer',
+      });
+    }
+    if (r.roleName) targetRoles.add(r.roleName.toLowerCase());
+  });
+
+  const implicitContextSkills = extractProjectContextSkills(project, reqSkillMap);
+  const projectCorpus = `${project.title || ''} ${project.category || ''} ${project.description || ''}`.toLowerCase();
+  const weeklyMeetingTarget = project.weeklyMeetingHours || 4;
+  const projectWeeklyHoursPerMember = ((project.workloadHours || 60) / 10) / Math.max(1, project.expectedTeamSize || 4);
+
+  return candidatePool.map(student => {
+    const userSkills = student.userSkills || [];
+    const profile = student.studentProfile || {};
+
+    // Normalize candidate's actual owned skills map
+    const ownedMap = new Map();
+    const ownedSkills = userSkills
+      .map(us => {
+        const displayName = us.skill?.name || us.skillName || '';
+        const clean = displayName.toLowerCase().trim();
+        const level = Number(us.proficiencyLevel || 1);
+        if (clean) {
+          ownedMap.set(clean, { name: displayName, level, verified: Boolean(us.verified) });
+        }
+        return {
+          name: displayName,
+          level,
+          verified: Boolean(us.verified),
+          isMatched: false,
+        };
+      })
+      .filter(s => s.name);
+
+    const matchedSkills = [];
+    const matchedNamesLower = new Set();
+    let skillScoreSum = 0;
+    let totalReqWeight = 0;
+
+    // 1. Evaluate Direct & Semantic Matches against explicit requirements
+    reqSkillMap.forEach((reqInfo, reqSkillLower) => {
+      const weight = reqInfo.isRequired ? 3.0 : 1.5;
+      totalReqWeight += weight;
+
+      const direct = ownedMap.get(reqSkillLower);
+      if (direct) {
+        // Concave diminishing returns curve above threshold (senior AI reward shaping)
+        const ratio = Math.min(1.15, Math.pow(direct.level / Math.max(1, reqInfo.minProficiency), 0.85));
+        skillScoreSum += weight * ratio;
+        matchedNamesLower.add(reqSkillLower);
+        matchedSkills.push({
+          name: direct.name,
+          level: direct.level,
+          requiredLevel: reqInfo.minProficiency,
+          isExceeding: direct.level >= reqInfo.minProficiency,
+          matchType: 'DIRECT',
+          role: reqInfo.roleName,
+        });
+      } else {
+        // Check Semantic Skill Affinity Graph for transferable skill
+        const neighbors = SKILL_AFFINITY_GRAPH[reqSkillLower] || {};
+        let bestTransfer = null;
+        let bestWeight = 0;
+
+        for (const [ownedLower, ownedObj] of ownedMap.entries()) {
+          const affinity = neighbors[ownedLower] || (SKILL_AFFINITY_GRAPH[ownedLower]?.[reqSkillLower] || 0);
+          if (affinity > bestWeight) {
+            bestWeight = affinity;
+            bestTransfer = ownedObj;
+          }
+        }
+
+        if (bestTransfer && bestWeight >= 0.7) {
+          const effectiveRatio = Math.min(0.92, (bestTransfer.level / Math.max(1, reqInfo.minProficiency)) * bestWeight);
+          skillScoreSum += weight * effectiveRatio;
+          const transferLower = bestTransfer.name.toLowerCase().trim();
+          if (!matchedNamesLower.has(transferLower)) {
+            matchedNamesLower.add(transferLower);
+            matchedSkills.push({
+              name: bestTransfer.name,
+              level: bestTransfer.level,
+              requiredLevel: reqInfo.minProficiency,
+              isExceeding: false,
+              matchType: 'SEMANTIC',
+              relatedTo: reqInfo.displayName,
+              affinityPct: Math.round(bestWeight * 100),
+              role: reqInfo.roleName,
+            });
+          }
+        }
+      }
+    });
+
+    // 2. Also match candidate's skills that align with implicit project stack context
+    implicitContextSkills.forEach(ctxLower => {
+      const owned = ownedMap.get(ctxLower);
+      if (owned && !matchedNamesLower.has(ctxLower)) {
+        matchedNamesLower.add(ctxLower);
+        matchedSkills.push({
+          name: owned.name,
+          level: owned.level,
+          requiredLevel: 3,
+          isExceeding: owned.level >= 3,
+          matchType: 'CONTEXT',
+          role: 'Contributor',
+        });
+      }
+    });
+
+    // Mark matched flag on ownedSkills and sort (matched first, then proficiency desc)
+    ownedSkills.forEach(s => {
+      if (matchedNamesLower.has(s.name.toLowerCase().trim())) {
+        s.isMatched = true;
+      }
+    });
+    ownedSkills.sort((a, b) => (b.isMatched ? 1 : 0) - (a.isMatched ? 1 : 0) || b.level - a.level);
+
+    // Base skill score (0 - 100)
+    let skillScore = 0;
+    if (totalReqWeight > 0) {
+      skillScore = (skillScoreSum / totalReqWeight) * 100;
+    } else {
+      // If project has no explicit requirements, reward stack context matches & skill depth
+      const avgProf = ownedSkills.length > 0
+        ? ownedSkills.reduce((s, sk) => s + sk.level, 0) / ownedSkills.length
+        : 0;
+      skillScore = Math.min(95, (matchedSkills.length * 18) + (avgProf * 8));
+    }
+
+    // Stack breadth bonus (up to +10 pts for additional complementary skills)
+    const complementary = ownedSkills.filter(s => !matchedNamesLower.has(s.name.toLowerCase().trim()));
+    if (complementary.length > 0 && ownedSkills.length > 0) {
+      skillScore = Math.min(100, skillScore + Math.min(10, complementary.length * 2.5));
+    }
+    skillScore = Math.round(Math.max(0, Math.min(100, skillScore)));
+
+    // 3. Availability & Schedule Score (22%)
+    const weeklyHours = Number(profile.weeklyAvailabilityHours || 15);
+    const slotCount = (student.availabilitySlots || []).length;
+    const commitmentRatio = Math.min(1, weeklyHours / Math.max(12, weeklyMeetingTarget * 3.5));
+    const slotConfidence = slotCount >= 3 ? 1.0 : slotCount >= 1 ? 0.90 : 0.72;
+    const availabilityScore = Math.round(Math.max(25, Math.min(100, commitmentRatio * 100 * slotConfidence)));
+
+    // 4. Role Fit Score (14%)
+    const preferredRoles = parseStringList(profile.preferredRoles);
+    let roleMatchCount = 0;
+    let matchedRoleLabel = preferredRoles[0] || 'Contributor';
+    preferredRoles.forEach(pr => {
+      const prLower = pr.toLowerCase();
+      const hitsTarget = Array.from(targetRoles).some(tr =>
+        tr.includes(prLower) || prLower.includes(tr) ||
+        (prLower.includes('full-stack') && (tr.includes('frontend') || tr.includes('backend'))) ||
+        (prLower.includes('developer') && (tr.includes('engineer') || tr.includes('lead')))
+      );
+      if (hitsTarget || targetRoles.size === 0) {
+        roleMatchCount++;
+        matchedRoleLabel = pr;
+      }
+    });
+    const roleScore = preferredRoles.length === 0
+      ? 60
+      : roleMatchCount > 0 ? 94 : 68;
+
+    // 5. Domain & Interest Alignment Score (12%) — properly parses JSON interests!
+    const interests = parseStringList(profile.interests);
+    const matchedInterestLabels = interests.filter(i => {
+      const clean = i.toLowerCase();
+      return projectCorpus.includes(clean) ||
+        (clean.includes('web') && projectCorpus.includes('next')) ||
+        (clean.includes('ai') && (projectCorpus.includes('intelligent') || projectCorpus.includes('ml') || projectCorpus.includes('predictive'))) ||
+        (clean.includes('full') && projectCorpus.includes('platform'));
+    });
+    const interestScore = interests.length === 0
+      ? 62
+      : Math.round(Math.min(100, 62 + (matchedInterestLabels.length / Math.max(1, interests.length)) * 38));
+
+    // 6. Workload Headroom Score (10%) — uses real workloadCapacity & commitments
+    const capacity = Number(profile.workloadCapacity || 20);
+    const effectiveHeadroom = Math.min(capacity, weeklyHours);
+    const hasHeavyLoad = (profile.currentCommitments || '').toLowerCase().includes('heavy');
+    let workloadScore = effectiveHeadroom >= projectWeeklyHoursPerMember * 1.4
+      ? 96
+      : effectiveHeadroom >= projectWeeklyHoursPerMember
+        ? 82
+        : 58;
+    if (hasHeavyLoad) workloadScore = Math.max(45, workloadScore - 15);
+
+    // Weighted Multi-Factor Score (Calibrated 35-99)
+    const rawFit =
+      (0.42 * skillScore) +
+      (0.22 * availabilityScore) +
+      (0.14 * roleScore) +
+      (0.12 * interestScore) +
+      (0.10 * workloadScore);
+    const matchFitScore = Math.min(99, Math.max(35, Math.round(rawFit)));
+
+    // Sort matchedSkills: DIRECT first, then SEMANTIC, then CONTEXT, sorted by level desc
+    const matchOrder = { DIRECT: 3, CONTEXT: 2, SEMANTIC: 1 };
+    matchedSkills.sort((a, b) => (matchOrder[b.matchType] || 0) - (matchOrder[a.matchType] || 0) || b.level - a.level);
+
+    // Explainable AI Reasoning
+    const strengths = [];
+    const directMatches = matchedSkills.filter(m => m.matchType === 'DIRECT');
+    const semanticMatches = matchedSkills.filter(m => m.matchType === 'SEMANTIC');
+
+    if (directMatches.length > 0) {
+      const top = directMatches[0];
+      strengths.push(`Direct match in ${top.name} (Lvl ${top.level}/5${top.isExceeding ? ', exceeds threshold' : ''})`);
+    } else if (semanticMatches.length > 0) {
+      const top = semanticMatches[0];
+      strengths.push(`${top.affinityPct}% transferable affinity: ${top.name} (Lvl ${top.level}/5) → ${top.relatedTo}`);
+    } else if (ownedSkills.length > 0) {
+      const topOwned = ownedSkills[0];
+      strengths.push(`Verified profile skill in ${topOwned.name} (Lvl ${topOwned.level}/5)`);
+    }
+
+    if (weeklyHours >= 15) {
+      strengths.push(`${weeklyHours} hrs/wk capacity aligns with ${weeklyMeetingTarget}h/wk team sync`);
+    }
+    if (matchedInterestLabels.length > 0) {
+      strengths.push(`Domain interest in ${matchedInterestLabels.slice(0, 2).join(' & ')}`);
+    } else if (roleMatchCount > 0) {
+      strengths.push(`Preferred role fit: ${matchedRoleLabel}`);
+    }
+
+    return {
+      id: student.id,
+      name: student.name,
+      email: student.email,
+      avatarUrl: student.avatarUrl || student.studentProfile?.avatarUrl,
+      department: profile.department || 'Computer Science',
+      academicYear: profile.academicYear || 3,
+      weeklyHours,
+      matchFitScore,
+      scoreBreakdown: {
+        skillScore,
+        availabilityScore,
+        roleScore,
+        interestScore,
+        workloadScore,
+      },
+      matchedSkills,
+      ownedSkills,
+      complementarySkills: complementary.slice(0, 4),
+      strengths,
+      bio: profile.bio,
+      studentProfile: profile,
+      userSkills: student.userSkills,
+    };
+  }).sort((a, b) => b.matchFitScore - a.matchFitScore || (b.matchedSkills.length - a.matchedSkills.length));
+}

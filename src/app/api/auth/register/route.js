@@ -60,6 +60,11 @@ export async function POST(request) {
     }, { status: 201 });
   } catch (error) {
     console.error('Registration error:', error);
-    return NextResponse.json({ error: error.message || 'Registration failed' }, { status: 400 });
+    const msg = error.message || 'Registration failed';
+    const isConflict = msg.toLowerCase().includes('already exists');
+    return NextResponse.json(
+      { error: isConflict ? 'An account with this email already exists. Please sign in instead.' : msg },
+      { status: isConflict ? 409 : 400 }
+    );
   }
 }

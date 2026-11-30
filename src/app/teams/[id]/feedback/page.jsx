@@ -15,6 +15,7 @@ import {
   User,
   Star,
 } from 'lucide-react';
+import UserAvatar from '@/components/common/UserAvatar';
 
 export default function TeamFeedbackPage({ params }) {
   const unwrappedParams = use(params);
@@ -312,8 +313,9 @@ export default function TeamFeedbackPage({ params }) {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <div style={{ fontSize: '0.85rem', fontWeight: '600' }}>
-                        To: {fb.toUser?.name || 'Teammate'}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: '600' }}>
+                        <UserAvatar user={fb.toUser} name={fb.toUser?.name || 'Teammate'} size={24} />
+                        <span>To: {fb.toUser?.name || 'Teammate'}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '2px', color: '#f59e0b' }}>
                         {Array.from({ length: fb.rating || 5 }).map((_, i) => (

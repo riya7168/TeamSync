@@ -17,6 +17,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { DEFAULT_WEIGHTS, evaluateTeamMatch } from '@/services/matching';
+import UserAvatar from '@/components/common/UserAvatar';
 
 export default function WhatIfSimulator({ project, initialCandidates = [] }) {
   const [weights, setWeights] = useState({
@@ -372,11 +373,7 @@ export default function WhatIfSimulator({ project, initialCandidates = [] }) {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <img
-                      src={member.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}
-                      alt={member.name}
-                      style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover' }}
-                    />
+                    <UserAvatar user={member} size={36} />
                     <div>
                       <div style={{ fontWeight: '600', fontSize: '0.875rem' }}>{member.name}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -420,11 +417,7 @@ export default function WhatIfSimulator({ project, initialCandidates = [] }) {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <img
-                      src={candidate.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}
-                      alt={candidate.name}
-                      style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover' }}
-                    />
+                    <UserAvatar user={candidate} size={30} />
                     <div>
                       <div style={{ fontWeight: '600', fontSize: '0.825rem' }}>{candidate.name}</div>
                       <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>

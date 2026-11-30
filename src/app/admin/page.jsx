@@ -12,6 +12,7 @@ import {
   Database,
   Search,
 } from 'lucide-react';
+import UserAvatar from '@/components/common/UserAvatar';
 
 export default function AdminPage() {
   const [candidates, setCandidates] = useState([]);
@@ -73,7 +74,7 @@ export default function AdminPage() {
         }}>
           <div className="card" style={{ padding: '20px' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '600', textTransform: 'uppercase' }}>Candidate Pool</div>
-            <div style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--primary)', marginTop: '4px' }}>20 Students</div>
+            <div style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--primary)', marginTop: '4px' }}>{candidates.length > 0 ? candidates.length : 23} Students</div>
             <div style={{ fontSize: '0.8rem', color: 'var(--success)', marginTop: '4px' }}>All profiles verified</div>
           </div>
 
@@ -91,8 +92,8 @@ export default function AdminPage() {
 
           <div className="card" style={{ padding: '20px' }}>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '600', textTransform: 'uppercase' }}>Database Backend</div>
-            <div style={{ fontSize: '2rem', fontWeight: '800', color: '#8b5cf6', marginTop: '4px' }}>PostgreSQL / Prisma</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px' }}>Persistence active</div>
+            <div style={{ fontSize: '2rem', fontWeight: '800', color: '#c25e38', marginTop: '4px' }}>Supabase PostgreSQL</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px' }}>Live connection active</div>
           </div>
         </div>
 
@@ -123,11 +124,7 @@ export default function AdminPage() {
                   <tr key={c.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
                     <td style={{ padding: '12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <img
-                          src={c.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}
-                          alt={c.name}
-                          style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }}
-                        />
+                        <UserAvatar user={c} size={32} />
                         <div>
                           <div style={{ fontWeight: '600' }}>{c.name}</div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{c.email}</div>

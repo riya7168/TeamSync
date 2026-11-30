@@ -79,6 +79,7 @@ model User {
   receivedInvitations  TeamInvitation[]     @relation("InvitationRecipient")
   auditLogs            AuditLog[]
   notifications        Notification[]
+  joinRequests         TeamJoinRequest[]    @relation("UserJoinRequests")
 }
 
 model StudentProfile {
@@ -177,6 +178,7 @@ model Team {
   events      ContributionEvent[]
   peerReviews PeerFeedback[]
   disputes    ContributionDispute[]
+  joinRequests TeamJoinRequest[]
 }
 
 model TeamMembership {
@@ -334,7 +336,23 @@ model Notification {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   title     String
   message   String
+  type      String   @default("GENERAL") // JOIN_REQUEST, JOIN_APPROVED, JOIN_REJECTED, GENERAL
   link      String?
+  data      String?  // JSON stringified metadata (e.g. requester info, requestId)
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model TeamJoinRequest {
+  id         String   @id @default(cuid())
+  teamId     String
+  team       Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation("UserJoinRequests", fields: [userId], references: [id], onDelete: Cascade)
+  status     String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  message    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([teamId, userId])
 }

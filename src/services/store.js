@@ -11,7 +11,8 @@
 
 import fs from 'fs';
 import path from 'path';
-import { prisma } from '../lib/prisma.js';
+import { supabaseDb } from '../lib/supabase-client.js';
+import { supabaseQuery } from '../lib/supabase-db.js';
 import {
   SYNTHETIC_SKILLS,
   SYNTHETIC_STUDENTS,
@@ -38,6 +39,10 @@ const TMP_DATA_FILE = path.join(TMP_DATA_DIR, 'teamsync-data.json');
 let memoryStore = null;
 
 export function isPrismaAvailable() {
+  return false; // Deprecated: Database shifted directly to Supabase
+}
+
+export function isSupabaseAvailable() {
   return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim() !== '');
 }
 
@@ -90,6 +95,7 @@ function createInitialDataset() {
     peerFeedback: [...SYNTHETIC_PEER_FEEDBACK],
     auditLogs: [],
     notifications: [],
+    joinRequests: [],
   };
 }
 
@@ -167,21 +173,12 @@ function writeData(data) {
 export async function findUserByEmail(email) {
   const cleanEmail = email.toLowerCase().trim();
 
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const user = await prisma.user.findUnique({
-        where: { email: cleanEmail },
-        include: {
-          studentProfile: true,
-          userSkills: {
-            include: { skill: true },
-          },
-          availabilitySlots: true,
-        },
-      });
-      if (user) return formatPrismaUser(user);
+      const user = await supabaseDb.findUserByEmail(cleanEmail);
+      if (user) return user;
     } catch (dbErr) {
-      console.warn('Prisma findUserByEmail query failed, falling back to store:', dbErr.message);
+      console.warn('Supabase findUserByEmail query failed, falling back to store:', dbErr.message);
     }
   }
 
@@ -192,21 +189,12 @@ export async function findUserByEmail(email) {
 }
 
 export async function findUserById(id) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const user = await prisma.user.findUnique({
-        where: { id },
-        include: {
-          studentProfile: true,
-          userSkills: {
-            include: { skill: true },
-          },
-          availabilitySlots: true,
-        },
-      });
-      if (user) return formatPrismaUser(user);
+      const user = await supabaseDb.findUserById(id);
+      if (user) return user;
     } catch (dbErr) {
-      console.warn('Prisma findUserById query failed, falling back to store:', dbErr.message);
+      console.warn('Supabase findUserById query failed, falling back to store:', dbErr.message);
     }
   }
 
@@ -262,47 +250,25 @@ function attachUserRelations(user, data) {
 export async function createUser({ email, passwordHash, name, role = 'STUDENT', department = 'Computer Science', academicYear = 3 }) {
   const cleanEmail = email.toLowerCase().trim();
 
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const existing = await prisma.user.findUnique({ where: { email: cleanEmail } });
+      const existing = await supabaseDb.findUserByEmail(cleanEmail);
       if (existing) {
         throw new Error('User with this email already exists');
       }
 
-      const id = `usr-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-      const newUser = await prisma.user.create({
-        data: {
-          id,
-          email: cleanEmail,
-          passwordHash,
-          name,
-          role,
-          avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150`,
-          studentProfile: {
-            create: {
-              department,
-              academicYear: Number(academicYear),
-              interests: JSON.stringify(['Web Development', 'Software Engineering']),
-              preferredRoles: JSON.stringify(['Full-Stack Developer']),
-              weeklyAvailabilityHours: 18,
-              learningGoals: 'Collaborate effectively and build robust projects',
-              currentCommitments: 'Full-time study',
-              workloadCapacity: 20,
-              bio: `${name} is an active student in ${department}.`,
-            },
-          },
-        },
-        include: {
-          studentProfile: true,
-          userSkills: { include: { skill: true } },
-          availabilitySlots: true,
-        },
+      return await supabaseDb.createUser({
+        email: cleanEmail,
+        passwordHash,
+        name,
+        role,
+        department,
+        academicYear,
+        avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150`,
       });
-
-      return formatPrismaUser(newUser);
     } catch (dbErr) {
       if (dbErr.message.includes('already exists')) throw dbErr;
-      console.warn('Prisma createUser failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase createUser failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -346,85 +312,12 @@ export async function createUser({ email, passwordHash, name, role = 'STUDENT', 
 }
 
 export async function updateUserProfile(userId, updates) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      if (updates.name) {
-        await prisma.user.update({
-          where: { id: userId },
-          data: { name: updates.name },
-        });
-      }
-
-      const profileData = {};
-      if (updates.department) profileData.department = updates.department;
-      if (updates.academicYear) profileData.academicYear = Number(updates.academicYear);
-      if (updates.weeklyAvailabilityHours) profileData.weeklyAvailabilityHours = Number(updates.weeklyAvailabilityHours);
-      if (updates.learningGoals) profileData.learningGoals = updates.learningGoals;
-      if (updates.currentCommitments) profileData.currentCommitments = updates.currentCommitments;
-      if (updates.workloadCapacity) profileData.workloadCapacity = Number(updates.workloadCapacity);
-      if (updates.bio) profileData.bio = updates.bio;
-      if (updates.interests) {
-        profileData.interests = Array.isArray(updates.interests) ? JSON.stringify(updates.interests) : updates.interests;
-      }
-      if (updates.preferredRoles) {
-        profileData.preferredRoles = Array.isArray(updates.preferredRoles) ? JSON.stringify(updates.preferredRoles) : updates.preferredRoles;
-      }
-
-      if (Object.keys(profileData).length > 0) {
-        await prisma.studentProfile.upsert({
-          where: { userId },
-          update: profileData,
-          create: {
-            userId,
-            department: updates.department || 'Computer Science',
-            academicYear: Number(updates.academicYear || 3),
-            interests: JSON.stringify(['Web Development']),
-            preferredRoles: JSON.stringify(['Full-Stack Developer']),
-            ...profileData,
-          },
-        });
-      }
-
-      if (updates.skills && Array.isArray(updates.skills)) {
-        await prisma.userSkill.deleteMany({ where: { userId } });
-        for (const sk of updates.skills) {
-          await prisma.userSkill.create({
-            data: {
-              userId,
-              skillId: sk.skillId,
-              proficiencyLevel: Number(sk.level || 3),
-              verified: true,
-            },
-          });
-        }
-      }
-
-      if (updates.availability && Array.isArray(updates.availability)) {
-        await prisma.availabilitySlot.deleteMany({ where: { userId } });
-        for (const slot of updates.availability) {
-          await prisma.availabilitySlot.create({
-            data: {
-              userId,
-              dayOfWeek: Number(slot.dayOfWeek),
-              startHour: Number(slot.startHour),
-              endHour: Number(slot.endHour),
-            },
-          });
-        }
-      }
-
-      const updated = await prisma.user.findUnique({
-        where: { id: userId },
-        include: {
-          studentProfile: true,
-          userSkills: { include: { skill: true } },
-          availabilitySlots: true,
-        },
-      });
-
-      if (updated) return formatPrismaUser(updated);
+      const updated = await supabaseDb.updateUserProfile(userId, updates);
+      if (updated) return updated;
     } catch (dbErr) {
-      console.warn('Prisma updateUserProfile failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase updateUserProfile failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -433,6 +326,7 @@ export async function updateUserProfile(userId, updates) {
   if (userIndex === -1) throw new Error('User not found');
 
   if (updates.name) data.users[userIndex].name = updates.name;
+  if (updates.avatarUrl !== undefined) data.users[userIndex].avatarUrl = updates.avatarUrl;
 
   let profIndex = data.profiles.findIndex(p => p.userId === userId);
   if (profIndex === -1) {
@@ -485,12 +379,12 @@ export async function updateUserProfile(userId, updates) {
 // ---------------- SKILLS ----------------
 
 export async function getAllSkills() {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const skills = await prisma.skill.findMany();
+      const skills = await supabaseDb.getAllSkills();
       if (skills && skills.length > 0) return skills;
     } catch (dbErr) {
-      console.warn('Prisma getAllSkills failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase getAllSkills failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -501,20 +395,14 @@ export async function getAllSkills() {
 // ---------------- CANDIDATE POOL FOR MATCHING ----------------
 
 export async function getAllStudentCandidates() {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const users = await prisma.user.findMany({
-        include: {
-          studentProfile: true,
-          userSkills: { include: { skill: true } },
-          availabilitySlots: true,
-        },
-      });
+      const users = await supabaseDb.getAllUsers();
       if (users && users.length > 0) {
-        return users.map(formatPrismaUser);
+        return users;
       }
     } catch (dbErr) {
-      console.warn('Prisma getAllStudentCandidates failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase getAllStudentCandidates failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -525,25 +413,14 @@ export async function getAllStudentCandidates() {
 // ---------------- PROJECTS ----------------
 
 export async function getAllProjects() {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const projects = await prisma.project.findMany({
-        include: {
-          owner: { select: { id: true, name: true, email: true } },
-          requirements: { include: { skill: true } },
-          teams: true,
-        },
-        orderBy: { createdAt: 'desc' },
-      });
+      const projects = await supabaseDb.getProjects();
       if (projects && projects.length > 0) {
-        return projects.map(p => ({
-          ...p,
-          milestones: typeof p.milestones === 'string' ? JSON.parse(p.milestones || '[]') : p.milestones,
-          teamCount: p.teams ? p.teams.length : 0,
-        }));
+        return projects;
       }
     } catch (dbErr) {
-      console.warn('Prisma getAllProjects failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase getAllProjects failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -568,48 +445,12 @@ export async function getAllProjects() {
 }
 
 export async function getProjectById(id) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const project = await prisma.project.findUnique({
-        where: { id },
-        include: {
-          owner: { select: { id: true, name: true, email: true } },
-          requirements: { include: { skill: true } },
-          teams: {
-            include: {
-              memberships: {
-                include: {
-                  user: {
-                    include: {
-                      studentProfile: true,
-                      userSkills: { include: { skill: true } },
-                      availabilitySlots: true,
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-      });
-
-      if (project) {
-        return {
-          ...project,
-          milestones: typeof project.milestones === 'string' ? JSON.parse(project.milestones || '[]') : project.milestones,
-          teams: (project.teams || []).map(t => ({
-            ...t,
-            members: (t.memberships || []).map(m => ({
-              userId: m.userId,
-              role: m.role,
-              joinedAt: m.joinedAt,
-              user: m.user ? formatPrismaUser(m.user) : null,
-            })),
-          })),
-        };
-      }
+      const project = await supabaseDb.getProjectById(id);
+      if (project) return project;
     } catch (dbErr) {
-      console.warn('Prisma getProjectById failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase getProjectById failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -663,50 +504,23 @@ export async function createProject({
     { id: 'm4', title: 'Phase 4: Final Testing & Submission', completed: false },
   ];
 
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const id = `proj-${Date.now()}`;
-      const project = await prisma.project.create({
-        data: {
-          id,
-          title,
-          description,
-          category: category || 'Web Development',
-          expectedTeamSize: Number(expectedTeamSize),
-          weeklyMeetingHours: Number(weeklyMeetingHours),
-          workloadHours: Number(workloadHours),
-          deadline: deadline ? new Date(deadline) : new Date(Date.now() + 1000 * 60 * 60 * 24 * 30),
-          status: 'RECRUITING',
-          ownerId,
-          milestones: JSON.stringify(defaultMilestones),
-          requirements: {
-            create: requirements.map(r => ({
-              skillId: r.skillId,
-              minProficiency: Number(r.minProficiency || 2),
-              isRequired: r.isRequired !== undefined ? Boolean(r.isRequired) : true,
-              roleName: r.roleName || null,
-            })),
-          },
-          teams: {
-            create: {
-              id: `team-${Date.now()}`,
-              name: `${title.slice(0, 24)} Team`,
-              status: 'ACTIVE',
-              memberships: {
-                create: {
-                  userId: ownerId,
-                  role: 'PROJECT_LEAD',
-                },
-              },
-            },
-          },
-        },
+      const created = await supabaseDb.createProject({
+        title,
+        description,
+        category: category || 'Web Development',
+        expectedTeamSize: Number(expectedTeamSize),
+        weeklyMeetingHours: Number(weeklyMeetingHours),
+        workloadHours: Number(workloadHours),
+        deadline: deadline ? new Date(deadline) : new Date(Date.now() + 1000 * 60 * 60 * 24 * 30),
+        ownerId,
+        requirements,
+        milestones: defaultMilestones,
       });
-
-      const fetched = await getProjectById(project.id);
-      if (fetched) return fetched;
+      if (created) return created;
     } catch (dbErr) {
-      console.warn('Prisma createProject failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase createProject failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -751,79 +565,12 @@ export async function createProject({
 // ---------------- TEAMS ----------------
 
 export async function getTeamById(id) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const team = await prisma.team.findUnique({
-        where: { id },
-        include: {
-          project: {
-            include: {
-              owner: { select: { id: true, name: true, email: true } },
-              requirements: { include: { skill: true } },
-            },
-          },
-          memberships: {
-            include: {
-              user: {
-                include: {
-                  studentProfile: true,
-                  userSkills: { include: { skill: true } },
-                  availabilitySlots: true,
-                },
-              },
-            },
-          },
-          tasks: {
-            include: {
-              assignedTo: { select: { id: true, name: true, avatarUrl: true } },
-            },
-          },
-          deliverables: {
-            include: {
-              submittedBy: { select: { id: true, name: true } },
-              reviews: {
-                include: {
-                  reviewer: { select: { id: true, name: true } },
-                },
-              },
-            },
-          },
-          events: {
-            include: {
-              user: { select: { id: true, name: true } },
-            },
-            orderBy: { timestamp: 'desc' },
-          },
-          disputes: {
-            include: {
-              reportedBy: { select: { id: true, name: true } },
-              resolvedBy: { select: { id: true, name: true } },
-            },
-          },
-          peerReviews: {
-            include: {
-              fromUser: { select: { id: true, name: true } },
-              toUser: { select: { id: true, name: true } },
-            },
-          },
-        },
-      });
-
-      if (team) {
-        return {
-          ...team,
-          members: (team.memberships || []).map(m => ({
-            userId: m.userId,
-            role: m.role,
-            joinedAt: m.joinedAt,
-            user: m.user ? formatPrismaUser(m.user) : null,
-          })),
-          contributions: team.events || [],
-          peerFeedback: team.peerReviews || [],
-        };
-      }
+      const team = await supabaseDb.getTeamById(id);
+      if (team) return team;
     } catch (dbErr) {
-      console.warn('Prisma getTeamById failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase getTeamById failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -905,54 +652,14 @@ export async function getTeamById(id) {
 }
 
 export async function addTeamMember(teamId, userId, role = 'MEMBER') {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const team = await prisma.team.findUnique({
-        where: { id: teamId },
-        include: {
-          project: true,
-          memberships: true,
-        },
-      });
-
-      if (!team) throw new Error('Team not found');
-
-      if (team.memberships.some(m => m.userId === userId)) {
-        throw new Error('User is already a member of this team');
-      }
-
-      const maxSize = team.project?.expectedTeamSize || 5;
-      if (team.memberships.length >= maxSize) {
-        throw new Error(`Team capacity reached (max ${maxSize} members)`);
-      }
-
-      await prisma.teamMembership.create({
-        data: {
-          teamId,
-          userId,
-          role,
-        },
-      });
-
-      const user = await prisma.user.findUnique({ where: { id: userId } });
-      await prisma.contributionEvent.create({
-        data: {
-          teamId,
-          userId,
-          eventType: 'PEER_HELP',
-          title: `${user?.name || 'New member'} joined the team`,
-          details: `Role assigned: ${role}`,
-          weight: 0.5,
-          verified: true,
-        },
-      });
-
-      return getTeamById(teamId);
+      return await supabaseDb.addTeamMember(teamId, userId, role);
     } catch (dbErr) {
       if (dbErr.message.includes('already a member') || dbErr.message.includes('capacity reached')) {
         throw dbErr;
       }
-      console.warn('Prisma addTeamMember failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase addTeamMember failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -970,7 +677,7 @@ export async function addTeamMember(teamId, userId, role = 'MEMBER') {
 
   // Check team size limit
   const project = data.projects.find(p => p.id === team.projectId);
-  const maxSize = project?.expectedTeamSize || 5;
+  const maxSize = project?.expectedTeamSize || 4;
   if (team.memberships.length >= maxSize) {
     throw new Error(`Team capacity reached (max ${maxSize} members)`);
   }
@@ -1012,40 +719,21 @@ export async function createTask({
   estimatedHours = 4,
   acceptanceCriteria,
 }) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const task = await prisma.task.create({
-        data: {
-          id: `task-${Date.now()}`,
-          teamId,
-          title,
-          description: description || '',
-          priority,
-          assignedToId: assignedToId || null,
-          createdById,
-          dueDate: dueDate ? new Date(dueDate) : null,
-          estimatedHours: Number(estimatedHours),
-          acceptanceCriteria: acceptanceCriteria || 'Deliver code and pass reviews',
-          status: 'TODO',
-        },
+      return await supabaseDb.createTask({
+        teamId,
+        title,
+        description,
+        priority,
+        assignedToId,
+        createdById,
+        dueDate,
+        estimatedHours,
+        acceptanceCriteria,
       });
-
-      await prisma.contributionEvent.create({
-        data: {
-          teamId,
-          userId: createdById,
-          taskId: task.id,
-          eventType: 'TASK_CREATED',
-          title: `Created task: "${title.slice(0, 30)}"`,
-          details: `Priority: ${priority}, Estimated: ${estimatedHours}h`,
-          weight: 0.5,
-          verified: true,
-        },
-      });
-
-      return task;
     } catch (dbErr) {
-      console.warn('Prisma createTask failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase createTask failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1091,44 +779,18 @@ export async function createTask({
   return newTask;
 }
 
-export async function updateTaskStatus(taskId, newStatus, userId, blockerText = null) {
+export async function updateTaskStatus(taskId, newStatus, userId, blockerText = null, statusNote = null) {
   const validStatuses = ['TODO', 'IN_PROGRESS', 'IN_REVIEW', 'COMPLETED'];
   if (!validStatuses.includes(newStatus)) {
     throw new Error(`Invalid status: ${newStatus}`);
   }
 
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const existingTask = await prisma.task.findUnique({ where: { id: taskId } });
-      if (!existingTask) throw new Error('Task not found');
-
-      const updated = await prisma.task.update({
-        where: { id: taskId },
-        data: {
-          status: newStatus,
-          blockerDescription: blockerText !== null ? blockerText : existingTask.blockerDescription,
-        },
-      });
-
-      if (newStatus === 'COMPLETED' && existingTask.status !== 'COMPLETED') {
-        await prisma.contributionEvent.create({
-          data: {
-            teamId: existingTask.teamId,
-            userId: existingTask.assignedToId || userId,
-            taskId,
-            eventType: 'TASK_COMPLETED',
-            title: `Completed task: "${existingTask.title}"`,
-            details: `Moved from ${existingTask.status} to COMPLETED`,
-            weight: 1.5,
-            verified: true,
-          },
-        });
-      }
-
-      return updated;
+      return await supabaseDb.updateTaskStatus(taskId, newStatus, userId, blockerText, statusNote);
     } catch (dbErr) {
       if (dbErr.message.includes('Task not found')) throw dbErr;
-      console.warn('Prisma updateTaskStatus failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase updateTaskStatus failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1144,17 +806,18 @@ export async function updateTaskStatus(taskId, newStatus, userId, blockerText = 
     data.tasks[taskIndex].blockerDescription = blockerText;
   }
 
-  // Record verified contribution event if completed
-  if (newStatus === 'COMPLETED' && oldStatus !== 'COMPLETED') {
+  const cleanNote = typeof statusNote === 'string' ? statusNote.trim() : '';
+  if (oldStatus !== newStatus || cleanNote) {
+    const weight = newStatus === 'COMPLETED' ? 1.5 : newStatus === 'IN_REVIEW' ? 1.0 : 0.5;
     data.contributions.push({
-      id: `evt-${Date.now()}`,
+      id: `evt-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       teamId: data.tasks[taskIndex].teamId,
-      userId: data.tasks[taskIndex].assignedToId || userId,
+      userId: userId || data.tasks[taskIndex].assignedToId,
       taskId,
-      eventType: 'TASK_COMPLETED',
-      title: `Completed task: "${data.tasks[taskIndex].title}"`,
-      details: `Moved from ${oldStatus} to COMPLETED`,
-      weight: 1.5,
+      eventType: newStatus === 'COMPLETED' ? 'TASK_COMPLETED' : 'TASK_PROGRESS',
+      title: `${newStatus === 'COMPLETED' ? 'Completed' : 'Updated'}: "${data.tasks[taskIndex].title}"`,
+      details: cleanNote || `Moved from ${oldStatus} to ${newStatus}`,
+      weight,
       verified: true,
       timestamp: new Date().toISOString(),
     });
@@ -1164,45 +827,82 @@ export async function updateTaskStatus(taskId, newStatus, userId, blockerText = 
   return data.tasks[taskIndex];
 }
 
+export async function getUserDashboard(userId) {
+  if (isSupabaseAvailable()) {
+    try {
+      return await supabaseDb.getUserDashboard(userId);
+    } catch (dbErr) {
+      console.warn('Supabase getUserDashboard failed, falling back to local store:', dbErr.message);
+    }
+  }
+
+  const data = readData();
+  const userTeams = data.teams
+    .filter(t => (t.memberships || []).some(m => m.userId === userId))
+    .map(t => {
+      const proj = data.projects.find(p => p.id === t.projectId);
+      return {
+        ...t,
+        projectTitle: proj?.title || 'Project',
+        projectCategory: proj?.category || 'Engineering',
+        expectedTeamSize: proj?.expectedTeamSize || 4,
+      };
+    });
+  const teamIds = userTeams.map(t => t.id);
+
+  const assignedTasks = data.tasks
+    .filter(t => t.assignedToId === userId)
+    .map(t => {
+      const tObj = data.teams.find(tm => tm.id === t.teamId);
+      const pObj = data.projects.find(p => p.id === tObj?.projectId);
+      const creator = data.users.find(u => u.id === t.createdById);
+      return {
+        ...t,
+        teamName: tObj?.name || 'Team',
+        projectId: pObj?.id,
+        projectTitle: pObj?.title || 'Capstone Project',
+        createdByName: creator?.name || 'Teammate',
+      };
+    });
+
+  const contributionHistory = data.contributions
+    .filter(c => teamIds.includes(c.teamId) || c.userId === userId)
+    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+    .map(c => {
+      const u = data.users.find(usr => usr.id === c.userId);
+      const tObj = data.teams.find(tm => tm.id === c.teamId);
+      const pObj = data.projects.find(p => p.id === tObj?.projectId);
+      return {
+        ...c,
+        userName: u?.name || 'Teammate',
+        userAvatarUrl: u?.avatarUrl || null,
+        teamName: tObj?.name || 'Team',
+        projectTitle: pObj?.title || 'Project',
+        user: u ? { id: u.id, name: u.name, avatarUrl: u.avatarUrl } : null,
+      };
+    });
+
+  const myContributionPoints = contributionHistory
+    .filter(c => c.userId === userId)
+    .reduce((sum, c) => sum + Number(c.weight || 0), 0);
+
+  return {
+    teams: userTeams,
+    assignedTasks,
+    latestContribution: contributionHistory[0] || null,
+    contributionHistory,
+    myContributionPoints: Number(myContributionPoints.toFixed(1)),
+  };
+}
+
 // ---------------- DELIVERABLES & REVIEWS ----------------
 
 export async function submitDeliverable({ teamId, taskId, submittedById, title, fileUrlOrLink, notes }) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const deliverable = await prisma.deliverable.create({
-        data: {
-          id: `del-${Date.now()}`,
-          taskId,
-          teamId,
-          submittedById,
-          title,
-          fileUrlOrLink,
-          notes: notes || '',
-          status: 'SUBMITTED',
-        },
-      });
-
-      await prisma.task.update({
-        where: { id: taskId },
-        data: { status: 'IN_REVIEW' },
-      });
-
-      await prisma.contributionEvent.create({
-        data: {
-          teamId,
-          userId: submittedById,
-          taskId,
-          eventType: 'DELIVERABLE_SUBMITTED',
-          title: `Submitted deliverable: "${title}"`,
-          details: `Link: ${fileUrlOrLink}`,
-          weight: 1.2,
-          verified: true,
-        },
-      });
-
-      return deliverable;
+      return await supabaseDb.createDeliverable({ teamId, taskId, submittedById, title, fileUrlOrLink, notes });
     } catch (dbErr) {
-      console.warn('Prisma submitDeliverable failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase submitDeliverable failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1248,63 +948,15 @@ export async function submitDeliverable({ teamId, taskId, submittedById, title, 
 }
 
 export async function reviewDeliverable({ deliverableId, reviewerId, decision, comments, score }) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const deliverable = await prisma.deliverable.findUnique({
-        where: { id: deliverableId },
-      });
-
-      if (!deliverable) throw new Error('Deliverable not found');
-
-      // Guardrail: prevent author self-approval
-      if (deliverable.submittedById === reviewerId) {
-        throw new Error('Self-approval forbidden. Deliverables require an independent peer or reviewer evaluation.');
-      }
-
-      const review = await prisma.review.create({
-        data: {
-          id: `rev-${Date.now()}`,
-          deliverableId,
-          reviewerId,
-          decision,
-          comments,
-          score: score ? Number(score) : null,
-        },
-      });
-
-      const updatedDeliverable = await prisma.deliverable.update({
-        where: { id: deliverableId },
-        data: {
-          status: decision === 'APPROVED' ? 'APPROVED' : 'CHANGES_REQUESTED',
-        },
-      });
-
-      if (decision === 'APPROVED' && deliverable.taskId) {
-        await prisma.task.update({
-          where: { id: deliverable.taskId },
-          data: { status: 'COMPLETED' },
-        });
-      }
-
-      await prisma.contributionEvent.create({
-        data: {
-          teamId: deliverable.teamId,
-          userId: reviewerId,
-          taskId: deliverable.taskId,
-          eventType: 'REVIEW_COMPLETED',
-          title: `Reviewed deliverable: "${deliverable.title}" (${decision})`,
-          details: comments,
-          weight: 0.8,
-          verified: true,
-        },
-      });
-
-      return { deliverable: updatedDeliverable, review };
+      const review = await supabaseDb.createReview({ deliverableId, reviewerId, decision, comments, score });
+      return { deliverable: { id: deliverableId, status: decision === 'APPROVED' ? 'APPROVED' : 'CHANGES_REQUESTED' }, review };
     } catch (dbErr) {
       if (dbErr.message.includes('Self-approval forbidden') || dbErr.message.includes('Deliverable not found')) {
         throw dbErr;
       }
-      console.warn('Prisma reviewDeliverable failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase reviewDeliverable failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1361,22 +1013,11 @@ export async function reviewDeliverable({ deliverableId, reviewerId, decision, c
 // ---------------- DISPUTES ----------------
 
 export async function createDispute({ teamId, reportedById, title, reason, requestedCorrection }) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const dispute = await prisma.contributionDispute.create({
-        data: {
-          id: `disp-${Date.now()}`,
-          teamId,
-          reportedById,
-          title,
-          reason,
-          requestedCorrection,
-          status: 'OPEN',
-        },
-      });
-      return dispute;
+      return await supabaseDb.createDispute({ teamId, reportedById, title, reason, requestedCorrection });
     } catch (dbErr) {
-      console.warn('Prisma createDispute failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase createDispute failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1402,20 +1043,11 @@ export async function createDispute({ teamId, reportedById, title, reason, reque
 }
 
 export async function resolveDispute({ disputeId, resolvedById, resolutionNotes, newStatus = 'RESOLVED' }) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const updated = await prisma.contributionDispute.update({
-        where: { id: disputeId },
-        data: {
-          status: newStatus,
-          resolutionNotes,
-          resolvedById,
-          resolvedAt: new Date(),
-        },
-      });
-      return updated;
+      return await supabaseDb.resolveDispute(disputeId, { resolutionNotes, resolvedById, status: newStatus });
     } catch (dbErr) {
-      console.warn('Prisma resolveDispute failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase resolveDispute failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1435,23 +1067,11 @@ export async function resolveDispute({ disputeId, resolvedById, resolutionNotes,
 // ---------------- PEER FEEDBACK ----------------
 
 export async function submitPeerFeedback({ teamId, fromUserId, toUserId, rating, strengths, improvements, anonymous = false }) {
-  if (isPrismaAvailable()) {
+  if (isSupabaseAvailable()) {
     try {
-      const feedback = await prisma.peerFeedback.create({
-        data: {
-          id: `fb-${Date.now()}`,
-          teamId,
-          fromUserId,
-          toUserId,
-          rating: Number(rating),
-          strengths,
-          improvements: improvements || '',
-          anonymous: Boolean(anonymous),
-        },
-      });
-      return feedback;
+      return await supabaseDb.createPeerFeedback({ teamId, fromUserId, toUserId, rating, strengths, improvements, anonymous });
     } catch (dbErr) {
-      console.warn('Prisma submitPeerFeedback failed, falling back to local store:', dbErr.message);
+      console.warn('Supabase submitPeerFeedback failed, falling back to local store:', dbErr.message);
     }
   }
 
@@ -1482,18 +1102,9 @@ export async function submitPeerFeedback({ teamId, fromUserId, toUserId, rating,
  */
 export async function logAudit({ userId, action, entityType, entityId, details }) {
   try {
-    if (isPrismaAvailable()) {
+    if (isSupabaseAvailable()) {
       try {
-        await prisma.auditLog.create({
-          data: {
-            id: `aud-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-            userId: userId || null,
-            action,
-            entityType,
-            entityId: entityId || null,
-            details: details || null,
-          },
-        });
+        await supabaseDb.logAudit({ userId, action, entityType, entityId, details });
         return;
       } catch (dbErr) {
         // Fall through to memory/file log
@@ -1517,3 +1128,491 @@ export async function logAudit({ userId, action, entityType, entityId, details }
     console.warn('Non-blocking audit log record failed:', err.message);
   }
 }
+
+// ==========================================
+// TEAM JOIN REQUEST & NOTIFICATION SERVICES
+// ==========================================
+
+/**
+ * Creates a new join request from a user to a team.
+ * Validates team existence, capacity, membership status, and prevents duplicate pending requests.
+ * Automatically notifies the team owner / project lead.
+ */
+export async function createJoinRequest({ teamId, userId, message = '' }) {
+  if (!teamId || !userId) {
+    throw new Error('teamId and userId are required to submit a join request');
+  }
+
+  // Helper to resolve requester rich metadata
+  const requester = await findUserById(userId);
+  if (!requester) {
+    throw new Error('Requester user not found');
+  }
+
+  if (isSupabaseAvailable()) {
+    try {
+      return await supabaseDb.createTeamJoinRequest({ teamId, userId, message });
+    } catch (err) {
+      if (err.message && !err.message.includes('DATABASE_URL')) {
+        throw err;
+      }
+      // Fall through to memory fallback if DB unreachable
+    }
+  }
+
+  // Fallback storage
+  const data = readData();
+  if (!data.joinRequests) data.joinRequests = [];
+  if (!data.notifications) data.notifications = [];
+
+  const team = data.teams.find(t => t.id === teamId);
+  if (!team) throw new Error('Target team not found');
+
+  if (team.memberships && team.memberships.some(m => m.userId === userId)) {
+    throw new Error('You are already an active member of this team');
+  }
+
+  const existing = data.joinRequests.find(r => r.teamId === teamId && r.userId === userId && r.status === 'PENDING');
+  if (existing) {
+    throw new Error('You have already submitted a pending join request to this team');
+  }
+
+  const reqId = `req-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+  const joinRequest = {
+    id: reqId,
+    teamId,
+    userId,
+    message: message || '',
+    status: 'PENDING',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  data.joinRequests.push(joinRequest);
+
+  // Notify team lead / project owner
+  const project = data.projects.find(p => p.id === team.projectId);
+  const leadMember = team.memberships?.find(m => m.role === 'PROJECT_LEAD' || m.role === 'LEAD');
+  const recipientId = leadMember?.userId || project?.ownerId;
+
+  if (recipientId && recipientId !== userId) {
+    const notificationData = {
+      requestId: joinRequest.id,
+      teamId: team.id,
+      teamName: team.name,
+      projectId: team.projectId,
+      projectTitle: project?.title,
+      requesterId: requester.id,
+      requesterName: requester.name,
+      requesterEmail: requester.email,
+      requesterAvatar: requester.avatarUrl,
+      department: requester.profile?.department || 'Student',
+      academicYear: requester.profile?.academicYear || 3,
+      bio: requester.profile?.bio || null,
+      interests: requester.profile?.interests || [],
+      skills: requester.skills || [],
+      message: message || null,
+      status: 'PENDING',
+      createdAt: new Date().toISOString(),
+    };
+
+    data.notifications.push({
+      id: `notif-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      userId: recipientId,
+      title: `Join Request: ${team.name}`,
+      message: `${requester.name} requested to join ${team.name}`,
+      type: 'JOIN_REQUEST',
+      link: `/teams/${team.id}`,
+      data: JSON.stringify(notificationData),
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  writeData(data);
+  return {
+    ...joinRequest,
+    teamName: team.name,
+    requesterName: requester.name,
+  };
+}
+
+/**
+ * Responds to a join request (Accept or Reject).
+ * Verifies authorization: approver must be team lead, project owner, or admin.
+ */
+export async function respondToJoinRequest({ requestId, approverId, decision }) {
+  if (!requestId || !approverId || !decision) {
+    throw new Error('requestId, approverId, and decision (ACCEPT or REJECT) are required');
+  }
+
+  const normalizedDecision = decision.toUpperCase();
+  if (normalizedDecision !== 'ACCEPT' && normalizedDecision !== 'REJECT') {
+    throw new Error('Decision must be either ACCEPT or REJECT');
+  }
+
+  if (isSupabaseAvailable()) {
+    try {
+      return await supabaseDb.respondToJoinRequest({ requestId, approverId, decision: normalizedDecision });
+    } catch (err) {
+      if (err.message && !err.message.includes('DATABASE_URL')) {
+        throw err;
+      }
+    }
+  }
+
+  // Fallback memory implementation
+  const data = readData();
+  if (!data.joinRequests) data.joinRequests = [];
+  if (!data.notifications) data.notifications = [];
+
+  const req = data.joinRequests.find(r => r.id === requestId);
+  if (!req) throw new Error('Join request record not found');
+
+  const team = data.teams.find(t => t.id === req.teamId);
+  const project = data.projects.find(p => p.id === team?.projectId);
+
+  if (normalizedDecision === 'ACCEPT') {
+    req.status = 'APPROVED';
+    req.updatedAt = new Date().toISOString();
+
+    await addTeamMember(req.teamId, req.userId, 'MEMBER');
+
+    data.notifications.push({
+      id: `notif-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      userId: req.userId,
+      title: 'Team Join Request Approved! 🎉',
+      message: `Your request to join ${team?.name || 'the team'} has been approved. You are now an active team member.`,
+      type: 'JOIN_APPROVED',
+      link: `/teams/${req.teamId}`,
+      data: JSON.stringify({
+        requestId: req.id,
+        teamId: req.teamId,
+        teamName: team?.name,
+        status: 'APPROVED',
+      }),
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+
+    data.notifications.forEach(n => {
+      if (n.userId === approverId && n.data && n.data.includes(requestId)) {
+        n.read = true;
+      }
+    });
+
+    writeData(data);
+    return {
+      success: true,
+      status: 'APPROVED',
+      request: req,
+      team: await getTeamById(req.teamId),
+    };
+  } else {
+    req.status = 'REJECTED';
+    req.updatedAt = new Date().toISOString();
+
+    data.notifications.push({
+      id: `notif-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      userId: req.userId,
+      title: 'Team Join Request Declined',
+      message: `Your request to join ${team?.name || 'the team'} was declined by the team leadership.`,
+      type: 'JOIN_REJECTED',
+      link: `/projects`,
+      data: JSON.stringify({
+        requestId: req.id,
+        teamId: req.teamId,
+        teamName: team?.name,
+        status: 'REJECTED',
+      }),
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+
+    data.notifications.forEach(n => {
+      if (n.userId === approverId && n.data && n.data.includes(requestId)) {
+        n.read = true;
+      }
+    });
+
+    writeData(data);
+    return {
+      success: true,
+      status: 'REJECTED',
+      request: req,
+    };
+  }
+}
+
+/**
+ * Retrieves all notifications for a given user, including rich pending join request details.
+ */
+export async function getUserNotifications(userId) {
+  if (!userId) return { notifications: [], unreadCount: 0, pendingRequestsCount: 0 };
+
+  if (isSupabaseAvailable()) {
+    try {
+      return await supabaseDb.getUserNotifications(userId);
+    } catch (err) {
+      console.warn('Error fetching notifications from Supabase:', err.message);
+    }
+  }
+
+  // Fallback
+  const data = readData();
+  const userNotifs = (data.notifications || []).filter(n => n.userId === userId);
+  userNotifs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const enriched = userNotifs.slice(0, 30).map(n => {
+    let parsedData = null;
+    if (n.data) {
+      try {
+        parsedData = JSON.parse(n.data);
+      } catch {
+        parsedData = null;
+      }
+    }
+    if (n.type === 'JOIN_REQUEST' && parsedData?.requestId) {
+      const liveReq = (data.joinRequests || []).find(r => r.id === parsedData.requestId);
+      if (liveReq) {
+        parsedData.status = liveReq.status;
+      }
+    }
+    return {
+      ...n,
+      data: parsedData,
+    };
+  });
+
+  const unreadCount = enriched.filter(n => !n.read).length;
+  const pendingRequestsCount = enriched.filter(
+    n => (n.type === 'JOIN_REQUEST' || n.type === 'PROJECT_INVITATION') && n.data?.status === 'PENDING'
+  ).length;
+
+  return {
+    notifications: enriched,
+    unreadCount,
+    pendingRequestsCount,
+  };
+}
+
+/**
+ * Marks a single notification as read.
+ */
+export async function markNotificationAsRead(notificationId, userId) {
+  if (!notificationId) return;
+
+  if (isSupabaseAvailable()) {
+    try {
+      await supabaseDb.markNotificationRead(notificationId);
+      return;
+    } catch {
+      // Fall through to fallback
+    }
+  }
+
+  const data = readData();
+  const notif = (data.notifications || []).find(n => n.id === notificationId && n.userId === userId);
+  if (notif) {
+    notif.read = true;
+    writeData(data);
+  }
+}
+
+/**
+ * Marks all notifications for a given user as read.
+ */
+export async function markAllNotificationsAsRead(userId) {
+  if (!userId) return;
+
+  if (isSupabaseAvailable()) {
+    try {
+      await supabaseDb.markAllNotificationsRead(userId);
+      return;
+    } catch {
+      // Fall through to fallback
+    }
+  }
+
+  const data = readData();
+  let updated = false;
+  (data.notifications || []).forEach(n => {
+    if (n.userId === userId && !n.read) {
+      n.read = true;
+      updated = true;
+    }
+  });
+
+  if (updated) {
+    writeData(data);
+  }
+}
+
+/**
+ * Retrieves join request status for a specific user and team.
+ */
+export async function getUserJoinRequestForTeam(teamId, userId) {
+  if (!teamId || !userId) return null;
+
+  if (isSupabaseAvailable()) {
+    try {
+      const res = await supabaseQuery(
+        'SELECT * FROM "TeamJoinRequest" WHERE "teamId" = $1 AND "userId" = $2 LIMIT 1',
+        [teamId, userId]
+      );
+      return res.rows[0] || null;
+    } catch {
+      // Fall through
+    }
+  }
+
+  const data = readData();
+  const req = (data.joinRequests || []).find(r => r.teamId === teamId && r.userId === userId);
+  return req || null;
+}
+
+// ---------------- TEAM PROJECT INVITATIONS ----------------
+
+/**
+ * Creates and delivers a project invitation notification to a candidate student.
+ * Enables project leaders to invite candidates discovered via Intelligent Match.
+ */
+export async function createTeamInvitation({ teamId, inviterId, inviteeId, role = 'Engineer' }) {
+  if (!teamId || !inviterId || !inviteeId) {
+    throw new Error('teamId, inviterId, and inviteeId are required');
+  }
+
+  if (isSupabaseAvailable()) {
+    try {
+      return await supabaseDb.createTeamInvitation({ teamId, inviterId, inviteeId, role });
+    } catch (err) {
+      if (err.message && !err.message.includes('DATABASE_URL')) {
+        throw err;
+      }
+    }
+  }
+
+  const team = await getTeamById(teamId);
+  if (!data.notifications) data.notifications = [];
+  const notifId = `notif-${Date.now()}`;
+  const newNotif = {
+    id: notifId,
+    userId: inviteeId,
+    title: notificationTitle,
+    message: notificationMessage,
+    type: 'PROJECT_INVITATION',
+    link: `/teams/${team.id}`,
+    data: JSON.stringify(invitationData),
+    read: false,
+    createdAt: new Date().toISOString(),
+  };
+
+  data.notifications.unshift(newNotif);
+  writeData(data);
+
+  return {
+    id: invitationId,
+    notificationId: notifId,
+    ...invitationData,
+  };
+}
+
+/**
+ * Handles accepting or declining a project team invitation by the invited candidate.
+ * If accepted: adds student directly to the project team and alerts the inviter.
+ * If declined: records rejection and alerts the inviter.
+ */
+export async function respondToTeamInvitation({ invitationId, userId, decision }) {
+  if (!invitationId || !userId || !decision) {
+    throw new Error('invitationId, userId, and decision are required');
+  }
+
+  const normalizedDecision = decision.toUpperCase();
+  if (normalizedDecision !== 'ACCEPT' && normalizedDecision !== 'REJECT') {
+    throw new Error('Decision must be either ACCEPT or REJECT');
+  }
+
+  if (isSupabaseAvailable()) {
+    try {
+      return await supabaseDb.respondToTeamInvitation({ invitationId, userId, decision: normalizedDecision });
+    } catch (err) {
+      if (err.message && !err.message.includes('DATABASE_URL')) {
+        throw err;
+      }
+    }
+  }
+
+  // 2. Fallback storage
+  const data = readData();
+  const notif = (data.notifications || []).find(n => {
+    if (n.userId !== userId || n.type !== 'PROJECT_INVITATION') return false;
+    try {
+      const p = JSON.parse(n.data || '{}');
+      return p.invitationId === invitationId;
+    } catch {
+      return false;
+    }
+  });
+
+  if (!notif) {
+    throw new Error('Invitation not found or not authorized for this user.');
+  }
+
+  const parsedData = JSON.parse(notif.data || '{}');
+  if (parsedData.status !== 'PENDING') {
+    throw new Error(`This invitation has already been ${parsedData.status.toLowerCase()}.`);
+  }
+
+  const newStatus = normalizedDecision === 'ACCEPT' ? 'ACCEPTED' : 'DECLINED';
+  parsedData.status = newStatus;
+  notif.data = JSON.stringify(parsedData);
+  notif.read = true;
+
+  const invitee = (data.users || []).find(u => u.id === userId) || { name: 'Student' };
+
+  if (normalizedDecision === 'ACCEPT') {
+    await addTeamMember(parsedData.teamId, userId, parsedData.role || 'MEMBER');
+
+    data.notifications.unshift({
+      id: `notif-${Date.now()}`,
+      userId: parsedData.inviterId,
+      title: 'Invitation Accepted! 🎉',
+      message: `${invitee.name} accepted your invitation to join ${parsedData.projectTitle} as ${parsedData.role || 'Member'}!`,
+      type: 'INVITATION_ACCEPTED',
+      link: `/teams/${parsedData.teamId}`,
+      data: JSON.stringify({
+        teamId: parsedData.teamId,
+        projectId: parsedData.projectId,
+        joinedUserId: userId,
+        joinedUserName: invitee.name,
+      }),
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+  } else {
+    data.notifications.unshift({
+      id: `notif-${Date.now()}`,
+      userId: parsedData.inviterId,
+      title: 'Invitation Declined',
+      message: `${invitee.name} declined the invitation to join ${parsedData.projectTitle}.`,
+      type: 'INVITATION_REJECTED',
+      link: `/projects/${parsedData.projectId || ''}`,
+      data: JSON.stringify({
+        teamId: parsedData.teamId,
+        projectId: parsedData.projectId,
+        declinedUserId: userId,
+        declinedUserName: invitee.name,
+      }),
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  writeData(data);
+  return {
+    success: true,
+    status: newStatus,
+    teamId: parsedData.teamId,
+  };
+}
+

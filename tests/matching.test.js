@@ -10,6 +10,7 @@ import {
   calculateWorkloadCompatibility,
   evaluateTeamMatch,
   generateTeamRecommendations,
+  rankIndividualContributors,
 } from '../src/services/matching.js';
 
 test('Matching Engine: Weights validation', () => {
@@ -206,4 +207,87 @@ test('Matching Engine: Full team evaluation and candidate recommendations', () =
   assert.equal(best.members.length, 2);
   assert.ok(best.overallScore > 60);
   assert.ok(best.explanations.reasons.length > 0);
+});
+
+test('Senior AI Matching Engine: Semantic affinity, profile parsing, and ownedSkills ranking', () => {
+  const project = {
+    id: 'p-next',
+    title: 'Fullstack Next.js & PostgreSQL Portal',
+    category: 'Web Development',
+    description: 'Real-time student collaboration portal built with Next.js and PostgreSQL',
+    expectedTeamSize: 4,
+    weeklyMeetingHours: 4,
+    workloadHours: 60,
+    requirements: [
+      { skillName: 'Next.js', minProficiency: 4, isRequired: true, roleName: 'Frontend Lead' },
+      { skillName: 'PostgreSQL', minProficiency: 3, isRequired: true, roleName: 'Backend Engineer' },
+    ],
+  };
+
+  const directCandidate = {
+    id: 'cand-direct',
+    name: 'Direct Expert',
+    studentProfile: {
+      department: 'Computer Science',
+      interests: JSON.stringify(['Web Development', 'Next.js']),
+      preferredRoles: JSON.stringify(['Frontend Lead']),
+      weeklyAvailabilityHours: 18,
+      workloadCapacity: 20,
+    },
+    userSkills: [
+      { skill: { name: 'Next.js' }, proficiencyLevel: 5, verified: true },
+      { skill: { name: 'PostgreSQL' }, proficiencyLevel: 4, verified: true },
+    ],
+    availabilitySlots: [{ dayOfWeek: 1, startHour: 14, endHour: 18 }, { dayOfWeek: 3, startHour: 14, endHour: 18 }, { dayOfWeek: 5, startHour: 14, endHour: 18 }],
+  };
+
+  const semanticCandidate = {
+    id: 'cand-semantic',
+    name: 'Transferable Stack Engineer',
+    studentProfile: {
+      department: 'Software Engineering',
+      interests: JSON.stringify(['Web Development']),
+      preferredRoles: JSON.stringify(['Full-Stack Developer']),
+      weeklyAvailabilityHours: 16,
+      workloadCapacity: 20,
+    },
+    userSkills: [
+      { skill: { name: 'React' }, proficiencyLevel: 5, verified: true }, // semantic match -> Next.js
+      { skill: { name: 'Supabase' }, proficiencyLevel: 4, verified: true }, // semantic match -> PostgreSQL
+    ],
+    availabilitySlots: [{ dayOfWeek: 2, startHour: 10, endHour: 14 }],
+  };
+
+  const unrelatedCandidate = {
+    id: 'cand-unrelated',
+    name: 'Hardware Embedded Student',
+    studentProfile: {
+      department: 'Electrical Engineering',
+      interests: JSON.stringify(['Robotics']),
+      preferredRoles: JSON.stringify(['Hardware Engineer']),
+      weeklyAvailabilityHours: 6,
+      workloadCapacity: 10,
+      currentCommitments: 'Heavy lab thesis',
+    },
+    userSkills: [
+      { skill: { name: 'Verilog' }, proficiencyLevel: 4, verified: true },
+    ],
+    availabilitySlots: [],
+  };
+
+  const ranked = rankIndividualContributors(project, [unrelatedCandidate, semanticCandidate, directCandidate]);
+
+  assert.equal(ranked[0].id, 'cand-direct', 'Direct expert must rank #1');
+  assert.equal(ranked[1].id, 'cand-semantic', 'Semantic transferable engineer must rank #2');
+  assert.equal(ranked[2].id, 'cand-unrelated', 'Unrelated candidate must rank #3');
+
+  assert.ok(ranked[0].matchFitScore > ranked[1].matchFitScore);
+  assert.ok(ranked[1].matchFitScore > ranked[2].matchFitScore);
+
+  // Semantic candidate must show React/Supabase semantic matches
+  assert.ok(ranked[1].matchedSkills.some(s => s.name === 'React' && s.matchType === 'SEMANTIC'));
+  // Unrelated candidate must still expose ownedSkills ('Verilog') so UI never falls back to fake text
+  assert.equal(ranked[2].ownedSkills.length, 1);
+  assert.equal(ranked[2].ownedSkills[0].name, 'Verilog');
+  assert.ok(ranked[0].scoreBreakdown && ranked[0].scoreBreakdown.skillScore >= 85);
 });

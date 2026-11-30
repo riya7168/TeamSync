@@ -198,9 +198,16 @@ export default function ProjectsPage() {
                   <a href={`/projects/${project.id}`} className="btn btn-secondary" style={{ fontSize: '0.825rem', padding: '8px' }}>
                     Details
                   </a>
-                  <a href={`/projects/${project.id}/matches`} className="btn btn-primary" style={{ fontSize: '0.825rem', padding: '8px' }}>
+                  <a
+                    href={`/projects/${project.id}/matches`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{ fontSize: '0.825rem', padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
+                    title="Open Intelligent Match in new tab"
+                  >
                     <Sparkles size={14} />
-                    <span>Find Teams</span>
+                    <span>Intelligent Match ↗</span>
                   </a>
                 </div>
               </div>

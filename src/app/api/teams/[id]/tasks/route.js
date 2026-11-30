@@ -60,20 +60,20 @@ export async function PATCH(request) {
 
   try {
     const body = await request.json();
-    const { taskId, status, blockerDescription } = body;
+    const { taskId, status, blockerDescription, statusNote } = body;
 
     if (!taskId || !status) {
       return NextResponse.json({ error: 'taskId and status are required' }, { status: 400 });
     }
 
-    const task = await updateTaskStatus(taskId, status, session.id, blockerDescription);
+    const task = await updateTaskStatus(taskId, status, session.id, blockerDescription, statusNote);
 
     await logAudit({
       userId: session.id,
       action: 'TASK_STATUS_UPDATED',
       entityType: 'Task',
       entityId: taskId,
-      details: `Status transitioned to ${status}`,
+      details: statusNote ? `Status: ${status} — ${statusNote}` : `Status transitioned to ${status}`,
     });
 
     return NextResponse.json({ success: true, task });

@@ -75,9 +75,16 @@ export default function ProjectDetailsPage({ params }) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <a href={`/projects/${project.id}/matches`} className="btn btn-primary" style={{ padding: '12px 24px' }}>
+              <a
+                href={`/projects/${project.id}/matches`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                style={{ padding: '12px 24px', display: 'flex', alignItems: 'center', gap: '8px' }}
+                title="Open Intelligent Team Match Analysis in new tab"
+              >
                 <Sparkles size={18} />
-                <span>Find Matched Teams</span>
+                <span>Run Intelligent Match Analysis ↗</span>
               </a>
               {project.teams?.length > 0 && (
                 <a href={`/teams/${project.teams[0].id}`} className="btn btn-secondary" style={{ padding: '12px 24px' }}>

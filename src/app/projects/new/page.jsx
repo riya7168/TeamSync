@@ -87,8 +87,10 @@ export default function NewProjectPage() {
         return;
       }
 
-      // Route immediately to algorithmic matches
-      router.push(`/projects/${data.project.id}/matches`);
+      // Open Intelligent Team Match Analysis in a new browser window/tab
+      window.open(`/projects/${data.project.id}/matches`, '_blank');
+      // Navigate current tab to the created project details
+      router.push(`/projects/${data.project.id}`);
     } catch (err) {
       setError(err.message || 'Submission failed');
       setLoading(false);
@@ -111,6 +113,118 @@ export default function NewProjectPage() {
           <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
             Set team requirements, skill criteria, and workload expectations for algorithmic candidate matching.
           </p>
+        </div>
+
+        {/* 1-Click Project Templates (Full-Stack React/Next.js, AI, IoT) */}
+        <div style={{
+          background: 'rgba(255, 255, 255, 0.95)',
+          padding: '18px 20px',
+          borderRadius: '16px',
+          border: '1px solid #e7e2da',
+          marginBottom: '24px',
+          boxShadow: '0 4px 16px rgba(28, 25, 23, 0.04)',
+        }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#c25e38', marginBottom: '8px' }}>
+            ⚡ Quick-Fill Project Templates
+          </div>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setTitle('CloudScale: Full-Stack React & Next.js Analytics Hub');
+                setDescription('Modern cloud SaaS web application built using Next.js 15, React 19, PostgreSQL, and Node.js. Features real-time telemetry, collaborative dashboards, and API microservices.');
+                setCategory('Web Development');
+                setExpectedTeamSize(4);
+                setWeeklyMeetingHours(4);
+                setRequirements([
+                  { skillId: 'sk-nextjs', minProficiency: 4, roleName: 'Frontend Lead', isRequired: true },
+                  { skillId: 'sk-react', minProficiency: 4, roleName: 'UI Component Engineer', isRequired: true },
+                  { skillId: 'sk-postgres', minProficiency: 3, roleName: 'Backend & Database Lead', isRequired: true },
+                  { skillId: 'sk-nodejs', minProficiency: 3, roleName: 'API Microservices Lead', isRequired: true },
+                  { skillId: 'sk-tailwind', minProficiency: 3, roleName: 'UI/UX Designer', isRequired: false },
+                ]);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 14px',
+                borderRadius: '8px',
+                border: '1px solid #c25e38',
+                backgroundColor: '#fbf0eb',
+                color: '#c25e38',
+                fontWeight: '600',
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+              }}
+            >
+              <span>🚀 Full-Stack (React 19 & Next.js 15)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setTitle('NeuroVision: Autonomous Drone Vision Capstone');
+                setDescription('Computer vision and edge localization pipeline built on PyTorch, Python, OpenCV, and ROS 2 for obstacle detection in low-light environments.');
+                setCategory('AI/ML');
+                setExpectedTeamSize(4);
+                setWeeklyMeetingHours(5);
+                setRequirements([
+                  { skillId: 'sk-pytorch', minProficiency: 4, roleName: 'Perception Lead', isRequired: true },
+                  { skillId: 'sk-python', minProficiency: 4, roleName: 'AI Model Engineer', isRequired: true },
+                  { skillId: 'sk-fastapi', minProficiency: 3, roleName: 'Inference Service Lead', isRequired: true },
+                  { skillId: 'sk-docker', minProficiency: 3, roleName: 'Containerization & Infra', isRequired: false },
+                ]);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 14px',
+                borderRadius: '8px',
+                border: '1px solid #d6cfc5',
+                backgroundColor: '#ffffff',
+                color: '#1c1917',
+                fontWeight: '600',
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+              }}
+            >
+              <span>🤖 AI / Machine Learning Suite</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setTitle('FinFlow: Decentralized Micro-Lending Portal');
+                setDescription('Decentralized financial ledger and web portal for peer-to-peer student micro-loans with smart contract verification and risk evaluation.');
+                setCategory('FinTech');
+                setExpectedTeamSize(4);
+                setWeeklyMeetingHours(4);
+                setRequirements([
+                  { skillId: 'sk-react', minProficiency: 4, roleName: 'Web Portal Lead', isRequired: true },
+                  { skillId: 'sk-nodejs', minProficiency: 4, roleName: 'Smart Contract / API Lead', isRequired: true },
+                  { skillId: 'sk-postgres', minProficiency: 3, roleName: 'Ledger Database Architect', isRequired: true },
+                  { skillId: 'sk-solidity', minProficiency: 3, roleName: 'Web3 Protocol Engineer', isRequired: false },
+                ]);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 14px',
+                borderRadius: '8px',
+                border: '1px solid #d6cfc5',
+                backgroundColor: '#ffffff',
+                color: '#1c1917',
+                fontWeight: '600',
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+              }}
+            >
+              <span>💳 FinTech & Distributed Web</span>
+            </button>
+          </div>
         </div>
 
         {error && (
@@ -292,10 +406,10 @@ export default function NewProjectPage() {
               type="submit"
               disabled={loading}
               className="btn btn-primary"
-              style={{ padding: '12px 24px' }}
+              style={{ padding: '12px 24px', display: 'flex', alignItems: 'center', gap: '8px' }}
             >
               <Sparkles size={16} />
-              <span>{loading ? 'Creating & Matching...' : 'Publish & Compute Team Matches'}</span>
+              <span>{loading ? 'Creating & Matching...' : 'Publish & Run Match Analysis (Opens in New Window ↗)'}</span>
             </button>
           </div>
         </form>

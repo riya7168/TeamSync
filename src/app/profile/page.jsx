@@ -13,6 +13,7 @@ import {
   Layers,
   BookOpen,
 } from 'lucide-react';
+import AvatarUploader from '@/components/common/AvatarUploader';
 
 export default function ProfilePage() {
   const [user, setUser] = useState(null);
@@ -165,6 +166,13 @@ export default function ProfilePage() {
       });
 
       if (res.ok) {
+        const data = await res.json();
+        if (data.user) {
+          setUser(data.user);
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('teamsync-user-updated', { detail: data.user }));
+          }
+        }
         setSuccessMessage('Profile and competency credentials successfully updated!');
         setTimeout(() => setSuccessMessage(''), 4000);
       }
@@ -229,6 +237,13 @@ export default function ProfilePage() {
             <CheckCircle2 size={18} />
             <span>{successMessage}</span>
           </div>
+        )}
+
+        {user && (
+          <AvatarUploader
+            user={user}
+            onSaved={(updatedUser) => setUser(updatedUser)}
+          />
         )}
 
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>

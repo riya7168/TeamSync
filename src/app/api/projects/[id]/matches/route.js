@@ -5,6 +5,7 @@ import {
   validateWeights,
   generateTeamRecommendations,
   evaluateTeamMatch,
+  rankIndividualContributors,
 } from '@/services/matching';
 
 export async function GET(request, { params }) {
@@ -18,6 +19,9 @@ export async function GET(request, { params }) {
 
     const allCandidates = await getAllStudentCandidates();
 
+    // Generate ranked individual contributors (top 15-20 candidates)
+    const topContributors = rankIndividualContributors(project, allCandidates, DEFAULT_WEIGHTS);
+
     // Filter out candidates already assigned or project owner if desired, or include all for recommendation
     const recommendations = generateTeamRecommendations(project, allCandidates, {
       targetSize: project.expectedTeamSize || 4,
@@ -30,9 +34,11 @@ export async function GET(request, { params }) {
         title: project.title,
         expectedTeamSize: project.expectedTeamSize,
         weeklyMeetingHours: project.weeklyMeetingHours,
+        teams: project.teams || [],
       },
       weights: DEFAULT_WEIGHTS,
       candidatePoolCount: allCandidates.length,
+      topContributors,
       recommendations,
     });
   } catch (error) {

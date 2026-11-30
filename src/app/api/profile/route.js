@@ -24,6 +24,21 @@ export async function PUT(request) {
 
   try {
     const body = await request.json();
+
+    if (body.avatarUrl !== undefined && body.avatarUrl !== null && body.avatarUrl !== '') {
+      if (typeof body.avatarUrl !== 'string') {
+        return NextResponse.json({ error: 'Invalid avatar format' }, { status: 400 });
+      }
+      const isHttp = body.avatarUrl.startsWith('http://') || body.avatarUrl.startsWith('https://');
+      const isDataImg = /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(body.avatarUrl);
+      if (!isHttp && !isDataImg) {
+        return NextResponse.json({ error: 'Avatar must be a valid image upload or http(s) URL' }, { status: 400 });
+      }
+      if (body.avatarUrl.length > 750000) {
+        return NextResponse.json({ error: 'Image is too large. Please upload a smaller image.' }, { status: 400 });
+      }
+    }
+
     const updatedUser = await updateUserProfile(session.id, body);
 
     await logAudit({

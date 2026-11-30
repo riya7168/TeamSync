@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -14,11 +14,20 @@ import {
   AlertTriangle,
   ChevronRight,
   ShieldAlert,
+  Sparkles,
+  History,
+  MessageSquarePlus,
 } from 'lucide-react';
+import UserAvatar from '@/components/common/UserAvatar';
 
 export default function KanbanBoard({ team, currentUser, onRefresh }) {
   const [tasks, setTasks] = useState(team.tasks || []);
   const [deliverables, setDeliverables] = useState(team.deliverables || []);
+
+  useEffect(() => {
+    setTasks(team.tasks || []);
+    setDeliverables(team.deliverables || []);
+  }, [team.tasks, team.deliverables]);
   const [showNewTaskModal, setShowNewTaskModal] = useState(false);
   const [showDeliverableModal, setShowDeliverableModal] = useState(false);
   const [selectedTaskForDel, setSelectedTaskForDel] = useState(null);
@@ -43,6 +52,47 @@ export default function KanbanBoard({ team, currentUser, onRefresh }) {
   const [reviewComments, setReviewComments] = useState('');
   const [reviewScore, setReviewScore] = useState(10);
   const [reviewError, setReviewError] = useState('');
+
+  // Status & work log modal state
+  const [showStatusModal, setShowStatusModal] = useState(false);
+  const [selectedTaskForStatus, setSelectedTaskForStatus] = useState(null);
+  const [statusChoice, setStatusChoice] = useState('IN_PROGRESS');
+  const [statusNote, setStatusNote] = useState('');
+  const [statusSubmitting, setStatusSubmitting] = useState(false);
+
+  const openStatusUpdateModal = (task, suggestedStatus) => {
+    setSelectedTaskForStatus(task);
+    setStatusChoice(suggestedStatus || (task.status === 'TODO' ? 'IN_PROGRESS' : 'COMPLETED'));
+    setStatusNote('');
+    setShowStatusModal(true);
+  };
+
+  const handleSubmitStatusUpdate = async (e) => {
+    e.preventDefault();
+    if (!selectedTaskForStatus || !statusNote.trim()) return;
+    setStatusSubmitting(true);
+    try {
+      const res = await fetch(`/api/teams/${team.id}/tasks`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          taskId: selectedTaskForStatus.id,
+          status: statusChoice,
+          statusNote: statusNote.trim(),
+        }),
+      });
+      if (res.ok) {
+        setShowStatusModal(false);
+        setSelectedTaskForStatus(null);
+        setStatusNote('');
+        onRefresh();
+      }
+    } catch (err) {
+      console.error('Status update error:', err);
+    } finally {
+      setStatusSubmitting(false);
+    }
+  };
 
   const COLUMNS = [
     { key: 'TODO', title: 'To Do', color: 'var(--text-muted)' },
@@ -259,15 +309,30 @@ export default function KanbanBoard({ team, currentUser, onRefresh }) {
                         {/* Assignee & Footer */}
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-light)', paddingTop: '10px', marginTop: '4px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                            <User size={13} color="var(--primary)" />
+                            {assignee ? (
+                              <UserAvatar user={assignee} size={20} />
+                            ) : (
+                              <User size={13} color="var(--primary)" />
+                            )}
                             <span>{assignee ? assignee.name.split(' ')[0] : 'Unassigned'}</span>
                           </div>
 
                           {/* Quick Status Transition Buttons */}
-                          <div style={{ display: 'flex', gap: '4px' }}>
+                          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => openStatusUpdateModal(task)}
+                              className="btn btn-secondary"
+                              style={{ padding: '4px 8px', fontSize: '0.7rem' }}
+                              title="Log work update & change status"
+                            >
+                              <MessageSquarePlus size={11} />
+                              <span>Status</span>
+                            </button>
+
                             {task.status === 'TODO' && (
                               <button
-                                onClick={() => handleStatusChange(task.id, 'IN_PROGRESS')}
+                                onClick={() => openStatusUpdateModal(task, 'IN_PROGRESS')}
                                 className="btn btn-secondary"
                                 style={{ padding: '4px 8px', fontSize: '0.7rem' }}
                                 title="Start task"
@@ -556,6 +621,138 @@ export default function KanbanBoard({ team, currentUser, onRefresh }) {
                 <button type="submit" className="btn btn-primary">Sign & Record Review</button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: Update Status & Log Work Contribution */}
+      {showStatusModal && selectedTaskForStatus && (
+        <div style={{
+          position: 'fixed',
+          top: 0, left: 0, right: 0, bottom: 0,
+          backgroundColor: 'rgba(0,0,0,0.5)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 100,
+          padding: '20px',
+        }}>
+          <div className="card" style={{ maxWidth: '480px', width: '100%', padding: '26px' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: '700', marginBottom: '4px' }}>Update Task Status & Work Log</h3>
+            <p style={{ fontSize: '0.825rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
+              Task: <strong>{selectedTaskForStatus.title}</strong>
+            </p>
+            <form onSubmit={handleSubmitStatusUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>New Status</label>
+                <select
+                  value={statusChoice}
+                  onChange={e => setStatusChoice(e.target.value)}
+                >
+                  <option value="TODO">To Do</option>
+                  <option value="IN_PROGRESS">In Progress (+0.5 pts)</option>
+                  <option value="IN_REVIEW">In Review (+1.0 pts)</option>
+                  <option value="COMPLETED">Completed (+1.5 pts)</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>
+                  What did you do? (Logged in Contribution History) *
+                </label>
+                <textarea
+                  required
+                  rows="3"
+                  placeholder="Describe the changes, code pushed, or progress made..."
+                  value={statusNote}
+                  onChange={e => setStatusNote(e.target.value)}
+                />
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
+                <button type="button" onClick={() => setShowStatusModal(false)} className="btn btn-secondary">Cancel</button>
+                <button type="submit" disabled={statusSubmitting} className="btn btn-primary">
+                  {statusSubmitting ? 'Saving...' : 'Save Status & Contribution'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Latest Contribution & Team Contribution History */}
+      {(team.contributions || []).length > 0 && (
+        <div className="card" style={{ padding: '22px', marginTop: '28px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <History size={18} color="var(--primary)" />
+              <h3 style={{ fontSize: '1.1rem', fontWeight: '700' }}>Latest Contribution & History</h3>
+            </div>
+            <span className="badge badge-primary">{team.contributions.length} Total Events</span>
+          </div>
+
+          {(() => {
+            const latest = team.latestContribution || team.contributions[0];
+            return (
+              <div style={{
+                padding: '14px 16px',
+                borderRadius: '12px',
+                background: 'linear-gradient(135deg, #fbf0eb 0%, #fffaf7 100%)',
+                border: '1.5px solid #f2cebe',
+                marginBottom: '14px',
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.7rem', fontWeight: '800', textTransform: 'uppercase', color: '#c25e38' }}>
+                    <Sparkles size={12} />
+                    <span>Latest Contribution</span>
+                  </span>
+                  <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
+                    +{latest.weight} pts
+                  </span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                  <UserAvatar user={latest.user} name={latest.user?.name || 'Teammate'} size={32} />
+                  <div>
+                    <div style={{ fontWeight: '700', fontSize: '0.88rem', color: '#1c1917' }}>{latest.title}</div>
+                    <div style={{ fontSize: '0.8rem', color: '#44403c', marginTop: '2px' }}>{latest.details}</div>
+                    <div style={{ fontSize: '0.72rem', color: '#78716c', marginTop: '3px' }}>
+                      By <strong>{latest.user?.name || 'Teammate'}</strong> • {latest.timestamp ? new Date(latest.timestamp).toLocaleString() : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
+            {team.contributions.slice(0, 8).map((evt, idx) => (
+              <div
+                key={`${evt.id}-${idx}`}
+                style={{
+                  padding: '10px 12px',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: 'var(--radius-md)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  gap: '8px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flex: 1 }}>
+                  <UserAvatar user={evt.user} name={evt.user?.name || 'Teammate'} size={26} />
+                  <div>
+                    <div style={{ fontWeight: '600', fontSize: '0.8rem' }}>{evt.title}</div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '2px' }}>{evt.details}</div>
+                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                      {evt.user?.name || 'Teammate'} • {evt.timestamp ? new Date(evt.timestamp).toLocaleDateString() : ''}
+                    </div>
+                  </div>
+                </div>
+                <span className="badge badge-gray" style={{ fontSize: '0.66rem', whiteSpace: 'nowrap' }}>
+                  +{evt.weight} pts
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       )}
