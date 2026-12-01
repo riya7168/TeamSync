@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
+import Link from 'next/link';
 import {
   Sparkles,
   Users,
@@ -141,7 +142,7 @@ export default function ProjectMatchesPage({ params }) {
     return (
       <div className="container" style={{ padding: '60px 0', textAlign: 'center' }}>
         <h2>Project Not Found</h2>
-        <a href="/projects" className="btn btn-primary" style={{ marginTop: '16px' }}>Return to Projects</a>
+        <Link href="/projects" className="btn btn-primary" style={{ marginTop: '16px' }}>Return to Projects</Link>
       </div>
     );
   }
@@ -171,9 +172,9 @@ export default function ProjectMatchesPage({ params }) {
         {/* Header Breadcrumbs & Title */}
         <div style={{ marginBottom: '28px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: '#78716c', marginBottom: '8px' }}>
-            <a href="/projects">Projects</a>
+            <Link href="/projects">Projects</Link>
             <span>/</span>
-            <a href={`/projects/${projectId}`}>{project.title}</a>
+            <Link href={`/projects/${projectId}`}>{project.title}</Link>
             <span>/</span>
             <span style={{ color: '#c25e38', fontWeight: '600' }}>Intelligent Team Match Analysis</span>
           </div>

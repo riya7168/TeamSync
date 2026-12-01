@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import {
   Users,
   FolderKanban,
@@ -166,15 +167,19 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <a href="/projects/new" className="btn btn-secondary">
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <Link href="/admin" className="btn btn-secondary">
+              <History size={15} />
+              <span>Project History</span>
+            </Link>
+            <Link href="/projects/new" className="btn btn-secondary">
               <FolderKanban size={15} />
               <span>New Project</span>
-            </a>
-            <a href="/projects/proj-teamsync/matches" className="btn btn-primary">
+            </Link>
+            <Link href="/projects/proj-teamsync/matches" className="btn btn-primary">
               <SlidersHorizontal size={15} />
               <span>Team Matcher</span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -241,9 +246,9 @@ export default function DashboardPage() {
                 </div>
               </div>
             </div>
-            <a href="/login?redirect=/dashboard" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '0.825rem' }}>
+            <Link href="/login?redirect=/dashboard" className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '0.825rem' }}>
               Sign in now
-            </a>
+            </Link>
           </div>
         ) : null}
 
@@ -325,9 +330,9 @@ export default function DashboardPage() {
                 </p>
               </div>
               {activeTeam && (
-                <a href={`/teams/${activeTeam.id}/tasks`} className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.75rem' }}>
+                <Link href={`/teams/${activeTeam.id}/tasks`} className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.75rem' }}>
                   Task Board
-                </a>
+                </Link>
               )}
             </div>
 
@@ -338,9 +343,9 @@ export default function DashboardPage() {
             ) : assignedTasks.length === 0 ? (
               <div style={{ padding: '28px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.875rem', background: '#faf8f5', borderRadius: '10px' }}>
                 No tasks assigned to you yet. Check your{' '}
-                <a href={activeTeam ? `/teams/${activeTeam.id}/tasks` : '/projects'} style={{ color: '#c25e38', fontWeight: '600' }}>
+                <Link href={activeTeam ? `/teams/${activeTeam.id}/tasks` : '/projects'} style={{ color: '#c25e38', fontWeight: '600' }}>
                   team task board
-                </a>{' '}
+                </Link>{' '}
                 to pick up work.
               </div>
             ) : (
@@ -432,10 +437,10 @@ export default function DashboardPage() {
                 </p>
               </div>
               {activeTeam && (
-                <a href={`/teams/${activeTeam.id}/analytics`} className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.75rem' }}>
+                <Link href={`/teams/${activeTeam.id}/analytics`} className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.75rem' }}>
                   <TrendingUp size={13} />
                   <span>Analytics</span>
-                </a>
+                </Link>
               )}
             </div>
 
@@ -554,9 +559,9 @@ export default function DashboardPage() {
                 Matching your skills in React, Next.js, PostgreSQL, and Node.js
               </p>
             </div>
-            <a href="/projects" className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.825rem' }}>
+            <Link href="/projects" className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.825rem' }}>
               View All ({projects.length})
-            </a>
+            </Link>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
@@ -569,9 +574,9 @@ export default function DashboardPage() {
                 </p>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-light)', paddingTop: '9px' }}>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Team: {p.expectedTeamSize} members</span>
-                  <a href={`/projects/${p.id}/matches`} className="btn btn-primary" style={{ padding: '4px 10px', fontSize: '0.75rem' }}>
+                  <Link href={`/projects/${p.id}/matches`} className="btn btn-primary" style={{ padding: '4px 10px', fontSize: '0.75rem' }}>
                     View Matches
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))}

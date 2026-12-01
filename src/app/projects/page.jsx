@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   FolderKanban,
   Search,
@@ -56,10 +57,10 @@ export default function ProjectsPage() {
             </p>
           </div>
 
-          <a href="/projects/new" className="btn btn-primary" style={{ padding: '12px 20px' }}>
+          <Link href="/projects/new" className="btn btn-primary" style={{ padding: '12px 20px' }}>
             <Plus size={16} />
             <span>Create New Project</span>
-          </a>
+          </Link>
         </div>
 
         {/* Search & Category Filter Bar */}
@@ -142,9 +143,9 @@ export default function ProjectsPage() {
                 </div>
 
                 <h3 style={{ fontSize: '1.2rem', fontWeight: '700', lineHeight: 1.3, marginBottom: '8px', color: 'var(--text-primary)' }}>
-                  <a href={`/projects/${project.id}`} style={{ hover: { color: 'var(--primary)' } }}>
+                  <Link href={`/projects/${project.id}`}>
                     {project.title}
-                  </a>
+                  </Link>
                 </h3>
 
                 <p style={{
@@ -195,15 +196,15 @@ export default function ProjectsPage() {
 
                 {/* Actions */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '16px' }}>
-                  <a href={`/projects/${project.id}`} className="btn btn-secondary" style={{ fontSize: '0.825rem', padding: '8px' }}>
+                  <Link href={`/projects/${project.id}`} className="btn btn-secondary" style={{ fontSize: '0.825rem', padding: '8px' }}>
                     Details
-                  </a>
+                  </Link>
                   <a
                     href={`/projects/${project.id}/matches`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary"
-                    style={{ fontSize: '0.825rem', padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}
+                    style={{ fontSize: '0.78rem', padding: '8px 6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', whiteSpace: 'nowrap' }}
                     title="Open Intelligent Match in new tab"
                   >
                     <Sparkles size={14} />

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
+import Link from 'next/link';
 import {
   FolderKanban,
   Sparkles,
@@ -43,7 +44,7 @@ export default function ProjectDetailsPage({ params }) {
     return (
       <div className="container" style={{ padding: '60px 0', textAlign: 'center' }}>
         <h2>Project not found</h2>
-        <a href="/projects" className="btn btn-primary" style={{ marginTop: '16px' }}>Return to Projects</a>
+        <Link href="/projects" className="btn btn-primary" style={{ marginTop: '16px' }}>Return to Projects</Link>
       </div>
     );
   }
@@ -53,7 +54,7 @@ export default function ProjectDetailsPage({ params }) {
       <div className="container">
         {/* Breadcrumb */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-          <a href="/projects">Projects</a>
+          <Link href="/projects">Projects</Link>
           <span>/</span>
           <span style={{ color: 'var(--primary)', fontWeight: '600' }}>{project.title}</span>
         </div>
@@ -87,10 +88,10 @@ export default function ProjectDetailsPage({ params }) {
                 <span>Run Intelligent Match Analysis ↗</span>
               </a>
               {project.teams?.length > 0 && (
-                <a href={`/teams/${project.teams[0].id}`} className="btn btn-secondary" style={{ padding: '12px 24px' }}>
+                <Link href={`/teams/${project.teams[0].id}`} className="btn btn-secondary" style={{ padding: '12px 24px' }}>
                   <Users size={18} />
                   <span>Open Active Workspace</span>
-                </a>
+                </Link>
               )}
             </div>
           </div>

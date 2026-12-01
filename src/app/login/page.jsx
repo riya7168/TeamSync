@@ -273,26 +273,18 @@ function LoginForm() {
         </div>
 
         <div>
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: '6px',
-          }}>
-            <label
-              htmlFor="login-password"
-              style={{
-                fontSize: '0.8rem',
-                fontWeight: '600',
-                color: '#44403c',
-              }}
-            >
-              Password
-            </label>
-            <span style={{ fontSize: '0.725rem', color: '#78716c' }}>
-              Default: <code style={{ background: '#f5f5f4', padding: '1px 4px', borderRadius: '4px' }}>TeamSync2026!</code>
-            </span>
-          </div>
+          <label
+            htmlFor="login-password"
+            style={{
+              display: 'block',
+              fontSize: '0.8rem',
+              fontWeight: '600',
+              marginBottom: '6px',
+              color: '#44403c',
+            }}
+          >
+            Password
+          </label>
           <div style={{ position: 'relative' }}>
             <div style={{
               position: 'absolute',

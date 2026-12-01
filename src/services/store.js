@@ -13,6 +13,7 @@ import fs from 'fs';
 import path from 'path';
 import { supabaseDb } from '../lib/supabase-client.js';
 import { supabaseQuery } from '../lib/supabase-db.js';
+import { buildProjectHistoryOverview } from '../lib/project-history.js';
 import {
   SYNTHETIC_SKILLS,
   SYNTHETIC_STUDENTS,
@@ -425,7 +426,14 @@ export async function getAllProjects() {
   }
 
   const data = readData();
-  return data.projects.map(p => {
+  const seenIds = new Set();
+  return data.projects
+    .filter(p => {
+      if (!p || !p.id || seenIds.has(p.id)) return false;
+      seenIds.add(p.id);
+      return true;
+    })
+    .map(p => {
     const owner = data.users.find(u => u.id === p.ownerId);
     const requirements = (p.requirements || []).map(r => {
       const skill = data.skills.find(s => s.id === r.skillId);
@@ -525,7 +533,8 @@ export async function createProject({
   }
 
   const data = readData();
-  const id = `proj-${Date.now()}`;
+  const suffix = Math.random().toString(36).substring(2, 6);
+  const id = `proj-${Date.now()}-${suffix}`;
   const newProject = {
     id,
     title,
@@ -546,7 +555,7 @@ export async function createProject({
   data.projects.unshift(newProject);
 
   // Automatically instantiate a default team for this project with the creator as Lead
-  const teamId = `team-${Date.now()}`;
+  const teamId = `team-${Date.now()}-${suffix}`;
   const newTeam = {
     id: teamId,
     name: `${title.slice(0, 24)} Team`,
@@ -1614,5 +1623,38 @@ export async function respondToTeamInvitation({ invitationId, userId, decision }
     status: newStatus,
     teamId: parsedData.teamId,
   };
+}
+
+export async function getAdminProjectsHistory() {
+  if (isSupabaseAvailable()) {
+    try {
+      const overview = await supabaseDb.getAdminProjectsHistory();
+      if (overview && overview.projects && overview.projects.length > 0) {
+        return overview;
+      }
+    } catch (dbErr) {
+      console.warn('Supabase getAdminProjectsHistory failed, falling back to local store:', dbErr.message);
+    }
+  }
+
+  const data = readData();
+  const usersMap = new Map(data.users.map(u => [u.id, u]));
+  const memberships = data.teams.flatMap(t =>
+    (t.memberships || []).map(m => ({
+      teamId: t.id,
+      userId: m.userId,
+      role: m.role,
+      joinedAt: m.joinedAt,
+    }))
+  );
+
+  return buildProjectHistoryOverview({
+    projects: data.projects || [],
+    teams: data.teams || [],
+    memberships,
+    tasks: data.tasks || [],
+    contributions: data.contributions || [],
+    usersMap,
+  });
 }
 

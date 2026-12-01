@@ -1,22 +1,25 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+import Link from 'next/link';
 import {
   Users,
   FolderKanban,
   SlidersHorizontal,
   LayoutDashboard,
+  ShieldCheck,
   LogIn,
   UserPlus,
   LogOut,
-  User,
   Menu,
   X,
 } from 'lucide-react';
 import Logo from '../common/Logo';
 import UserAvatar from '../common/UserAvatar';
 import NotificationDropdown from './NotificationDropdown';
+
+const SESSION_CACHE_KEY = 'teamsync_user_ui';
 
 export default function Navbar() {
   const router = useRouter();
@@ -25,44 +28,101 @@ export default function Navbar() {
   const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const loadSession = () => {
-    fetch('/api/auth/me')
-      .then(res => res.json())
-      .then(data => {
-        if (data.authenticated) {
-          setUser(data.user);
-        } else {
-          setUser(null);
-        }
-      })
-      .catch(() => setUser(null))
-      .finally(() => setLoading(false));
-  };
+  const loadSession = useCallback(async (retryCount = 0) => {
+    try {
+      const res = await fetch('/api/auth/me', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+      });
 
+      if (!res.ok) {
+        // Retry once on transient 5xx dev recompile errors without dropping UI auth
+        if (retryCount < 1) {
+          setTimeout(() => loadSession(retryCount + 1), 400);
+          return;
+        }
+        setLoading(false);
+        return;
+      }
+
+      const data = await res.json();
+      if (data.authenticated && data.user) {
+        setUser(data.user);
+        try {
+          sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify({
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            role: data.user.role,
+            avatarUrl: data.user.avatarUrl || null,
+          }));
+        } catch {}
+      } else if (data.authenticated === false) {
+        setUser(null);
+        try {
+          sessionStorage.removeItem(SESSION_CACHE_KEY);
+        } catch {}
+      }
+      setLoading(false);
+    } catch {
+      if (retryCount < 1) {
+        setTimeout(() => loadSession(retryCount + 1), 400);
+        return;
+      }
+      setLoading(false);
+    }
+  }, []);
+
+  // Hydrate immediately from sessionStorage cache so navigation never flashes logged out,
+  // then verify live session with /api/auth/me
   useEffect(() => {
-    loadSession();
-  }, [pathname]);
+    try {
+      const cached = sessionStorage.getItem(SESSION_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed.id) {
+          setUser(prev => prev || parsed);
+          setLoading(false);
+        }
+      }
+    } catch {}
+    loadSession(0);
+  }, [pathname, loadSession]);
 
   useEffect(() => {
     const handleUserUpdated = (e) => {
       if (e.detail) {
         setUser(e.detail);
+        try {
+          sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify({
+            id: e.detail.id,
+            name: e.detail.name,
+            email: e.detail.email,
+            role: e.detail.role,
+            avatarUrl: e.detail.avatarUrl || null,
+          }));
+        } catch {}
       } else {
-        loadSession();
+        loadSession(0);
       }
     };
     window.addEventListener('teamsync-user-updated', handleUserUpdated);
     return () => window.removeEventListener('teamsync-user-updated', handleUserUpdated);
-  }, []);
+  }, [loadSession]);
 
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
-      setUser(null);
-      router.push('/login');
-      router.refresh();
     } catch (err) {
       console.error(err);
+    } finally {
+      try {
+        sessionStorage.removeItem(SESSION_CACHE_KEY);
+      } catch {}
+      setUser(null);
+      setMobileMenuOpen(false);
+      router.push('/login');
+      router.refresh();
     }
   };
 
@@ -89,6 +149,12 @@ export default function Navbar() {
       href: '/teams/team-alpha',
       icon: Users,
       active: pathname.startsWith('/teams'),
+    },
+    {
+      label: 'Team Owner',
+      href: '/admin',
+      icon: ShieldCheck,
+      active: pathname.startsWith('/admin'),
     },
     ...(user
       ? [
@@ -121,17 +187,17 @@ export default function Navbar() {
         alignItems: 'center',
         justifyContent: 'space-between',
         height: '68px',
-        padding: '0 clamp(20px, 3.5vw, 48px)',
+        padding: '0 clamp(16px, 3.5vw, 48px)',
         boxSizing: 'border-box',
       }}>
         {/* Brand Logo anchored to Left Corner */}
-        <a href="/" style={{
+        <Link href="/" style={{
           display: 'flex',
           alignItems: 'center',
           flexShrink: 0,
         }}>
           <Logo size={32} textSize="1.25rem" />
-        </a>
+        </Link>
 
         {/* Spacious Centered Navigation Links */}
         <nav style={{
@@ -142,7 +208,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const Icon = link.icon;
             return (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className={`nav-link ${link.active ? 'active' : ''}`}
@@ -162,7 +228,7 @@ export default function Navbar() {
               >
                 <Icon size={16} style={{ opacity: link.active ? 1 : 0.8 }} />
                 <span>{link.label}</span>
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -171,15 +237,15 @@ export default function Navbar() {
         <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '12px',
+          gap: '10px',
           flexShrink: 0,
         }}>
           {/* Desktop Auth Controls */}
-          {!loading && user ? (
+          {user ? (
             <div className="desktop-auth" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <NotificationDropdown />
 
-              <a
+              <Link
                 href="/profile"
                 style={{
                   display: 'flex',
@@ -199,7 +265,7 @@ export default function Navbar() {
                 <span className="badge badge-primary" style={{ fontSize: '0.65rem', padding: '2px 6px' }}>
                   {user.role}
                 </span>
-              </a>
+              </Link>
 
               <button
                 onClick={handleLogout}
@@ -218,7 +284,7 @@ export default function Navbar() {
             </div>
           ) : !loading ? (
             <div className="desktop-auth" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <a
+              <Link
                 href="/login"
                 style={{
                   display: 'inline-flex',
@@ -232,20 +298,12 @@ export default function Navbar() {
                   whiteSpace: 'nowrap',
                   transition: 'all var(--transition-fast)',
                 }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.color = '#c25e38';
-                  e.currentTarget.style.background = 'rgba(194, 94, 56, 0.08)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.color = '#57534e';
-                  e.currentTarget.style.background = 'transparent';
-                }}
               >
                 <LogIn size={15} />
                 <span>Sign In</span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/register"
                 className="btn btn-primary"
                 style={{
@@ -258,14 +316,35 @@ export default function Navbar() {
               >
                 <UserPlus size={15} />
                 <span>Get Started</span>
-              </a>
+              </Link>
             </div>
-          ) : null}
+          ) : (
+            <div style={{ width: '120px', height: '34px', borderRadius: '9999px', backgroundColor: 'rgba(214, 207, 197, 0.35)' }} />
+          )}
 
-          {/* Mobile Notification Bell */}
-          {!loading && user && (
-            <div className="mobile-notif-btn" style={{ display: 'none' }}>
+          {/* Compact Mobile/Tablet Auth Bar (always shows Notification Bell + User Pill on <= 768px) */}
+          {user && (
+            <div className="mobile-notif-btn" style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
               <NotificationDropdown />
+              <Link
+                href="/profile"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px 4px 5px',
+                  borderRadius: '9999px',
+                  background: 'rgba(255, 255, 255, 0.95)',
+                  border: '1px solid #d6cfc5',
+                  color: '#1c1917',
+                  fontWeight: '600',
+                  fontSize: '0.78rem',
+                }}
+                title={`${user.name} (${user.role})`}
+              >
+                <UserAvatar user={user} size={24} />
+                <span>{user.name.split(' ')[0]}</span>
+              </Link>
             </div>
           )}
 
@@ -301,7 +380,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const Icon = link.icon;
             return (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
@@ -318,14 +397,14 @@ export default function Navbar() {
               >
                 <Icon size={18} />
                 <span>{link.label}</span>
-              </a>
+              </Link>
             );
           })}
 
           <div style={{ borderTop: '1px solid #e7e2da', paddingTop: '12px', marginTop: '4px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {!loading && user ? (
+            {user ? (
               <>
-                <a
+                <Link
                   href="/profile"
                   onClick={() => setMobileMenuOpen(false)}
                   style={{
@@ -346,7 +425,7 @@ export default function Navbar() {
                   <span className="badge badge-primary" style={{ marginLeft: 'auto', fontSize: '0.65rem' }}>
                     {user.role}
                   </span>
-                </a>
+                </Link>
                 <button
                   onClick={handleLogout}
                   className="btn btn-secondary"
@@ -358,7 +437,7 @@ export default function Navbar() {
               </>
             ) : !loading ? (
               <div style={{ display: 'flex', gap: '10px' }}>
-                <a
+                <Link
                   href="/login"
                   className="btn btn-secondary"
                   style={{ flex: 1, padding: '10px', borderRadius: 'var(--radius-md)' }}
@@ -366,8 +445,8 @@ export default function Navbar() {
                 >
                   <LogIn size={15} />
                   <span>Sign In</span>
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/register"
                   className="btn btn-primary"
                   style={{ flex: 1, padding: '10px', borderRadius: 'var(--radius-md)' }}
@@ -375,7 +454,7 @@ export default function Navbar() {
                 >
                   <UserPlus size={15} />
                   <span>Get Started</span>
-                </a>
+                </Link>
               </div>
             ) : null}
           </div>
@@ -384,7 +463,7 @@ export default function Navbar() {
 
       {/* Responsive Style Overrides */}
       <style jsx global>{`
-        @media (max-width: 960px) {
+        @media (max-width: 1120px) {
           .desktop-nav {
             display: none !important;
           }

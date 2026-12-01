@@ -6,6 +6,9 @@ import {
   markAllNotificationsAsRead,
 } from '@/services/store';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(request) {
   const session = await getSession();
   if (!session) {

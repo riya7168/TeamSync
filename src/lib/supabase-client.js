@@ -3,6 +3,7 @@
  * Connects directly to Supabase PostgreSQL without Prisma ORM.
  */
 import { supabaseQuery, isSupabaseAvailable } from './supabase-db.js';
+import { buildProjectHistoryOverview } from './project-history.js';
 
 function formatUser(row, profile, skills = [], availability = []) {
   if (!row) return null;
@@ -383,7 +384,8 @@ export const supabaseDb = {
   },
 
   async createProject({ title, description, category, expectedTeamSize = 4, weeklyMeetingHours = 4, deadline, milestones = [], workloadHours = 60, ownerId, requirements = [] }) {
-    const id = `proj-${Date.now()}`;
+    const suffix = Math.random().toString(36).substring(2, 6);
+    const id = `proj-${Date.now()}-${suffix}`;
     const now = new Date();
     await supabaseQuery(
       `INSERT INTO "Project" (id, title, description, category, "expectedTeamSize", "weeklyMeetingHours", deadline, milestones, "workloadHours", status, "ownerId", "createdAt", "updatedAt")
@@ -415,7 +417,7 @@ export const supabaseDb = {
     }
 
     // Auto-create initial project team
-    const teamId = `team-${Date.now()}`;
+    const teamId = `team-${Date.now()}-${suffix}`;
     await supabaseQuery(
       `INSERT INTO "Team" (id, name, "projectId", status, "createdAt", "updatedAt") 
        VALUES ($1, $2, $3, $4, $5, $6)`,
@@ -1300,6 +1302,47 @@ export const supabaseDb = {
       contributionHistory: formattedContributions,
       myContributionPoints: Number(myContributionPoints.toFixed(1)),
     };
+  },
+
+  // --- ADMIN / TEAM OWNER PROJECT HISTORY ---
+  async getAdminProjectsHistory() {
+    const [projRes, teamRes, memRes] = await Promise.all([
+      supabaseQuery(
+        `SELECT p.*, u.name as "ownerName", u.email as "ownerEmail", u."avatarUrl" as "ownerAvatarUrl"
+         FROM "Project" p
+         LEFT JOIN "User" u ON p."ownerId" = u.id
+         ORDER BY p."createdAt" DESC`
+      ),
+      supabaseQuery('SELECT id, name, "projectId", status, "createdAt" FROM "Team"'),
+      supabaseQuery(
+        `SELECT tm.id, tm."teamId", tm."userId", tm.role, tm."joinedAt",
+                u.name as "userName", u.email as "userEmail", u.role as "userRole", u."avatarUrl"
+         FROM "TeamMembership" tm
+         JOIN "User" u ON tm."userId" = u.id
+         ORDER BY tm."joinedAt" ASC`
+      ),
+    ]);
+
+    const [taskRes, contribRes] = await Promise.all([
+      supabaseQuery(
+        'SELECT id, "teamId", title, status, "assignedToId", priority, "dueDate", "updatedAt" FROM "Task"'
+      ),
+      supabaseQuery(
+        `SELECT ce.id, ce."teamId", ce."userId", ce."taskId", ce."eventType", ce.title, ce.details, ce.weight, ce.timestamp,
+                u.name as "userName", u.email as "userEmail", u."avatarUrl" as "userAvatarUrl"
+         FROM "ContributionEvent" ce
+         LEFT JOIN "User" u ON ce."userId" = u.id
+         ORDER BY ce.timestamp DESC`
+      ),
+    ]);
+
+    return buildProjectHistoryOverview({
+      projects: projRes.rows,
+      teams: teamRes.rows,
+      memberships: memRes.rows,
+      tasks: taskRes.rows,
+      contributions: contribRes.rows,
+    });
   },
 
   // --- AUDIT LOG ---

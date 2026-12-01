@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Link from 'next/link';
 import {
   Camera,
   Upload,
@@ -238,9 +239,9 @@ export default function AvatarUploader({ user, onSaved, compact = false }) {
               <Camera size={15} />
               <span>{user.avatarUrl ? 'Change Photo' : 'Upload Photo'}</span>
             </button>
-            <a href="/profile" className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: '0.825rem' }}>
+            <Link href="/profile" className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: '0.825rem' }}>
               Edit Full Profile
-            </a>
+            </Link>
           </div>
         </div>
       )}

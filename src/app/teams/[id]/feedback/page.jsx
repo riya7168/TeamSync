@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
+import Link from 'next/link';
 import {
   Users,
   CheckSquare,
@@ -153,7 +154,7 @@ export default function TeamFeedbackPage({ params }) {
     return (
       <div className="container" style={{ padding: '60px 0', textAlign: 'center' }}>
         <h2>Team not found</h2>
-        <a href="/projects" className="btn btn-primary" style={{ marginTop: '16px' }}>Return to Projects</a>
+        <Link href="/projects" className="btn btn-primary" style={{ marginTop: '16px' }}>Return to Projects</Link>
       </div>
     );
   }
@@ -166,9 +167,9 @@ export default function TeamFeedbackPage({ params }) {
       <div className="container">
         {/* Navigation Breadcrumb */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-          <a href="/projects">Projects</a>
+          <Link href="/projects">Projects</Link>
           <span>/</span>
-          <a href={`/teams/${team.id}`}>{team.name}</a>
+          <Link href={`/teams/${team.id}`}>{team.name}</Link>
           <span>/</span>
           <span style={{ color: 'var(--primary)', fontWeight: '600' }}>Fairness & Disputes</span>
         </div>
@@ -185,22 +186,22 @@ export default function TeamFeedbackPage({ params }) {
           </div>
 
           <div style={{ display: 'flex', gap: '8px' }}>
-            <a href={`/teams/${team.id}`} className="btn btn-secondary" style={{ padding: '9px 16px' }}>
+            <Link href={`/teams/${team.id}`} className="btn btn-secondary" style={{ padding: '9px 16px' }}>
               <Users size={16} />
               <span>Overview</span>
-            </a>
-            <a href={`/teams/${team.id}/tasks`} className="btn btn-secondary" style={{ padding: '9px 16px' }}>
+            </Link>
+            <Link href={`/teams/${team.id}/tasks`} className="btn btn-secondary" style={{ padding: '9px 16px' }}>
               <CheckSquare size={16} />
               <span>Tasks</span>
-            </a>
-            <a href={`/teams/${team.id}/analytics`} className="btn btn-secondary" style={{ padding: '9px 16px' }}>
+            </Link>
+            <Link href={`/teams/${team.id}/analytics`} className="btn btn-secondary" style={{ padding: '9px 16px' }}>
               <BarChart3 size={16} />
               <span>Analytics</span>
-            </a>
-            <a href={`/teams/${team.id}/feedback`} className="btn btn-primary" style={{ padding: '9px 16px' }}>
+            </Link>
+            <Link href={`/teams/${team.id}/feedback`} className="btn btn-primary" style={{ padding: '9px 16px' }}>
               <Scale size={16} />
               <span>Disputes & Feedback</span>
-            </a>
+            </Link>
           </div>
         </div>
 

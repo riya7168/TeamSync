@@ -29,7 +29,10 @@ export default function NotificationDropdown() {
 
   const fetchNotifications = async () => {
     try {
-      const res = await fetch('/api/notifications');
+      const res = await fetch('/api/notifications', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+      });
       if (!res.ok) return;
       const data = await res.json();
       setNotifications(data.notifications || []);

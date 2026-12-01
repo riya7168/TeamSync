@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   FolderKanban,
   Sparkles,
@@ -102,7 +103,7 @@ export default function NewProjectPage() {
       <div className="container" style={{ maxWidth: '780px' }}>
         <div style={{ marginBottom: '28px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
-            <a href="/projects">Projects</a>
+            <Link href="/projects">Projects</Link>
             <span>/</span>
             <span style={{ color: 'var(--primary)', fontWeight: '600' }}>New Project</span>
           </div>
@@ -401,7 +402,7 @@ export default function NewProjectPage() {
 
           {/* Form Actions */}
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--border-light)', paddingTop: '20px' }}>
-            <a href="/projects" className="btn btn-secondary">Cancel</a>
+            <Link href="/projects" className="btn btn-secondary">Cancel</Link>
             <button
               type="submit"
               disabled={loading}

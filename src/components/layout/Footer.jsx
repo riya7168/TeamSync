@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { ShieldCheck, GraduationCap } from 'lucide-react';
 import Logo from '../common/Logo';
 
@@ -46,11 +47,11 @@ export default function Footer() {
               Platform
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.85rem', color: '#57534e' }}>
-              <li><a href="/projects">Browse Projects</a></li>
-              <li><a href="/projects/proj-teamsync/matches">Match Simulator</a></li>
-              <li><a href="/teams/team-alpha/tasks">Task Kanban Board</a></li>
-              <li><a href="/teams/team-alpha/analytics">Team Analytics</a></li>
-              <li><a href="/teams/team-alpha/feedback">Peer Reviews & Feedback</a></li>
+              <li><Link href="/projects">Browse Projects</Link></li>
+              <li><Link href="/projects/proj-teamsync/matches">Match Simulator</Link></li>
+              <li><Link href="/teams/team-alpha/tasks">Task Kanban Board</Link></li>
+              <li><Link href="/teams/team-alpha/analytics">Team Analytics</Link></li>
+              <li><Link href="/teams/team-alpha/feedback">Peer Reviews & Feedback</Link></li>
             </ul>
           </div>
 
@@ -60,10 +61,10 @@ export default function Footer() {
               Resources
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.85rem', color: '#57534e' }}>
-              <li><a href="/projects/new">Post a Project Brief</a></li>
-              <li><a href="/dashboard">My Workspace</a></li>
-              <li><a href="/profile">Student Competencies</a></li>
-              <li><a href="/admin">Evaluation Hub</a></li>
+              <li><Link href="/projects/new">Post a Project Brief</Link></li>
+              <li><Link href="/dashboard">My Workspace</Link></li>
+              <li><Link href="/profile">Student Competencies</Link></li>
+              <li><Link href="/admin">Team Owner &amp; Evaluation Hub</Link></li>
             </ul>
           </div>
 
@@ -98,9 +99,9 @@ export default function Footer() {
             © 2026 TeamSync — Capstone & Academic Collaboration Platform
           </div>
           <div style={{ display: 'flex', gap: '18px' }}>
-            <a href="/projects">Projects</a>
-            <a href="/login">Sign In</a>
-            <a href="/register">Register</a>
+            <Link href="/projects">Projects</Link>
+            <Link href="/login">Sign In</Link>
+            <Link href="/register">Register</Link>
           </div>
         </div>
       </div>
