@@ -5,9 +5,19 @@ const globalForSupabase = global;
 
 let pool = globalForSupabase.supabasePool;
 
+function normalizeConnectionString(raw) {
+  if (!raw) return raw;
+  // Supabase Transaction Pooler (port 6543) is required for serverless/Vercel to avoid
+  // Session Mode (port 5432) connection exhaustion and timeouts.
+  if (raw.includes('pooler.supabase.com:5432')) {
+    return raw.replace('pooler.supabase.com:5432', 'pooler.supabase.com:6543');
+  }
+  return raw;
+}
+
 export function getSupabasePool() {
   if (!pool) {
-    const connectionString = process.env.DATABASE_URL;
+    const connectionString = normalizeConnectionString(process.env.DATABASE_URL);
     if (!connectionString) {
       return null;
     }
@@ -15,7 +25,7 @@ export function getSupabasePool() {
     pool = new Pool({
       connectionString,
       ssl: { rejectUnauthorized: false },
-      max: 5,
+      max: process.env.VERCEL ? 2 : 5,
       idleTimeoutMillis: 10000,
       connectionTimeoutMillis: 8000,
     });

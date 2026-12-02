@@ -269,8 +269,15 @@ export async function createUser({ email, passwordHash, name, role = 'STUDENT', 
       });
     } catch (dbErr) {
       if (dbErr.message.includes('already exists')) throw dbErr;
+      // On Vercel/production with DATABASE_URL configured, never silently write registrations
+      // to ephemeral /tmp storage because separate /api/auth/login lambdas cannot read it.
+      if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+        throw new Error(`Unable to save account to database: ${dbErr.message}`);
+      }
       console.warn('Supabase createUser failed, falling back to local store:', dbErr.message);
     }
+  } else if (process.env.VERCEL) {
+    throw new Error('Database is not configured (missing DATABASE_URL in Vercel Environment Variables).');
   }
 
   const data = readData();

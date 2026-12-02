@@ -123,7 +123,7 @@ export const supabaseDb = {
       `INSERT INTO "StudentProfile" (id, "userId", department, "academicYear", interests, "preferredRoles", "weeklyAvailabilityHours", "workloadCapacity", "createdAt", "updatedAt")
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        RETURNING *`,
-      [`prof-${Date.now()}`, id, cleanDept, cleanYear, '["Web Development", "AI/ML"]', '["Full-Stack Developer"]', 15, 20, now, now]
+      [`prof-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`, id, cleanDept, cleanYear, '["Web Development", "AI/ML"]', '["Full-Stack Developer"]', 15, 20, now, now]
     );
 
     return formatUser(user, profRes.rows[0]);
