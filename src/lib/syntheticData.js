@@ -37,7 +37,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'alex.chen@university.edu',
     name: 'Alex Chen',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 4,
@@ -68,7 +68,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'sarah.miller@university.edu',
     name: 'Sarah Miller',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Data Science',
       academicYear: 3,
@@ -98,7 +98,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'marcus.vance@university.edu',
     name: 'Marcus Vance',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Information Technology',
       academicYear: 3,
@@ -127,7 +127,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'priya.sharma@university.edu',
     name: 'Priya Sharma',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 4,
@@ -158,7 +158,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'david.kim@university.edu',
     name: 'David Kim',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Software Engineering',
       academicYear: 2,
@@ -186,7 +186,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'elena.rostova@university.edu',
     name: 'Elena Rostova',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 3,
@@ -215,7 +215,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'jordan.taylor@university.edu',
     name: 'Jordan Taylor',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Information Technology',
       academicYear: 4,
@@ -244,7 +244,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'maya.patel@university.edu',
     name: 'Maya Patel',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Electrical & Computer Engineering',
       academicYear: 4,
@@ -273,7 +273,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'lucas.alvarez@university.edu',
     name: 'Lucas Alvarez',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Software Engineering',
       academicYear: 3,
@@ -302,7 +302,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'chloe.dubois@university.edu',
     name: 'Chloe Dubois',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 2,
@@ -331,7 +331,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'zack.foster@university.edu',
     name: 'Zack Foster',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Data Science',
       academicYear: 4,
@@ -360,7 +360,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'hannah.abbott@university.edu',
     name: 'Hannah Abbott',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1548142813-c348350df52b?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Information Technology',
       academicYear: 3,
@@ -389,7 +389,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'kevin.nguyen@university.edu',
     name: 'Kevin Nguyen',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 3,
@@ -418,7 +418,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'olivia.ward@university.edu',
     name: 'Olivia Ward',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Design & Media Arts',
       academicYear: 4,
@@ -447,7 +447,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'samuel.green@university.edu',
     name: 'Samuel Green',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Electrical Engineering',
       academicYear: 3,
@@ -475,7 +475,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'amara.okafor@university.edu',
     name: 'Amara Okafor',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Data Science',
       academicYear: 3,
@@ -504,7 +504,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'ryan.reynolds.jr@university.edu',
     name: 'Ryan Bailey',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 2,
@@ -532,7 +532,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'fatima.zahra@university.edu',
     name: 'Fatima Zahra',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Software Engineering',
       academicYear: 4,
@@ -561,7 +561,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'tariq.mansour@university.edu',
     name: 'Tariq Mansour',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Information Technology',
       academicYear: 3,
@@ -590,7 +590,7 @@ export const SYNTHETIC_STUDENTS = [
     email: 'grace.hopper.jr@university.edu',
     name: 'Grace Lin',
     role: 'STUDENT',
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+    avatarUrl: null,
     profile: {
       department: 'Computer Science',
       academicYear: 4,

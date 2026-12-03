@@ -3,8 +3,8 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 
 export const metadata = {
-  title: 'TeamSync — Collaborative Student Project & Capstone Management',
-  description: 'Team formation, skill-based matching, Kanban project workspaces, and peer review tracking for university capstone cohorts.',
+  title: 'TeamSync — Student Capstone & Team Collaboration',
+  description: 'Structured team formation, skill-based matching, task boards, and contribution tracking for university project teams.',
   keywords: 'team formation, capstone project, student collaboration, skill matching, peer reviews, academic projects',
 };
 

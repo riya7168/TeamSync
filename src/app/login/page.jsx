@@ -11,8 +11,6 @@ import {
   EyeOff,
   Loader2,
   ArrowRight,
-  ShieldCheck,
-  Sparkles,
   UserCheck,
 } from 'lucide-react';
 import Logo from '../../components/common/Logo';
@@ -79,9 +77,8 @@ function LoginForm() {
         return;
       }
 
-      // Success: redirect to destination or dashboard
-      router.push(redirectUrl);
-      router.refresh();
+      // Success: full navigation ensures HttpOnly session cookie is read immediately by destination
+      window.location.assign(redirectUrl);
     } catch (err) {
       setError(err.message || 'Unable to connect to authentication server. Please try again.');
       setLoading(false);
@@ -92,11 +89,11 @@ function LoginForm() {
     <div style={{
       width: '100%',
       maxWidth: '440px',
-      background: '#ffffff',
-      borderRadius: '20px',
-      padding: '36px 32px',
-      border: '1px solid #e7e2da',
-      boxShadow: '0 12px 36px -4px rgba(28, 25, 23, 0.06), 0 4px 12px rgba(28, 25, 23, 0.03)',
+      background: 'var(--bg-card)',
+      borderRadius: '12px',
+      padding: '32px 30px',
+      border: '1px solid var(--border-light)',
+      boxShadow: 'var(--shadow-md)',
       margin: '16px 0',
     }}>
       {/* Header */}
@@ -106,14 +103,10 @@ function LoginForm() {
           fontWeight: '700',
           letterSpacing: '0.08em',
           textTransform: 'uppercase',
-          color: '#c25e38',
+          color: '#b85028',
           marginBottom: '6px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
         }}>
-          <Sparkles size={13} />
-          <span>Welcome back</span>
+          Welcome back
         </div>
 
         <h2 style={{
@@ -134,11 +127,11 @@ function LoginForm() {
 
       {/* Demo Quick-Fill Pill Bar */}
       <div style={{
-        marginBottom: '22px',
+        marginBottom: '20px',
         padding: '12px 14px',
-        background: '#faf8f5',
-        border: '1px solid #ede8e1',
-        borderRadius: '12px',
+        background: 'var(--bg-subtle)',
+        border: '1px solid var(--border-light)',
+        borderRadius: '8px',
       }}>
         <div style={{
           display: 'flex',
@@ -404,26 +397,6 @@ function LoginForm() {
           Create an account
         </Link>
       </div>
-
-      {/* Supabase Security Badge */}
-      <div style={{
-        marginTop: '22px',
-        padding: '12px 14px',
-        borderRadius: '12px',
-        backgroundColor: '#faf8f5',
-        border: '1px solid #ede8e1',
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: '10px',
-      }}>
-        <ShieldCheck size={18} color="#c25e38" style={{ flexShrink: 0, marginTop: '2px' }} />
-        <div style={{ fontSize: '0.725rem', color: '#57534e', lineHeight: 1.45 }}>
-          <div style={{ fontWeight: '700', color: '#1c1917', marginBottom: '2px' }}>
-            Supabase PostgreSQL Authentication
-          </div>
-          Encrypted sessions with strict role-based access control and live multi-project isolation.
-        </div>
-      </div>
     </div>
   );
 }
@@ -437,13 +410,14 @@ export default function LoginPage() {
       backgroundColor: '#f8f6f1',
     }}>
       {/* LEFT COLUMN: EDITORIAL BRANDING & PRINCIPLE */}
-      <div className="concentric-rings-bg" style={{
+      <div style={{
         padding: '44px 48px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         position: 'relative',
         overflow: 'hidden',
+        backgroundColor: '#f3f0e8',
         borderRight: '1px solid #e7e2da',
       }}>
         {/* Brand Logo */}
@@ -455,76 +429,63 @@ export default function LoginPage() {
 
         {/* Hero Narrative */}
         <div style={{ position: 'relative', zIndex: 1, maxWidth: '440px', margin: '32px 0' }}>
-          <div style={{
-            fontSize: '0.725rem',
-            fontWeight: '700',
-            letterSpacing: '0.09em',
-            textTransform: 'uppercase',
-            color: '#c25e38',
-            marginBottom: '12px',
-          }}>
-            Intelligent Team Formation
-          </div>
-
           <h1 style={{
             fontSize: 'clamp(1.9rem, 2.7vw, 2.45rem)',
             fontWeight: '800',
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
-            color: '#1c1917',
+            color: '#18181b',
             marginBottom: '14px',
           }}>
-            Different strengths.<br />
-            <span style={{ color: '#c25e38' }}>One shared goal.</span>
+            Find the right teammates.<br />
+            <span style={{ color: '#b85028' }}>Ship your project together.</span>
           </h1>
 
           <p style={{
             fontSize: '0.925rem',
-            color: '#57534e',
+            color: '#52525b',
             lineHeight: 1.6,
             marginBottom: '26px',
           }}>
-            TeamSync pairs student developers using multi-dimensional skill profiles, schedule synchronization, and verifiable peer accountability.
+            Match with classmates who share your schedule, divide tasks fairly, and keep a clear record of everyone&apos;s work from day one.
           </p>
 
-          {/* Frosted Quote Card */}
+          {/* Quote Card */}
           <div style={{
-            background: 'rgba(255, 253, 250, 0.9)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255, 255, 255, 0.95)',
-            borderRadius: '16px',
+            background: '#ffffff',
+            border: '1px solid #e4e4e7',
+            borderRadius: '10px',
             padding: '20px 24px',
-            boxShadow: '0 8px 24px rgba(28, 25, 23, 0.04)',
+            boxShadow: '0 2px 8px rgba(24, 24, 27, 0.04)',
             position: 'relative',
           }}>
             <div style={{
-              color: '#c25e38',
-              fontSize: '2.2rem',
+              color: '#b85028',
+              fontSize: '2rem',
               lineHeight: 1,
               fontFamily: 'Georgia, serif',
               marginBottom: '4px',
             }}>
               “
             </div>
-            <div style={{ fontSize: '0.92rem', fontWeight: '600', color: '#1c1917', lineHeight: 1.5, marginBottom: '10px' }}>
-              When every team member brings clear strengths and aligned hours, capstones turn into industry-ready ventures.
+            <div style={{ fontSize: '0.92rem', fontWeight: '600', color: '#18181b', lineHeight: 1.5, marginBottom: '10px' }}>
+              Great group projects don&apos;t happen by luck—they start when everyone knows their role, shows up on time, and pulls their weight.
             </div>
             <div style={{
               fontSize: '0.68rem',
               fontWeight: '700',
               letterSpacing: '0.07em',
               textTransform: 'uppercase',
-              color: '#78716c',
+              color: '#71717a',
             }}>
-              The TeamSync Academic Standard
+              Built for Student Project Teams
             </div>
           </div>
         </div>
 
         {/* Left Footer Tagline */}
-        <div style={{ position: 'relative', zIndex: 1, fontSize: '0.78rem', color: '#78716c' }}>
-          Skills, schedules, compatibility — all synchronized in Supabase.
+        <div style={{ position: 'relative', zIndex: 1, fontSize: '0.78rem', color: '#71717a' }}>
+          Match by skills &amp; schedule. Track tasks and contributions in one place.
         </div>
       </div>
 

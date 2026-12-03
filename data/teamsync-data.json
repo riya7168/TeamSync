@@ -97,7 +97,7 @@
       "email": "alex.chen@university.edu",
       "name": "Alex Chen",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.011Z"
     },
@@ -106,7 +106,7 @@
       "email": "sarah.miller@university.edu",
       "name": "Sarah Miller",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -115,7 +115,7 @@
       "email": "marcus.vance@university.edu",
       "name": "Marcus Vance",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -124,7 +124,7 @@
       "email": "priya.sharma@university.edu",
       "name": "Priya Sharma",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -133,7 +133,7 @@
       "email": "david.kim@university.edu",
       "name": "David Kim",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -142,7 +142,7 @@
       "email": "elena.rostova@university.edu",
       "name": "Elena Rostova",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -151,7 +151,7 @@
       "email": "jordan.taylor@university.edu",
       "name": "Jordan Taylor",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -160,7 +160,7 @@
       "email": "maya.patel@university.edu",
       "name": "Maya Patel",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -169,7 +169,7 @@
       "email": "lucas.alvarez@university.edu",
       "name": "Lucas Alvarez",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -178,7 +178,7 @@
       "email": "chloe.dubois@university.edu",
       "name": "Chloe Dubois",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -187,7 +187,7 @@
       "email": "zack.foster@university.edu",
       "name": "Zack Foster",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -196,7 +196,7 @@
       "email": "hannah.abbott@university.edu",
       "name": "Hannah Abbott",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1548142813-c348350df52b?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -205,7 +205,7 @@
       "email": "kevin.nguyen@university.edu",
       "name": "Kevin Nguyen",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -214,7 +214,7 @@
       "email": "olivia.ward@university.edu",
       "name": "Olivia Ward",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -223,7 +223,7 @@
       "email": "samuel.green@university.edu",
       "name": "Samuel Green",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -232,7 +232,7 @@
       "email": "amara.okafor@university.edu",
       "name": "Amara Okafor",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -241,7 +241,7 @@
       "email": "ryan.reynolds.jr@university.edu",
       "name": "Ryan Bailey",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -250,7 +250,7 @@
       "email": "fatima.zahra@university.edu",
       "name": "Fatima Zahra",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -259,7 +259,7 @@
       "email": "tariq.mansour@university.edu",
       "name": "Tariq Mansour",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -268,7 +268,7 @@
       "email": "grace.hopper.jr@university.edu",
       "name": "Grace Lin",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "avatarUrl": null,
       "passwordHash": "$2b$10$tFkC8fUR7KgwGCFvnENOVufDWWkTmoMliBxDvrnbunAsFaiCSbnCC",
       "createdAt": "2026-10-23T20:58:22.012Z"
     },
@@ -278,7 +278,7 @@
       "passwordHash": "$2b$10$XlbXUURMuFMy0Oa4Sdct0eEYbOjT6ZFEpiV39FK.JKFGwyzItvF1m",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-10-23T20:58:22.029Z"
     },
     {
@@ -287,7 +287,7 @@
       "passwordHash": "$2b$10$320IV296VLEPRATkoGwJnugGYm/URmKDqdxZ.Iw3Wzy6lKCKquspa",
       "name": "Abhinav Singh",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-25T12:12:34.665Z"
     },
     {
@@ -296,7 +296,7 @@
       "passwordHash": "$2b$10$R4ziH42hpY/PMANBF6M87OEUc9YELgo7amfY3a/j1Ps38ujVg0O9a",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:17:43.279Z"
     },
     {
@@ -305,7 +305,7 @@
       "passwordHash": "$2b$10$WiHC43b4EVb9ZCDZpxHCru95lrbjWyNq7A1.u3bZDgJkQmIkdJAh2",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:18:29.226Z"
     },
     {
@@ -314,7 +314,7 @@
       "passwordHash": "$2b$10$wRuN2Z5slq8apieOKBOS7OCLOOiCTvN4W2P2nuUbBTvXaeCP/gcES",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:18:47.368Z"
     },
     {
@@ -323,7 +323,7 @@
       "passwordHash": "$2b$10$zhWGWzSVE7B5TR77ZCBYmuD.pIfmQXh3UCvlTkcpUIcTa8Tf64Cku",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:28:13.217Z"
     },
     {
@@ -332,7 +332,7 @@
       "passwordHash": "$2b$10$8WKw2luCJLT1EyJw0gLE1u.q.opF/5FHDz6dRshzWf5er/0VdLptq",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:32:59.048Z"
     },
     {
@@ -341,7 +341,7 @@
       "passwordHash": "$2b$10$oAhaIHVGNw9WawgB9M9l8.sQsQqjfb/.BpeIPD7kwa87epbEduBMa",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:38:50.729Z"
     },
     {
@@ -350,7 +350,7 @@
       "passwordHash": "$2b$10$/67Wvq2JVscKmvVS1yl86OPbD1G37fqEwErEHvnhbmK8VpqeEVdJ6",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T15:43:50.648Z"
     },
     {
@@ -359,7 +359,7 @@
       "passwordHash": "$2b$10$WuThOixrHVBiUcsZiJiEE.b3JPWkkHQ6VQ430KodxnqYh67xbjtmq",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T16:34:40.363Z"
     },
     {
@@ -368,7 +368,7 @@
       "passwordHash": "$2b$10$OcxgB6fayqn4tfsF5ULXgepz77nKWI5szFitIy2ChjTYq8AYkgpUq",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-11-30T16:47:10.763Z"
     },
     {
@@ -377,7 +377,7 @@
       "passwordHash": "$2b$10$holjiEev8lUl8aROnKFBLeVjp3f/kPqMD1B0nkELYM5Ay5eJJ3l7W",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-12-01T13:44:49.158Z"
     },
     {
@@ -386,8 +386,107 @@
       "passwordHash": "$2b$10$upmdeC4XqDlW48YAaixD9uTAbiK4okOr5Q5aK1LL8i.S.L1V/RlWu",
       "name": "Test Evaluation Student",
       "role": "STUDENT",
-      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+      "avatarUrl": null,
       "createdAt": "2026-12-01T13:49:54.217Z"
+    },
+    {
+      "id": "usr-1796231181922-z1vsk",
+      "email": "student_1796231181820@university.edu",
+      "passwordHash": "$2b$10$mQpspgoxHZhNvKscYREJCO.TRVxfKxx07zlGV9t4dMeOLY7h.B51a",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-02T17:06:21.922Z"
+    },
+    {
+      "id": "usr-1796325814983-lzifr",
+      "email": "student_1796325814932@university.edu",
+      "passwordHash": "$2b$10$eu.N8wcFdbGnuL1l2hgN4ezMRWzv68tMxH0ZTJ7ElGRd412ac3djW",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T19:23:34.983Z"
+    },
+    {
+      "id": "usr-1796326156781-r0tvk",
+      "email": "student_1796326156728@university.edu",
+      "passwordHash": "$2b$10$cS4IE6lcPiWKfwYGhyt11Occzs25CWbl4dppnAIRG.ZFbk9T.u9SW",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T19:29:16.781Z"
+    },
+    {
+      "id": "usr-1796326491300-jw0jk",
+      "email": "student_1796326491250@university.edu",
+      "passwordHash": "$2b$10$38H8SQs1zez79sJ3xF5gNeRJj3NWqULTZLOVdwuwd24YcPhizmw6K",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T19:34:51.300Z"
+    },
+    {
+      "id": "usr-1796326626940-l75na",
+      "email": "student_1796326626890@university.edu",
+      "passwordHash": "$2b$10$jfcP.tQxNFe.ZcxHVtNIeuwTLQIj858kjjU1OJDfUnJ5i2aTBPnEK",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T19:37:06.940Z"
+    },
+    {
+      "id": "usr-1796327077256-f3n1w",
+      "email": "student_1796327077206@university.edu",
+      "passwordHash": "$2b$10$wWGHB4avAJuzxRv3wlXkD.IY/YUf9WhskJya2v9RgY6yIHgsfIOUm",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T19:44:37.256Z"
+    },
+    {
+      "id": "usr-1796327177544-kef0r",
+      "email": "student_1796327177493@university.edu",
+      "passwordHash": "$2b$10$PMMVthwxfAsI/2JUc5e7HOeIS8nx7yZYy3x0a2ZCtGEWiiChAf93.",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T19:46:17.544Z"
+    },
+    {
+      "id": "usr-1796328293099-ulvmm",
+      "email": "student_1796328293049@university.edu",
+      "passwordHash": "$2b$10$YYO7WRjLF8l26jyxlWbi1u9nXplHu3we7LcTMxX.V1yT6XvD1FBma",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T20:04:53.099Z"
+    },
+    {
+      "id": "usr-1796328695051-ajjmh",
+      "email": "student_1796328695000@university.edu",
+      "passwordHash": "$2b$10$R2ueN4s7YOeqs8mPdXK/8eGGu9cxEAk2H4/U25Ku690Ae/zB489XC",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T20:11:35.051Z"
+    },
+    {
+      "id": "usr-1796329145034-v6p8n",
+      "email": "student_1796329144980@university.edu",
+      "passwordHash": "$2b$10$QWypTrhtzTuTjv2inYayHOY1kAWl.UgIPc6vke2sgfvR9pEpFEE/e",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T20:19:05.034Z"
+    },
+    {
+      "id": "usr-1796329349222-4pheq",
+      "email": "student_1796329349171@university.edu",
+      "passwordHash": "$2b$10$wX6MifHd08ZxmhiYd/zQIOxsubmbdlf5OOUT0CsLJClEbDwf.MhiO",
+      "name": "Test Evaluation Student",
+      "role": "STUDENT",
+      "avatarUrl": null,
+      "createdAt": "2026-12-03T20:22:29.222Z"
     }
   ],
   "profiles": [
@@ -396,21 +495,64 @@
       "userId": "usr-student-1",
       "department": "Computer Science",
       "academicYear": 4,
-      "interests": [
-        "Web Development",
-        "AI/ML",
-        "Distributed Systems"
-      ],
-      "preferredRoles": [
-        "Project Lead",
-        "Full-Stack Developer"
-      ],
+      "interests": "[\"Web Development\",\"AI/ML\",\"Distributed Systems\"]",
+      "preferredRoles": "[\"Project Lead\",\"Full-Stack Developer\"]",
       "weeklyAvailabilityHours": 20,
       "learningGoals": "Master production Next.js architecture and team leadership",
       "currentCommitments": "2 elective courses, 1 lab assignment",
       "workloadCapacity": 25,
       "bio": "Final year CS major with a passion for building scalable web platforms and leading collaborative teams.",
-      "createdAt": "2026-10-23T20:58:22.014Z"
+      "createdAt": "2026-10-23T20:58:22.014Z",
+      "name": "Alex Chen",
+      "skills": [
+        {
+          "skillId": "sk-nextjs",
+          "level": 5
+        },
+        {
+          "skillId": "sk-react",
+          "level": 5
+        },
+        {
+          "skillId": "sk-nodejs",
+          "level": 4
+        },
+        {
+          "skillId": "sk-postgres",
+          "level": 4
+        },
+        {
+          "skillId": "sk-docker",
+          "level": 3
+        },
+        {
+          "skillId": "sk-python",
+          "level": 3
+        }
+      ],
+      "availability": [
+        {
+          "dayOfWeek": 1,
+          "startHour": 14,
+          "endHour": 18
+        },
+        {
+          "dayOfWeek": 3,
+          "startHour": 14,
+          "endHour": 18
+        },
+        {
+          "dayOfWeek": 5,
+          "startHour": 10,
+          "endHour": 16
+        },
+        {
+          "dayOfWeek": 6,
+          "startHour": 10,
+          "endHour": 15
+        }
+      ],
+      "updatedAt": "2026-12-03T20:01:36.676Z"
     },
     {
       "id": "prof-usr-student-2",
@@ -1001,44 +1143,163 @@
       "workloadCapacity": 20,
       "bio": "Test Evaluation Student is an active student in Data Science.",
       "createdAt": "2026-12-01T13:49:54.218Z"
+    },
+    {
+      "id": "prof-usr-1796231181922-z1vsk",
+      "userId": "usr-1796231181922-z1vsk",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-02T17:06:21.923Z"
+    },
+    {
+      "id": "prof-usr-1796325814983-lzifr",
+      "userId": "usr-1796325814983-lzifr",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T19:23:34.983Z"
+    },
+    {
+      "id": "prof-usr-1796326156781-r0tvk",
+      "userId": "usr-1796326156781-r0tvk",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T19:29:16.781Z"
+    },
+    {
+      "id": "prof-usr-1796326491300-jw0jk",
+      "userId": "usr-1796326491300-jw0jk",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T19:34:51.301Z"
+    },
+    {
+      "id": "prof-usr-1796326626940-l75na",
+      "userId": "usr-1796326626940-l75na",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T19:37:06.941Z"
+    },
+    {
+      "id": "prof-usr-1796327077256-f3n1w",
+      "userId": "usr-1796327077256-f3n1w",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T19:44:37.257Z"
+    },
+    {
+      "id": "prof-usr-1796327177544-kef0r",
+      "userId": "usr-1796327177544-kef0r",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T19:46:17.544Z"
+    },
+    {
+      "id": "prof-usr-1796328293099-ulvmm",
+      "userId": "usr-1796328293099-ulvmm",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T20:04:53.099Z"
+    },
+    {
+      "id": "prof-usr-1796328695051-ajjmh",
+      "userId": "usr-1796328695051-ajjmh",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T20:11:35.051Z"
+    },
+    {
+      "id": "prof-usr-1796329145034-v6p8n",
+      "userId": "usr-1796329145034-v6p8n",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T20:19:05.034Z"
+    },
+    {
+      "id": "prof-usr-1796329349222-4pheq",
+      "userId": "usr-1796329349222-4pheq",
+      "department": "Data Science",
+      "academicYear": 3,
+      "interests": "[\"Web Development\",\"Software Engineering\"]",
+      "preferredRoles": "[\"Full-Stack Developer\"]",
+      "weeklyAvailabilityHours": 18,
+      "learningGoals": "Collaborate effectively and build robust projects",
+      "currentCommitments": "Full-time study",
+      "workloadCapacity": 20,
+      "bio": "Test Evaluation Student is an active student in Data Science.",
+      "createdAt": "2026-12-03T20:22:29.223Z"
     }
   ],
   "userSkills": [
-    {
-      "id": "usk-usr-student-1-sk-nextjs",
-      "userId": "usr-student-1",
-      "skillId": "sk-nextjs",
-      "proficiencyLevel": 5,
-      "verified": true
-    },
-    {
-      "id": "usk-usr-student-1-sk-react",
-      "userId": "usr-student-1",
-      "skillId": "sk-react",
-      "proficiencyLevel": 5,
-      "verified": true
-    },
-    {
-      "id": "usk-usr-student-1-sk-nodejs",
-      "userId": "usr-student-1",
-      "skillId": "sk-nodejs",
-      "proficiencyLevel": 4,
-      "verified": true
-    },
-    {
-      "id": "usk-usr-student-1-sk-postgres",
-      "userId": "usr-student-1",
-      "skillId": "sk-postgres",
-      "proficiencyLevel": 4,
-      "verified": true
-    },
-    {
-      "id": "usk-usr-student-1-sk-docker",
-      "userId": "usr-student-1",
-      "skillId": "sk-docker",
-      "proficiencyLevel": 3,
-      "verified": true
-    },
     {
       "id": "usk-usr-student-2-sk-python",
       "userId": "usr-student-2",
@@ -1563,37 +1824,51 @@
       "skillId": "sk-react",
       "proficiencyLevel": 3,
       "verified": true
+    },
+    {
+      "id": "usk-usr-student-1-sk-nextjs",
+      "userId": "usr-student-1",
+      "skillId": "sk-nextjs",
+      "proficiencyLevel": 5,
+      "verified": true
+    },
+    {
+      "id": "usk-usr-student-1-sk-react",
+      "userId": "usr-student-1",
+      "skillId": "sk-react",
+      "proficiencyLevel": 5,
+      "verified": true
+    },
+    {
+      "id": "usk-usr-student-1-sk-nodejs",
+      "userId": "usr-student-1",
+      "skillId": "sk-nodejs",
+      "proficiencyLevel": 4,
+      "verified": true
+    },
+    {
+      "id": "usk-usr-student-1-sk-postgres",
+      "userId": "usr-student-1",
+      "skillId": "sk-postgres",
+      "proficiencyLevel": 4,
+      "verified": true
+    },
+    {
+      "id": "usk-usr-student-1-sk-docker",
+      "userId": "usr-student-1",
+      "skillId": "sk-docker",
+      "proficiencyLevel": 3,
+      "verified": true
+    },
+    {
+      "id": "usk-usr-student-1-sk-python",
+      "userId": "usr-student-1",
+      "skillId": "sk-python",
+      "proficiencyLevel": 3,
+      "verified": true
     }
   ],
   "availabilitySlots": [
-    {
-      "id": "av-usr-student-1-0",
-      "userId": "usr-student-1",
-      "dayOfWeek": 1,
-      "startHour": 14,
-      "endHour": 18
-    },
-    {
-      "id": "av-usr-student-1-1",
-      "userId": "usr-student-1",
-      "dayOfWeek": 3,
-      "startHour": 14,
-      "endHour": 18
-    },
-    {
-      "id": "av-usr-student-1-2",
-      "userId": "usr-student-1",
-      "dayOfWeek": 5,
-      "startHour": 10,
-      "endHour": 16
-    },
-    {
-      "id": "av-usr-student-1-3",
-      "userId": "usr-student-1",
-      "dayOfWeek": 6,
-      "startHour": 10,
-      "endHour": 15
-    },
     {
       "id": "av-usr-student-2-0",
       "userId": "usr-student-2",
@@ -2020,9 +2295,851 @@
       "dayOfWeek": 5,
       "startHour": 10,
       "endHour": 16
+    },
+    {
+      "id": "av-usr-student-1-0",
+      "userId": "usr-student-1",
+      "dayOfWeek": 1,
+      "startHour": 14,
+      "endHour": 18
+    },
+    {
+      "id": "av-usr-student-1-1",
+      "userId": "usr-student-1",
+      "dayOfWeek": 3,
+      "startHour": 14,
+      "endHour": 18
+    },
+    {
+      "id": "av-usr-student-1-2",
+      "userId": "usr-student-1",
+      "dayOfWeek": 5,
+      "startHour": 10,
+      "endHour": 16
+    },
+    {
+      "id": "av-usr-student-1-3",
+      "userId": "usr-student-1",
+      "dayOfWeek": 6,
+      "startHour": 10,
+      "endHour": 15
     }
   ],
   "projects": [
+    {
+      "id": "proj-1796329349225-m7o5",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T20:22:29.225Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:22:29.225Z",
+      "updatedAt": "2026-12-03T20:22:29.225Z"
+    },
+    {
+      "id": "proj-1796329349224-10uu",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T20:22:29.224Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:22:29.224Z",
+      "updatedAt": "2026-12-03T20:22:29.224Z"
+    },
+    {
+      "id": "proj-1796329145036-brx5",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T20:19:05.036Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:19:05.036Z",
+      "updatedAt": "2026-12-03T20:19:05.036Z"
+    },
+    {
+      "id": "proj-1796329145035-gvqc",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T20:19:05.035Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:19:05.035Z",
+      "updatedAt": "2026-12-03T20:19:05.035Z"
+    },
+    {
+      "id": "proj-1796328695053-1wb6",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T20:11:35.053Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:11:35.053Z",
+      "updatedAt": "2026-12-03T20:11:35.053Z"
+    },
+    {
+      "id": "proj-1796328695052-8djp",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T20:11:35.052Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:11:35.052Z",
+      "updatedAt": "2026-12-03T20:11:35.052Z"
+    },
+    {
+      "id": "proj-1796328293100-mea9",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T20:04:53.100Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:04:53.100Z",
+      "updatedAt": "2026-12-03T20:04:53.100Z"
+    },
+    {
+      "id": "proj-1796328293100-e8q1",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T20:04:53.100Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T20:04:53.100Z",
+      "updatedAt": "2026-12-03T20:04:53.100Z"
+    },
+    {
+      "id": "proj-1796327177546-e627",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T19:46:17.546Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:46:17.546Z",
+      "updatedAt": "2026-12-03T19:46:17.546Z"
+    },
+    {
+      "id": "proj-1796327177545-45e3",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T19:46:17.545Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:46:17.545Z",
+      "updatedAt": "2026-12-03T19:46:17.545Z"
+    },
+    {
+      "id": "proj-1796327077258-uo0n",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T19:44:37.258Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:44:37.258Z",
+      "updatedAt": "2026-12-03T19:44:37.258Z"
+    },
+    {
+      "id": "proj-1796327077257-o6yd",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T19:44:37.257Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:44:37.257Z",
+      "updatedAt": "2026-12-03T19:44:37.257Z"
+    },
+    {
+      "id": "proj-1796326626942-z82r",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T19:37:06.942Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:37:06.942Z",
+      "updatedAt": "2026-12-03T19:37:06.942Z"
+    },
+    {
+      "id": "proj-1796326626941-y9c2",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T19:37:06.941Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:37:06.941Z",
+      "updatedAt": "2026-12-03T19:37:06.941Z"
+    },
+    {
+      "id": "proj-1796326491302-iuyp",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T19:34:51.302Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:34:51.302Z",
+      "updatedAt": "2026-12-03T19:34:51.302Z"
+    },
+    {
+      "id": "proj-1796326491301-bdy9",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T19:34:51.301Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:34:51.301Z",
+      "updatedAt": "2026-12-03T19:34:51.301Z"
+    },
+    {
+      "id": "proj-1796326156782-jqad",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T19:29:16.782Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:29:16.782Z",
+      "updatedAt": "2026-12-03T19:29:16.782Z"
+    },
+    {
+      "id": "proj-1796326156782-wtv2",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T19:29:16.782Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:29:16.782Z",
+      "updatedAt": "2026-12-03T19:29:16.782Z"
+    },
+    {
+      "id": "proj-1796325814984-rxou",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-02T19:23:34.984Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:23:34.984Z",
+      "updatedAt": "2026-12-03T19:23:34.984Z"
+    },
+    {
+      "id": "proj-1796325814984-w1rk",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-02T19:23:34.984Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-03T19:23:34.984Z",
+      "updatedAt": "2026-12-03T19:23:34.984Z"
+    },
+    {
+      "id": "proj-1796231181926-dn75",
+      "title": "Pair Programming Mobile Suite",
+      "description": "Flutter project for 2 members",
+      "category": "Web Development",
+      "expectedTeamSize": 2,
+      "weeklyMeetingHours": 4,
+      "workloadHours": 60,
+      "deadline": "2027-01-01T17:06:21.926Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-02T17:06:21.926Z",
+      "updatedAt": "2026-12-02T17:06:21.926Z"
+    },
+    {
+      "id": "proj-1796231181925-814u",
+      "title": "Autonomous Drone Navigation Capstone",
+      "description": "ROS2 and computer vision for indoor localization",
+      "category": "AI/ML",
+      "expectedTeamSize": 3,
+      "weeklyMeetingHours": 3,
+      "workloadHours": 50,
+      "deadline": "2027-01-01T17:06:21.925Z",
+      "status": "RECRUITING",
+      "ownerId": "usr-student-1",
+      "requirements": [],
+      "milestones": [
+        {
+          "id": "m1",
+          "title": "Phase 1: Project Setup & Research",
+          "completed": false
+        },
+        {
+          "id": "m2",
+          "title": "Phase 2: Core Architecture & Prototype",
+          "completed": false
+        },
+        {
+          "id": "m3",
+          "title": "Phase 3: Implementation & Review",
+          "completed": false
+        },
+        {
+          "id": "m4",
+          "title": "Phase 4: Final Testing & Submission",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-02T17:06:21.925Z",
+      "updatedAt": "2026-12-02T17:06:21.925Z"
+    },
     {
       "id": "proj-1796132994220-jouq",
       "title": "Pair Programming Mobile Suite",
@@ -3056,6 +4173,11 @@
           "userId": "usr-student-5",
           "role": "BACKEND_DEVELOPER",
           "joinedAt": "2026-08-28T09:15:00.000Z"
+        },
+        {
+          "userId": "usr-student-12",
+          "role": "Frontend Lead",
+          "joinedAt": "2026-12-03T20:20:30.106Z"
         }
       ]
     },
@@ -3407,6 +4529,347 @@
           "userId": "usr-student-2",
           "role": "FRONTEND",
           "joinedAt": "2026-12-01T13:49:54.221Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796231181925-814u",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796231181925-814u",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-02T17:06:21.925Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796231181926-dn75",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796231181926-dn75",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-02T17:06:21.926Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-02T17:06:21.926Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796325814984-w1rk",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796325814984-w1rk",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:23:34.984Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796325814984-rxou",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796325814984-rxou",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:23:34.984Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T19:23:34.984Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796326156782-wtv2",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796326156782-wtv2",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:29:16.782Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796326156782-jqad",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796326156782-jqad",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:29:16.782Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T19:29:16.783Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796326491301-bdy9",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796326491301-bdy9",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:34:51.301Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796326491302-iuyp",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796326491302-iuyp",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:34:51.302Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T19:34:51.302Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796326626941-y9c2",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796326626941-y9c2",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:37:06.941Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796326626942-z82r",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796326626942-z82r",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:37:06.942Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T19:37:06.942Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796327077257-o6yd",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796327077257-o6yd",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:44:37.257Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796327077258-uo0n",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796327077258-uo0n",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:44:37.258Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T19:44:37.258Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796327177545-45e3",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796327177545-45e3",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:46:17.545Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796327177546-e627",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796327177546-e627",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T19:46:17.546Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T19:46:17.546Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796328293100-e8q1",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796328293100-e8q1",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:04:53.100Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796328293100-mea9",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796328293100-mea9",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:04:53.100Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T20:04:53.101Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796328695052-8djp",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796328695052-8djp",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:11:35.052Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796328695053-1wb6",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796328695053-1wb6",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:11:35.053Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T20:11:35.053Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796329145035-gvqc",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796329145035-gvqc",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:19:05.035Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796329145036-brx5",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796329145036-brx5",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:19:05.036Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T20:19:05.036Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796329349224-10uu",
+      "name": "Autonomous Drone Navigat Team",
+      "projectId": "proj-1796329349224-10uu",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:22:29.224Z"
+        }
+      ]
+    },
+    {
+      "id": "team-1796329349225-m7o5",
+      "name": "Pair Programming Mobile  Team",
+      "projectId": "proj-1796329349225-m7o5",
+      "status": "ACTIVE",
+      "memberships": [
+        {
+          "userId": "usr-student-1",
+          "role": "PROJECT_LEAD",
+          "joinedAt": "2026-12-03T20:22:29.225Z"
+        },
+        {
+          "userId": "usr-student-2",
+          "role": "FRONTEND",
+          "joinedAt": "2026-12-03T20:22:29.226Z"
         }
       ]
     }
@@ -3817,6 +5280,390 @@
       "blockerDescription": null,
       "createdAt": "2026-12-01T13:49:54.222Z",
       "updatedAt": "2026-12-01T13:49:54.222Z"
+    },
+    {
+      "id": "task-1796231181493",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-05T17:06:21.492Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-02T17:06:21.493Z",
+      "updatedAt": "2026-12-02T17:06:21.496Z"
+    },
+    {
+      "id": "task-1796231181928",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-02T17:06:21.928Z",
+      "updatedAt": "2026-12-02T17:06:21.928Z"
+    },
+    {
+      "id": "task-1796325814773",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T19:23:34.772Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:23:34.773Z",
+      "updatedAt": "2026-12-03T19:23:34.774Z"
+    },
+    {
+      "id": "task-1796325814985",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:23:34.985Z",
+      "updatedAt": "2026-12-03T19:23:34.985Z"
+    },
+    {
+      "id": "task-1796326156528",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T19:29:16.528Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:29:16.528Z",
+      "updatedAt": "2026-12-03T19:29:16.529Z"
+    },
+    {
+      "id": "task-1796326156784",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:29:16.784Z",
+      "updatedAt": "2026-12-03T19:29:16.784Z"
+    },
+    {
+      "id": "task-1796326491095",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T19:34:51.094Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:34:51.095Z",
+      "updatedAt": "2026-12-03T19:34:51.095Z"
+    },
+    {
+      "id": "task-1796326491303",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:34:51.303Z",
+      "updatedAt": "2026-12-03T19:34:51.303Z"
+    },
+    {
+      "id": "task-1796326626731",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T19:37:06.730Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:37:06.731Z",
+      "updatedAt": "2026-12-03T19:37:06.731Z"
+    },
+    {
+      "id": "task-1796326626943",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:37:06.943Z",
+      "updatedAt": "2026-12-03T19:37:06.943Z"
+    },
+    {
+      "id": "task-1796327077051",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T19:44:37.051Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:44:37.051Z",
+      "updatedAt": "2026-12-03T19:44:37.052Z"
+    },
+    {
+      "id": "task-1796327077259",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:44:37.259Z",
+      "updatedAt": "2026-12-03T19:44:37.259Z"
+    },
+    {
+      "id": "task-1796327177329",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T19:46:17.329Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:46:17.329Z",
+      "updatedAt": "2026-12-03T19:46:17.330Z"
+    },
+    {
+      "id": "task-1796327177547",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T19:46:17.547Z",
+      "updatedAt": "2026-12-03T19:46:17.547Z"
+    },
+    {
+      "id": "task-1796328292892",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T20:04:52.891Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:04:52.892Z",
+      "updatedAt": "2026-12-03T20:04:52.893Z"
+    },
+    {
+      "id": "task-1796328293102",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:04:53.102Z",
+      "updatedAt": "2026-12-03T20:04:53.102Z"
+    },
+    {
+      "id": "task-1796328694853",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T20:11:34.852Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:11:34.853Z",
+      "updatedAt": "2026-12-03T20:11:34.853Z"
+    },
+    {
+      "id": "task-1796328695054",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:11:35.054Z",
+      "updatedAt": "2026-12-03T20:11:35.054Z"
+    },
+    {
+      "id": "task-1796329144795",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T20:19:04.794Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:19:04.795Z",
+      "updatedAt": "2026-12-03T20:19:04.796Z"
+    },
+    {
+      "id": "task-1796329145038",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:19:05.038Z",
+      "updatedAt": "2026-12-03T20:19:05.038Z"
+    },
+    {
+      "id": "task-1796329276389",
+      "teamId": "team-alpha",
+      "title": "Verify Notification Delivery Test",
+      "description": "End-to-end verification of TASK_ASSIGNED notification delivery to Hannah Abbott.",
+      "status": "TODO",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-12",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 6,
+      "acceptanceCriteria": "Hannah receives Work For You notification in Navbar",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:21:16.389Z",
+      "updatedAt": "2026-12-03T20:21:16.389Z"
+    },
+    {
+      "id": "task-1796329349015",
+      "teamId": "team-alpha",
+      "title": "End-to-End Audit Verification Task",
+      "description": "Audit test task for status progression",
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": "2026-12-06T20:22:29.014Z",
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Automated test passes cleanly",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:22:29.015Z",
+      "updatedAt": "2026-12-03T20:22:29.016Z"
+    },
+    {
+      "id": "task-1796329349228",
+      "teamId": "team-alpha",
+      "title": "Security Audit Script",
+      "description": "Verify JWT expiration bounds",
+      "status": "COMPLETED",
+      "priority": "MEDIUM",
+      "assignedToId": "usr-student-1",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 4,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:22:29.228Z",
+      "updatedAt": "2026-12-03T20:22:29.228Z"
+    },
+    {
+      "id": "task-1796329404694",
+      "teamId": "team-alpha",
+      "title": "Notification Check 2",
+      "description": "Verifying TASK_ASSIGNED notification delivery after store.js fallback update.",
+      "status": "TODO",
+      "priority": "HIGH",
+      "assignedToId": "usr-student-4",
+      "createdById": "usr-student-1",
+      "dueDate": null,
+      "estimatedHours": 6,
+      "acceptanceCriteria": "Deliver code and pass reviews",
+      "blockerDescription": null,
+      "createdAt": "2026-12-03T20:23:24.694Z",
+      "updatedAt": "2026-12-03T20:23:24.694Z"
     }
   ],
   "deliverables": [
@@ -3996,6 +5843,138 @@
       "status": "APPROVED",
       "createdAt": "2026-12-01T13:49:54.223Z",
       "updatedAt": "2026-12-01T13:49:54.223Z"
+    },
+    {
+      "id": "del-1796231181928",
+      "taskId": "task-1796231181928",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-02T17:06:21.928Z",
+      "updatedAt": "2026-12-02T17:06:21.929Z"
+    },
+    {
+      "id": "del-1796325814985",
+      "taskId": "task-1796325814985",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T19:23:34.985Z",
+      "updatedAt": "2026-12-03T19:23:34.986Z"
+    },
+    {
+      "id": "del-1796326156784",
+      "taskId": "task-1796326156784",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T19:29:16.784Z",
+      "updatedAt": "2026-12-03T19:29:16.784Z"
+    },
+    {
+      "id": "del-1796326491303",
+      "taskId": "task-1796326491303",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T19:34:51.303Z",
+      "updatedAt": "2026-12-03T19:34:51.304Z"
+    },
+    {
+      "id": "del-1796326626943",
+      "taskId": "task-1796326626943",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T19:37:06.943Z",
+      "updatedAt": "2026-12-03T19:37:06.943Z"
+    },
+    {
+      "id": "del-1796327077259",
+      "taskId": "task-1796327077259",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T19:44:37.259Z",
+      "updatedAt": "2026-12-03T19:44:37.260Z"
+    },
+    {
+      "id": "del-1796327177547",
+      "taskId": "task-1796327177547",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T19:46:17.547Z",
+      "updatedAt": "2026-12-03T19:46:17.547Z"
+    },
+    {
+      "id": "del-1796328293102",
+      "taskId": "task-1796328293102",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T20:04:53.102Z",
+      "updatedAt": "2026-12-03T20:04:53.102Z"
+    },
+    {
+      "id": "del-1796328695054",
+      "taskId": "task-1796328695054",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T20:11:35.054Z",
+      "updatedAt": "2026-12-03T20:11:35.055Z"
+    },
+    {
+      "id": "del-1796329145039",
+      "taskId": "task-1796329145038",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T20:19:05.039Z",
+      "updatedAt": "2026-12-03T20:19:05.039Z"
+    },
+    {
+      "id": "del-1796329349228",
+      "taskId": "task-1796329349228",
+      "teamId": "team-alpha",
+      "submittedById": "usr-student-1",
+      "title": "PR #99 Security Audit",
+      "fileUrlOrLink": "https://github.com/teamsync-ai/core/pull/99",
+      "notes": "",
+      "status": "APPROVED",
+      "createdAt": "2026-12-03T20:22:29.228Z",
+      "updatedAt": "2026-12-03T20:22:29.229Z"
     }
   ],
   "reviews": [
@@ -4124,6 +6103,105 @@
       "comments": "Verified independently. Passing all assertions.",
       "score": 10,
       "createdAt": "2026-12-01T13:49:54.223Z"
+    },
+    {
+      "id": "rev-1796231181929",
+      "deliverableId": "del-1796231181928",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-02T17:06:21.929Z"
+    },
+    {
+      "id": "rev-1796325814986",
+      "deliverableId": "del-1796325814985",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T19:23:34.986Z"
+    },
+    {
+      "id": "rev-1796326156784",
+      "deliverableId": "del-1796326156784",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T19:29:16.784Z"
+    },
+    {
+      "id": "rev-1796326491304",
+      "deliverableId": "del-1796326491303",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T19:34:51.304Z"
+    },
+    {
+      "id": "rev-1796326626943",
+      "deliverableId": "del-1796326626943",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T19:37:06.943Z"
+    },
+    {
+      "id": "rev-1796327077260",
+      "deliverableId": "del-1796327077259",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T19:44:37.260Z"
+    },
+    {
+      "id": "rev-1796327177547",
+      "deliverableId": "del-1796327177547",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T19:46:17.547Z"
+    },
+    {
+      "id": "rev-1796328293102",
+      "deliverableId": "del-1796328293102",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T20:04:53.102Z"
+    },
+    {
+      "id": "rev-1796328695055",
+      "deliverableId": "del-1796328695054",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T20:11:35.055Z"
+    },
+    {
+      "id": "rev-1796329145039",
+      "deliverableId": "del-1796329145039",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T20:19:05.039Z"
+    },
+    {
+      "id": "rev-1796329349229",
+      "deliverableId": "del-1796329349228",
+      "reviewerId": "usr-student-4",
+      "decision": "APPROVED",
+      "comments": "Verified independently. Passing all assertions.",
+      "score": 10,
+      "createdAt": "2026-12-03T20:22:29.229Z"
     }
   ],
   "contributions": [
@@ -5025,6 +7103,954 @@
       "weight": 0.8,
       "verified": true,
       "timestamp": "2026-12-01T13:49:54.223Z"
+    },
+    {
+      "id": "evt-1796231181493",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796231181493",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.493Z"
+    },
+    {
+      "id": "evt-1796231181496-nlrb",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796231181493",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.496Z"
+    },
+    {
+      "id": "evt-1796231181496-nwdf",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796231181493",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.496Z"
+    },
+    {
+      "id": "evt-1796231181926",
+      "teamId": "team-1796231181926-dn75",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.926Z"
+    },
+    {
+      "id": "evt-1796231181928",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796231181928",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.928Z"
+    },
+    {
+      "id": "evt-1796231181928",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796231181928",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.928Z"
+    },
+    {
+      "id": "evt-1796231181929",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796231181928",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-02T17:06:21.929Z"
+    },
+    {
+      "id": "evt-1796325814773",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796325814773",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.773Z"
+    },
+    {
+      "id": "evt-1796325814773-e1ps",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796325814773",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.773Z"
+    },
+    {
+      "id": "evt-1796325814774-l0pd",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796325814773",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.774Z"
+    },
+    {
+      "id": "evt-1796325814984",
+      "teamId": "team-1796325814984-rxou",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.984Z"
+    },
+    {
+      "id": "evt-1796325814985",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796325814985",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.985Z"
+    },
+    {
+      "id": "evt-1796325814985",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796325814985",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.985Z"
+    },
+    {
+      "id": "evt-1796325814986",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796325814985",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T19:23:34.986Z"
+    },
+    {
+      "id": "evt-1796326156528",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326156528",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.528Z"
+    },
+    {
+      "id": "evt-1796326156528-uisp",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326156528",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.528Z"
+    },
+    {
+      "id": "evt-1796326156529-un64",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326156528",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.529Z"
+    },
+    {
+      "id": "evt-1796326156783",
+      "teamId": "team-1796326156782-jqad",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.783Z"
+    },
+    {
+      "id": "evt-1796326156784",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326156784",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.784Z"
+    },
+    {
+      "id": "evt-1796326156784",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326156784",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.784Z"
+    },
+    {
+      "id": "evt-1796326156784",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796326156784",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T19:29:16.784Z"
+    },
+    {
+      "id": "evt-1796326491095",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326491095",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.095Z"
+    },
+    {
+      "id": "evt-1796326491095-yq2j",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326491095",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.095Z"
+    },
+    {
+      "id": "evt-1796326491095-dr8s",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326491095",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.095Z"
+    },
+    {
+      "id": "evt-1796326491302",
+      "teamId": "team-1796326491302-iuyp",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.302Z"
+    },
+    {
+      "id": "evt-1796326491303",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326491303",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.303Z"
+    },
+    {
+      "id": "evt-1796326491303",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326491303",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.303Z"
+    },
+    {
+      "id": "evt-1796326491304",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796326491303",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T19:34:51.304Z"
+    },
+    {
+      "id": "evt-1796326626731",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326626731",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.731Z"
+    },
+    {
+      "id": "evt-1796326626731-tq6a",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326626731",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.731Z"
+    },
+    {
+      "id": "evt-1796326626731-s9qx",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326626731",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.731Z"
+    },
+    {
+      "id": "evt-1796326626942",
+      "teamId": "team-1796326626942-z82r",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.942Z"
+    },
+    {
+      "id": "evt-1796326626943",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326626943",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.943Z"
+    },
+    {
+      "id": "evt-1796326626943",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796326626943",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.943Z"
+    },
+    {
+      "id": "evt-1796326626943",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796326626943",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T19:37:06.943Z"
+    },
+    {
+      "id": "evt-1796327077051",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327077051",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.051Z"
+    },
+    {
+      "id": "evt-1796327077052-928i",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327077051",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.052Z"
+    },
+    {
+      "id": "evt-1796327077052-x6o7",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327077051",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.052Z"
+    },
+    {
+      "id": "evt-1796327077258",
+      "teamId": "team-1796327077258-uo0n",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.258Z"
+    },
+    {
+      "id": "evt-1796327077259",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327077259",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.259Z"
+    },
+    {
+      "id": "evt-1796327077259",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327077259",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.259Z"
+    },
+    {
+      "id": "evt-1796327077260",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796327077259",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T19:44:37.260Z"
+    },
+    {
+      "id": "evt-1796327177329",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327177329",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.329Z"
+    },
+    {
+      "id": "evt-1796327177330-27sr",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327177329",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.330Z"
+    },
+    {
+      "id": "evt-1796327177330-cu03",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327177329",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.330Z"
+    },
+    {
+      "id": "evt-1796327177546",
+      "teamId": "team-1796327177546-e627",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.546Z"
+    },
+    {
+      "id": "evt-1796327177547",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327177547",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.547Z"
+    },
+    {
+      "id": "evt-1796327177547",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796327177547",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.547Z"
+    },
+    {
+      "id": "evt-1796327177547",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796327177547",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T19:46:17.547Z"
+    },
+    {
+      "id": "evt-1796328292892",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328292892",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:52.892Z"
+    },
+    {
+      "id": "evt-1796328292892-4y6y",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328292892",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:52.892Z"
+    },
+    {
+      "id": "evt-1796328292893-v43s",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328292892",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:52.893Z"
+    },
+    {
+      "id": "evt-1796328293101",
+      "teamId": "team-1796328293100-mea9",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:53.101Z"
+    },
+    {
+      "id": "evt-1796328293102",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328293102",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:53.102Z"
+    },
+    {
+      "id": "evt-1796328293102",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328293102",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:53.102Z"
+    },
+    {
+      "id": "evt-1796328293102",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796328293102",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T20:04:53.102Z"
+    },
+    {
+      "id": "evt-1796328694853",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328694853",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:34.853Z"
+    },
+    {
+      "id": "evt-1796328694853-hjut",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328694853",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:34.853Z"
+    },
+    {
+      "id": "evt-1796328694853-8oa1",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328694853",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:34.853Z"
+    },
+    {
+      "id": "evt-1796328695053",
+      "teamId": "team-1796328695053-1wb6",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:35.053Z"
+    },
+    {
+      "id": "evt-1796328695054",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328695054",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:35.054Z"
+    },
+    {
+      "id": "evt-1796328695054",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796328695054",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:35.054Z"
+    },
+    {
+      "id": "evt-1796328695055",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796328695054",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T20:11:35.055Z"
+    },
+    {
+      "id": "evt-1796329144795",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329144795",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:04.795Z"
+    },
+    {
+      "id": "evt-1796329144796-tyiq",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329144795",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:04.796Z"
+    },
+    {
+      "id": "evt-1796329144796-ggny",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329144795",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:04.796Z"
+    },
+    {
+      "id": "evt-1796329145036",
+      "teamId": "team-1796329145036-brx5",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:05.036Z"
+    },
+    {
+      "id": "evt-1796329145038",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329145038",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:05.038Z"
+    },
+    {
+      "id": "evt-1796329145039",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329145038",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:05.039Z"
+    },
+    {
+      "id": "evt-1796329145039",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796329145038",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T20:19:05.039Z"
+    },
+    {
+      "id": "evt-1796329230106",
+      "teamId": "team-alpha",
+      "userId": "usr-student-12",
+      "eventType": "PEER_HELP",
+      "title": "Hannah Abbott joined the team",
+      "details": "Role assigned: Frontend Lead",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:20:30.106Z"
+    },
+    {
+      "id": "evt-1796329276389",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329276389",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Verify Notification Delivery T\"",
+      "details": "Priority: HIGH, Estimated: 6h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:21:16.389Z"
+    },
+    {
+      "id": "evt-1796329349015-g070",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329349015",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"End-to-End Audit Verification \"",
+      "details": "Priority: HIGH, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.015Z"
+    },
+    {
+      "id": "evt-1796329349015-9wy4",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329349015",
+      "eventType": "TASK_PROGRESS",
+      "title": "Updated: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from TODO to IN_PROGRESS",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.015Z"
+    },
+    {
+      "id": "evt-1796329349016-9t0l",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329349015",
+      "eventType": "TASK_COMPLETED",
+      "title": "Completed: \"End-to-End Audit Verification Task\"",
+      "details": "Moved from IN_PROGRESS to COMPLETED",
+      "weight": 1.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.016Z"
+    },
+    {
+      "id": "evt-1796329349226",
+      "teamId": "team-1796329349225-m7o5",
+      "userId": "usr-student-2",
+      "eventType": "PEER_HELP",
+      "title": "Sarah Miller joined the team",
+      "details": "Role assigned: FRONTEND",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.226Z"
+    },
+    {
+      "id": "evt-1796329349228-ss4h",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329349228",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Security Audit Script\"",
+      "details": "Priority: MEDIUM, Estimated: 4h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.228Z"
+    },
+    {
+      "id": "evt-1796329349228",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329349228",
+      "eventType": "DELIVERABLE_SUBMITTED",
+      "title": "Submitted deliverable: \"PR #99 Security Audit\"",
+      "details": "Link: https://github.com/teamsync-ai/core/pull/99",
+      "weight": 1.2,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.228Z"
+    },
+    {
+      "id": "evt-1796329349229",
+      "teamId": "team-alpha",
+      "userId": "usr-student-4",
+      "taskId": "task-1796329349228",
+      "eventType": "REVIEW_COMPLETED",
+      "title": "Reviewed deliverable: \"PR #99 Security Audit\" (APPROVED)",
+      "details": "Verified independently. Passing all assertions.",
+      "weight": 0.8,
+      "verified": true,
+      "timestamp": "2026-12-03T20:22:29.229Z"
+    },
+    {
+      "id": "evt-1796329404694-sxar",
+      "teamId": "team-alpha",
+      "userId": "usr-student-1",
+      "taskId": "task-1796329404694",
+      "eventType": "TASK_CREATED",
+      "title": "Created task: \"Notification Check 2\"",
+      "details": "Priority: HIGH, Estimated: 6h",
+      "weight": 0.5,
+      "verified": true,
+      "timestamp": "2026-12-03T20:23:24.694Z"
     }
   ],
   "disputes": [
@@ -5209,6 +8235,149 @@
       "resolvedById": "usr-student-1",
       "createdAt": "2026-12-01T13:49:54.224Z",
       "resolvedAt": "2026-12-01T13:49:54.225Z"
+    },
+    {
+      "id": "disp-1796231181930",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-02T17:06:21.930Z",
+      "resolvedAt": "2026-12-02T17:06:21.930Z"
+    },
+    {
+      "id": "disp-1796325814986",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T19:23:34.986Z",
+      "resolvedAt": "2026-12-03T19:23:34.986Z"
+    },
+    {
+      "id": "disp-1796326156785",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T19:29:16.785Z",
+      "resolvedAt": "2026-12-03T19:29:16.785Z"
+    },
+    {
+      "id": "disp-1796326491304",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T19:34:51.304Z",
+      "resolvedAt": "2026-12-03T19:34:51.304Z"
+    },
+    {
+      "id": "disp-1796326626944",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T19:37:06.944Z",
+      "resolvedAt": "2026-12-03T19:37:06.944Z"
+    },
+    {
+      "id": "disp-1796327077260",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T19:44:37.260Z",
+      "resolvedAt": "2026-12-03T19:44:37.260Z"
+    },
+    {
+      "id": "disp-1796327177548",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T19:46:17.548Z",
+      "resolvedAt": "2026-12-03T19:46:17.548Z"
+    },
+    {
+      "id": "disp-1796328293103",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T20:04:53.103Z",
+      "resolvedAt": "2026-12-03T20:04:53.103Z"
+    },
+    {
+      "id": "disp-1796328695055",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T20:11:35.055Z",
+      "resolvedAt": "2026-12-03T20:11:35.055Z"
+    },
+    {
+      "id": "disp-1796329145040",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T20:19:05.040Z",
+      "resolvedAt": "2026-12-03T20:19:05.040Z"
+    },
+    {
+      "id": "disp-1796329349230",
+      "teamId": "team-alpha",
+      "reportedById": "usr-student-5",
+      "title": "Contested sprint workload weight",
+      "reason": "Executed database schema migrations that were not credited in sprint points",
+      "requestedCorrection": "Add 1.5 contribution points",
+      "status": "RESOLVED",
+      "resolutionNotes": "Reviewed git history. Confirmed migration commits. Credited 1.5 points.",
+      "resolvedById": "usr-student-1",
+      "createdAt": "2026-12-03T20:22:29.230Z",
+      "resolvedAt": "2026-12-03T20:22:29.231Z"
     }
   ],
   "peerFeedback": [
@@ -5280,7 +8449,239 @@
       "entityId": "usr-student-1",
       "details": "User logged in from web client",
       "createdAt": "2026-12-01T13:45:56.772Z"
+    },
+    {
+      "id": "aud-1796325918952-hzv5",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:25:18.952Z"
+    },
+    {
+      "id": "aud-1796325961976-tjef",
+      "userId": "usr-student-1",
+      "action": "PROFILE_UPDATED",
+      "entityType": "StudentProfile",
+      "entityId": "usr-student-1",
+      "details": "Updated profile, skills, and availability",
+      "createdAt": "2026-12-03T19:26:01.976Z"
+    },
+    {
+      "id": "aud-1796326294748-4irs",
+      "userId": "usr-student-12",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-12",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:31:34.748Z"
+    },
+    {
+      "id": "aud-1796326570789-uo53",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:36:10.789Z"
+    },
+    {
+      "id": "aud-1796326769701-gao1",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:39:29.701Z"
+    },
+    {
+      "id": "aud-1796326827301-qq5i",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:40:27.301Z"
+    },
+    {
+      "id": "aud-1796327120309-at2p",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:45:20.309Z"
+    },
+    {
+      "id": "aud-1796327704400-8kp3",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T19:55:04.400Z"
+    },
+    {
+      "id": "aud-1796328096677-dydn",
+      "userId": "usr-student-1",
+      "action": "PROFILE_UPDATED",
+      "entityType": "StudentProfile",
+      "entityId": "usr-student-1",
+      "details": "Updated profile, skills, and availability",
+      "createdAt": "2026-12-03T20:01:36.677Z"
+    },
+    {
+      "id": "aud-1796328853842-gfuk",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:14:13.842Z"
+    },
+    {
+      "id": "aud-1796328994180-gnvn",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:16:34.180Z"
+    },
+    {
+      "id": "aud-1796329020356-fdvk",
+      "userId": "usr-student-12",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-12",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:17:00.356Z"
+    },
+    {
+      "id": "aud-1796329175096-k1on",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:19:35.096Z"
+    },
+    {
+      "id": "aud-1796329189434-6ioh",
+      "userId": "usr-student-1",
+      "action": "TEAM_INVITATION_SENT",
+      "entityType": "Team",
+      "entityId": "team-alpha",
+      "details": "Invited user usr-student-12 to team as Frontend Lead",
+      "createdAt": "2026-12-03T20:19:49.434Z"
+    },
+    {
+      "id": "aud-1796329201670-a4lx",
+      "userId": "usr-student-12",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-12",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:20:01.670Z"
+    },
+    {
+      "id": "aud-1796329230109-if3e",
+      "userId": "usr-student-12",
+      "action": "TEAM_INVITATION_ACCEPTED",
+      "entityType": "Team",
+      "entityId": "team-alpha",
+      "details": "User usr-student-12 accepted invitation inv-1796329189432-1cj4",
+      "createdAt": "2026-12-03T20:20:30.109Z"
+    },
+    {
+      "id": "aud-1796329241095-7arz",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:20:41.095Z"
+    },
+    {
+      "id": "aud-1796329276391-2ea2",
+      "userId": "usr-student-1",
+      "action": "TASK_CREATED",
+      "entityType": "Task",
+      "entityId": "task-1796329276389",
+      "details": "Created task \"Verify Notification Delivery Test\" in team team-alpha",
+      "createdAt": "2026-12-03T20:21:16.391Z"
+    },
+    {
+      "id": "aud-1796329292144-qn40",
+      "userId": "usr-student-12",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-12",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:21:32.144Z"
+    },
+    {
+      "id": "aud-1796329381226-evyz",
+      "userId": "usr-student-1",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-1",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:23:01.226Z"
+    },
+    {
+      "id": "aud-1796329404695-svnb",
+      "userId": "usr-student-1",
+      "action": "TASK_CREATED",
+      "entityType": "Task",
+      "entityId": "task-1796329404694",
+      "details": "Created task \"Notification Check 2\" in team team-alpha",
+      "createdAt": "2026-12-03T20:23:24.695Z"
+    },
+    {
+      "id": "aud-1796329417225-nhsr",
+      "userId": "usr-student-4",
+      "action": "USER_LOGIN",
+      "entityType": "User",
+      "entityId": "usr-student-4",
+      "details": "User logged in from web client",
+      "createdAt": "2026-12-03T20:23:37.225Z"
     }
   ],
-  "notifications": []
+  "notifications": [
+    {
+      "id": "notif-1796329404694-tn3d",
+      "userId": "usr-student-4",
+      "title": "New Task Assigned: Notification Check 2",
+      "message": "Alex Chen assigned \"Notification Check 2\" to you on TeamSync AI: Intelligent Student Collaboration Platform (HIGH priority).",
+      "type": "TASK_ASSIGNED",
+      "link": "/teams/team-alpha/tasks",
+      "data": "{\"taskId\":\"task-1796329404694\",\"teamId\":\"team-alpha\",\"projectId\":\"proj-teamsync\",\"projectTitle\":\"TeamSync AI: Intelligent Student Collaboration Platform\",\"priority\":\"HIGH\",\"assignedById\":\"usr-student-1\",\"assignedByName\":\"Alex Chen\"}",
+      "read": false,
+      "createdAt": "2026-12-03T20:23:24.694Z"
+    },
+    {
+      "id": "notif-1796329230108",
+      "userId": "usr-student-1",
+      "title": "Invitation Accepted! 🎉",
+      "message": "Hannah Abbott accepted your invitation to join TeamSync AI: Intelligent Student Collaboration Platform as Frontend Lead!",
+      "type": "INVITATION_ACCEPTED",
+      "link": "/teams/team-alpha",
+      "data": "{\"teamId\":\"team-alpha\",\"projectId\":\"proj-teamsync\",\"joinedUserId\":\"usr-student-12\",\"joinedUserName\":\"Hannah Abbott\"}",
+      "read": true,
+      "createdAt": "2026-12-03T20:20:30.108Z"
+    },
+    {
+      "id": "notif-1796329189432-k7zq",
+      "userId": "usr-student-12",
+      "title": "Team Invitation: TeamSync AI: Intelligent Student Collaboration Platform",
+      "message": "Alex Chen invited you to join Alpha Core Innovators as Frontend Lead.",
+      "type": "PROJECT_INVITATION",
+      "link": "/teams/team-alpha",
+      "data": "{\"invitationId\":\"inv-1796329189432-1cj4\",\"teamId\":\"team-alpha\",\"teamName\":\"Alpha Core Innovators\",\"projectId\":\"proj-teamsync\",\"projectTitle\":\"TeamSync AI: Intelligent Student Collaboration Platform\",\"inviterId\":\"usr-student-1\",\"inviterName\":\"Alex Chen\",\"inviterAvatar\":null,\"role\":\"Frontend Lead\",\"status\":\"ACCEPTED\"}",
+      "read": true,
+      "createdAt": "2026-12-03T20:19:49.432Z"
+    }
+  ]
 }

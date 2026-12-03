@@ -5,14 +5,10 @@ import Link from 'next/link';
 import {
   FolderKanban,
   Search,
-  Filter,
   Users,
   Plus,
-  ArrowRight,
-  Sparkles,
   Calendar,
-  Layers,
-  Sliders,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 export default function ProjectsPage() {
@@ -28,7 +24,7 @@ export default function ProjectsPage() {
       try {
         setLoading(true);
         const url = `/api/projects?category=${selectedCategory}${search ? `&search=${encodeURIComponent(search)}` : ''}`;
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: 'no-store' });
         const data = await res.json();
         setProjects(data.projects || []);
       } catch (err) {
@@ -41,67 +37,62 @@ export default function ProjectsPage() {
   }, [selectedCategory, search]);
 
   return (
-    <div style={{ padding: '40px 0 80px 0' }}>
+    <div style={{ padding: '28px 0 64px 0' }}>
       <div className="container">
-        {/* Page Header */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <FolderKanban size={26} color="var(--primary)" />
-              <h1 style={{ fontSize: '2rem', fontWeight: '800', letterSpacing: '-0.02em' }}>
-                Capstone & Student Projects
-              </h1>
-            </div>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-              Discover active college projects, browse required competencies, or launch algorithmic matching.
-            </p>
-          </div>
-
-          <Link href="/projects/new" className="btn btn-primary" style={{ padding: '12px 20px' }}>
-            <Plus size={16} />
-            <span>Create New Project</span>
-          </Link>
-        </div>
-
-        {/* Search & Category Filter Bar */}
+        {/* Header */}
         <div style={{
           display: 'flex',
           flexWrap: 'wrap',
-          gap: '14px',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '16px',
+          paddingBottom: '20px',
+          borderBottom: '1px solid var(--border-light)',
+          marginBottom: '20px',
+        }}>
+          <div>
+            <h1 style={{ fontSize: '1.55rem', fontWeight: '700', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+              Projects Directory
+            </h1>
+            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '3px' }}>
+              Browse active student projects, required skills, and candidate match scores.
+            </p>
+          </div>
+
+          <Link href="/projects/new" className="btn btn-primary">
+            <Plus size={15} />
+            <span>New Project</span>
+          </Link>
+        </div>
+
+        {/* Filter Toolbar */}
+        <div className="card" style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '12px',
           alignItems: 'center',
           justifyContent: 'space-between',
-          marginBottom: '28px',
-          backgroundColor: 'var(--bg-card)',
-          padding: '16px 20px',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-light)',
+          marginBottom: '20px',
+          padding: '12px 16px',
         }}>
-          {/* Search Input */}
-          <div style={{ position: 'relative', flex: '1 1 260px' }}>
-            <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+          <div style={{ position: 'relative', flex: '1 1 240px' }}>
+            <Search size={15} style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-light)' }} />
             <input
               type="text"
               placeholder="Search projects by title or description..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '9px 12px 9px 36px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-medium)',
-                backgroundColor: 'var(--bg-subtle)',
-              }}
+              style={{ paddingLeft: '34px' }}
             />
           </div>
 
-          {/* Category Tabs */}
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
             {CATEGORIES.map(cat => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`btn ${selectedCategory === cat ? 'btn-primary' : 'btn-secondary'}`}
-                style={{ padding: '6px 14px', fontSize: '0.85rem' }}
+                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
               >
                 {cat === 'ALL' ? 'All Domains' : cat}
               </button>
@@ -109,21 +100,21 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects List / Grid */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-muted)' }}>
-            Loading student capstone projects...
+          <div style={{ textAlign: 'center', padding: '56px 0', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+            Loading projects...
           </div>
         ) : projects.length === 0 ? (
-          <div className="card" style={{ textAlign: 'center', padding: '60px 20px' }}>
-            <FolderKanban size={40} color="var(--text-muted)" style={{ margin: '0 auto 12px auto' }} />
-            <h3 style={{ fontSize: '1.1rem', fontWeight: '700' }}>No projects found</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
-              Try adjusting your category filter or search query.
+          <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
+            <FolderKanban size={32} color="var(--text-light)" style={{ margin: '0 auto 10px auto' }} />
+            <h3 style={{ fontSize: '1rem', fontWeight: '600' }}>No matching projects</h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '4px' }}>
+              Try clearing your search or selecting another category.
             </p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
             {projects.map(project => (
               <div
                 key={project.id}
@@ -131,28 +122,27 @@ export default function ProjectsPage() {
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  padding: '24px',
+                  padding: '18px 20px',
                 }}
               >
-                {/* Project Header */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-                  <span className="badge badge-primary">{project.category}</span>
-                  <span className={`badge ${project.status === 'RECRUITING' ? 'badge-accent' : 'badge-success'}`}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                  <span className="badge badge-gray">{project.category}</span>
+                  <span className={`badge ${project.status === 'IN_PROGRESS' ? 'badge-success' : 'badge-primary'}`}>
                     {project.status}
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.2rem', fontWeight: '700', lineHeight: 1.3, marginBottom: '8px', color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: '600', lineHeight: 1.35, marginBottom: '6px', color: 'var(--text-primary)' }}>
                   <Link href={`/projects/${project.id}`}>
                     {project.title}
                   </Link>
                 </h3>
 
                 <p style={{
-                  fontSize: '0.875rem',
+                  fontSize: '0.84rem',
                   color: 'var(--text-secondary)',
                   lineHeight: 1.5,
-                  marginBottom: '18px',
+                  marginBottom: '14px',
                   display: '-webkit-box',
                   WebkitLineClamp: 3,
                   WebkitBoxOrient: 'vertical',
@@ -161,42 +151,44 @@ export default function ProjectsPage() {
                   {project.description}
                 </p>
 
-                {/* Requirements Badges */}
-                <div style={{ marginBottom: '18px' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--text-muted)', marginBottom: '6px' }}>REQUIRED COMPETENCIES</div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                <div style={{ marginBottom: '14px' }}>
+                  <div style={{ fontSize: '0.7rem', fontWeight: '600', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
+                    Required Skills
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
                     {(project.requirements || []).slice(0, 4).map((r, i) => (
-                      <span key={i} className="badge badge-secondary" style={{ fontSize: '0.7rem' }}>
-                        {r.skill?.name || r.skillName} (Lvl {r.minProficiency}+)
+                      <span key={i} className="badge badge-gray" style={{ fontSize: '0.72rem' }}>
+                        {r.skill?.name || r.skillName} (L{r.minProficiency}+)
                       </span>
                     ))}
+                    {(!project.requirements || project.requirements.length === 0) && (
+                      <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Open competencies</span>
+                    )}
                   </div>
                 </div>
 
-                {/* Metadata Row */}
                 <div style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  fontSize: '0.8rem',
+                  fontSize: '0.78rem',
                   color: 'var(--text-muted)',
                   borderTop: '1px solid var(--border-light)',
-                  paddingTop: '14px',
+                  paddingTop: '12px',
                   marginTop: 'auto',
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Users size={14} />
-                    <span>Target Size: {project.expectedTeamSize}</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Calendar size={14} />
-                    <span>{project.weeklyMeetingHours}h/wk sync</span>
-                  </div>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }} className="tabular-nums">
+                    <Users size={13} />
+                    Team Size: {project.expectedTeamSize}
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }} className="tabular-nums">
+                    <Calendar size={13} />
+                    {project.weeklyMeetingHours}h/wk sync
+                  </span>
                 </div>
 
-                {/* Actions */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '16px' }}>
-                  <Link href={`/projects/${project.id}`} className="btn btn-secondary" style={{ fontSize: '0.825rem', padding: '8px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '12px' }}>
+                  <Link href={`/projects/${project.id}`} className="btn btn-secondary" style={{ fontSize: '0.8rem', padding: '7px 10px' }}>
                     Details
                   </Link>
                   <a
@@ -204,11 +196,11 @@ export default function ProjectsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary"
-                    style={{ fontSize: '0.78rem', padding: '8px 6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', whiteSpace: 'nowrap' }}
+                    style={{ fontSize: '0.8rem', padding: '7px 10px' }}
                     title="Open Intelligent Match in new tab"
                   >
-                    <Sparkles size={14} />
-                    <span>Intelligent Match ↗</span>
+                    <SlidersHorizontal size={13} />
+                    <span>Find Matches ↗</span>
                   </a>
                 </div>
               </div>

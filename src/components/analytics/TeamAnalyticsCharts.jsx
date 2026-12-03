@@ -48,7 +48,7 @@ export default function TeamAnalyticsCharts({ team }) {
 
   const taskStatusData = [
     { name: 'To Do', value: statusCounts.TODO, color: '#78716c' },
-    { name: 'In Progress', value: statusCounts.IN_PROGRESS, color: '#c25e38' },
+    { name: 'In Progress', value: statusCounts.IN_PROGRESS, color: '#b85028' },
     { name: 'In Review', value: statusCounts.IN_REVIEW, color: '#d97706' },
     { name: 'Completed', value: statusCounts.COMPLETED, color: '#0f766e' },
   ].filter(d => d.value > 0);

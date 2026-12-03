@@ -10,7 +10,11 @@ export default function UserAvatar({
   borderRadius = '50%',
   style = {},
 }) {
-  const resolvedSrc = src !== undefined ? src : user?.avatarUrl;
+  const rawSrc = src !== undefined ? src : user?.avatarUrl;
+  const resolvedSrc =
+    rawSrc && typeof rawSrc === 'string' && !rawSrc.includes('images.unsplash.com')
+      ? rawSrc
+      : null;
   const resolvedName = name || user?.name || 'Student';
   const [imgError, setImgError] = useState(false);
 
@@ -34,9 +38,9 @@ export default function UserAvatar({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fbf0eb',
-    color: '#c25e38',
-    border: '1px solid #f2cebe',
+    backgroundColor: 'var(--primary-light)',
+    color: 'var(--primary)',
+    border: '1px solid var(--primary-border)',
     fontWeight: '700',
     fontSize: `${Math.max(10, Math.round(size * 0.4))}px`,
     userSelect: 'none',

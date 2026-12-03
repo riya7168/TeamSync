@@ -3,16 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import {
-  FolderKanban,
-  Sparkles,
-  Plus,
-  Trash2,
-  Calendar,
-  Users,
-  CheckCircle2,
-  ArrowRight,
-} from 'lucide-react';
+import { Plus, Trash2, SlidersHorizontal } from 'lucide-react';
 
 export default function NewProjectPage() {
   const router = useRouter();
@@ -88,9 +79,7 @@ export default function NewProjectPage() {
         return;
       }
 
-      // Open Intelligent Team Match Analysis in a new browser window/tab
       window.open(`/projects/${data.project.id}/matches`, '_blank');
-      // Navigate current tab to the created project details
       router.push(`/projects/${data.project.id}`);
     } catch (err) {
       setError(err.message || 'Submission failed');
@@ -99,41 +88,36 @@ export default function NewProjectPage() {
   };
 
   return (
-    <div style={{ padding: '40px 0 80px 0' }}>
-      <div className="container" style={{ maxWidth: '780px' }}>
-        <div style={{ marginBottom: '28px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
+    <div style={{ padding: '28px 0 64px 0' }}>
+      <div className="container" style={{ maxWidth: '760px' }}>
+        <div style={{ marginBottom: '20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
             <Link href="/projects">Projects</Link>
             <span>/</span>
-            <span style={{ color: 'var(--primary)', fontWeight: '600' }}>New Project</span>
+            <span style={{ color: 'var(--text-primary)', fontWeight: '500' }}>New Project</span>
           </div>
 
-          <h1 style={{ fontSize: '2rem', fontWeight: '800', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-            Define Capstone Project
+          <h1 style={{ fontSize: '1.55rem', fontWeight: '700', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+            Create a Project
           </h1>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-            Set team requirements, skill criteria, and workload expectations for algorithmic candidate matching.
+          <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '3px' }}>
+            Define scope, required skills, and team capacity to match eligible students.
           </p>
         </div>
 
-        {/* 1-Click Project Templates (Full-Stack React/Next.js, AI, IoT) */}
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.95)',
-          padding: '18px 20px',
-          borderRadius: '16px',
-          border: '1px solid #e7e2da',
-          marginBottom: '24px',
-          boxShadow: '0 4px 16px rgba(28, 25, 23, 0.04)',
-        }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#c25e38', marginBottom: '8px' }}>
-            ⚡ Quick-Fill Project Templates
+        {/* Starter Templates */}
+        <div className="card" style={{ padding: '14px 16px', marginBottom: '18px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '8px' }}>
+            Starter Templates
           </div>
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <button
               type="button"
+              className="btn btn-secondary"
+              style={{ fontSize: '0.78rem', padding: '6px 10px' }}
               onClick={() => {
                 setTitle('CloudScale: Full-Stack React & Next.js Analytics Hub');
-                setDescription('Modern cloud SaaS web application built using Next.js 15, React 19, PostgreSQL, and Node.js. Features real-time telemetry, collaborative dashboards, and API microservices.');
+                setDescription('Web application built with Next.js 15, React 19, PostgreSQL, and Node.js featuring collaborative dashboards and API services.');
                 setCategory('Web Development');
                 setExpectedTeamSize(4);
                 setWeeklyMeetingHours(4);
@@ -141,276 +125,172 @@ export default function NewProjectPage() {
                   { skillId: 'sk-nextjs', minProficiency: 4, roleName: 'Frontend Lead', isRequired: true },
                   { skillId: 'sk-react', minProficiency: 4, roleName: 'UI Component Engineer', isRequired: true },
                   { skillId: 'sk-postgres', minProficiency: 3, roleName: 'Backend & Database Lead', isRequired: true },
-                  { skillId: 'sk-nodejs', minProficiency: 3, roleName: 'API Microservices Lead', isRequired: true },
-                  { skillId: 'sk-tailwind', minProficiency: 3, roleName: 'UI/UX Designer', isRequired: false },
+                  { skillId: 'sk-nodejs', minProficiency: 3, roleName: 'API Lead', isRequired: true },
                 ]);
               }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '8px 14px',
-                borderRadius: '8px',
-                border: '1px solid #c25e38',
-                backgroundColor: '#fbf0eb',
-                color: '#c25e38',
-                fontWeight: '600',
-                fontSize: '0.8rem',
-                cursor: 'pointer',
-              }}
             >
-              <span>🚀 Full-Stack (React 19 & Next.js 15)</span>
+              Full-Stack Web App
             </button>
 
             <button
               type="button"
+              className="btn btn-secondary"
+              style={{ fontSize: '0.78rem', padding: '6px 10px' }}
               onClick={() => {
                 setTitle('NeuroVision: Autonomous Drone Vision Capstone');
-                setDescription('Computer vision and edge localization pipeline built on PyTorch, Python, OpenCV, and ROS 2 for obstacle detection in low-light environments.');
+                setDescription('Computer vision and edge localization pipeline built on PyTorch, Python, OpenCV, and ROS 2 for obstacle detection.');
                 setCategory('AI/ML');
                 setExpectedTeamSize(4);
                 setWeeklyMeetingHours(5);
                 setRequirements([
                   { skillId: 'sk-pytorch', minProficiency: 4, roleName: 'Perception Lead', isRequired: true },
-                  { skillId: 'sk-python', minProficiency: 4, roleName: 'AI Model Engineer', isRequired: true },
-                  { skillId: 'sk-fastapi', minProficiency: 3, roleName: 'Inference Service Lead', isRequired: true },
-                  { skillId: 'sk-docker', minProficiency: 3, roleName: 'Containerization & Infra', isRequired: false },
+                  { skillId: 'sk-python', minProficiency: 4, roleName: 'ML Engineer', isRequired: true },
+                  { skillId: 'sk-fastapi', minProficiency: 3, roleName: 'Inference API Lead', isRequired: true },
+                  { skillId: 'sk-docker', minProficiency: 3, roleName: 'Infrastructure Lead', isRequired: false },
                 ]);
               }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '8px 14px',
-                borderRadius: '8px',
-                border: '1px solid #d6cfc5',
-                backgroundColor: '#ffffff',
-                color: '#1c1917',
-                fontWeight: '600',
-                fontSize: '0.8rem',
-                cursor: 'pointer',
-              }}
             >
-              <span>🤖 AI / Machine Learning Suite</span>
+              AI / Machine Learning
             </button>
 
             <button
               type="button"
+              className="btn btn-secondary"
+              style={{ fontSize: '0.78rem', padding: '6px 10px' }}
               onClick={() => {
-                setTitle('FinFlow: Decentralized Micro-Lending Portal');
-                setDescription('Decentralized financial ledger and web portal for peer-to-peer student micro-loans with smart contract verification and risk evaluation.');
+                setTitle('FinFlow: Peer-to-Peer Micro-Lending Portal');
+                setDescription('Micro-lending web portal with automated risk scoring, ledger persistence, and transparent repayment tracking.');
                 setCategory('FinTech');
                 setExpectedTeamSize(4);
                 setWeeklyMeetingHours(4);
                 setRequirements([
-                  { skillId: 'sk-react', minProficiency: 4, roleName: 'Web Portal Lead', isRequired: true },
-                  { skillId: 'sk-nodejs', minProficiency: 4, roleName: 'Smart Contract / API Lead', isRequired: true },
-                  { skillId: 'sk-postgres', minProficiency: 3, roleName: 'Ledger Database Architect', isRequired: true },
-                  { skillId: 'sk-solidity', minProficiency: 3, roleName: 'Web3 Protocol Engineer', isRequired: false },
+                  { skillId: 'sk-react', minProficiency: 4, roleName: 'Frontend Lead', isRequired: true },
+                  { skillId: 'sk-nodejs', minProficiency: 4, roleName: 'Backend API Lead', isRequired: true },
+                  { skillId: 'sk-postgres', minProficiency: 3, roleName: 'Database Architect', isRequired: true },
                 ]);
               }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '8px 14px',
-                borderRadius: '8px',
-                border: '1px solid #d6cfc5',
-                backgroundColor: '#ffffff',
-                color: '#1c1917',
-                fontWeight: '600',
-                fontSize: '0.8rem',
-                cursor: 'pointer',
-              }}
             >
-              <span>💳 FinTech & Distributed Web</span>
+              FinTech Web Platform
             </button>
           </div>
         </div>
 
         {error && (
-          <div style={{ padding: '14px', backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', borderRadius: 'var(--radius-md)', border: '1px solid var(--danger-border)', marginBottom: '24px', fontSize: '0.9rem' }}>
+          <div style={{
+            padding: '10px 14px',
+            backgroundColor: 'var(--danger-bg)',
+            color: 'var(--danger)',
+            borderRadius: '6px',
+            border: '1px solid var(--danger-border)',
+            marginBottom: '16px',
+            fontSize: '0.85rem',
+          }}>
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="card" style={{ padding: '32px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+        <form onSubmit={handleSubmit} className="card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', marginBottom: '6px' }}>Project Title *</label>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', marginBottom: '5px' }}>Project Title *</label>
             <input
               type="text"
               required
-              placeholder="e.g. HealthPulse: Predictive Patient Health Monitor"
+              placeholder="e.g. HealthPulse: Patient Telemetry Monitor"
               value={title}
               onChange={e => setTitle(e.target.value)}
-              style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', marginBottom: '6px' }}>Project Description *</label>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', marginBottom: '5px' }}>Description *</label>
             <textarea
               required
               rows="4"
-              placeholder="Detail the technical objectives, intended architecture, and key problem statement..."
+              placeholder="Describe the project goals, technical stack, and deliverables..."
               value={description}
               onChange={e => setDescription(e.target.value)}
-              style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', marginBottom: '6px' }}>Domain Category</label>
-              <select
-                value={category}
-                onChange={e => setCategory(e.target.value)}
-                style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-              >
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Category</label>
+              <select value={category} onChange={e => setCategory(e.target.value)}>
                 <option value="Web Development">Web Development</option>
-                <option value="AI/ML">AI / Machine Learning</option>
-                <option value="FinTech">FinTech & Web3</option>
-                <option value="IoT">IoT & Embedded Systems</option>
-                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="AI/ML">AI/ML</option>
+                <option value="FinTech">FinTech</option>
+                <option value="IoT">IoT</option>
               </select>
             </div>
-
             <div>
-              <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', marginBottom: '6px' }}>Expected Team Size</label>
-              <input
-                type="number"
-                min="2"
-                max="8"
-                value={expectedTeamSize}
-                onChange={e => setExpectedTeamSize(e.target.value)}
-                style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-              />
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Team Size</label>
+              <input type="number" min="2" max="8" value={expectedTeamSize} onChange={e => setExpectedTeamSize(e.target.value)} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Weekly Sync (hrs)</label>
+              <input type="number" min="1" max="15" value={weeklyMeetingHours} onChange={e => setWeeklyMeetingHours(e.target.value)} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Deadline</label>
+              <input type="date" value={deadline} onChange={e => setDeadline(e.target.value)} />
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '6px' }}>Weekly Sync (hrs)</label>
-              <input
-                type="number"
-                min="1"
-                max="15"
-                value={weeklyMeetingHours}
-                onChange={e => setWeeklyMeetingHours(e.target.value)}
-                style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '6px' }}>Total Workload (hrs)</label>
-              <input
-                type="number"
-                min="20"
-                max="200"
-                value={workloadHours}
-                onChange={e => setWorkloadHours(e.target.value)}
-                style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-              />
-            </div>
-
-            <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '6px' }}>Project Deadline</label>
-              <input
-                type="date"
-                value={deadline}
-                onChange={e => setDeadline(e.target.value)}
-                style={{ width: '100%', padding: '11px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-              />
-            </div>
-          </div>
-
-          {/* Required Skills & Competencies List */}
-          <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '20px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: '700' }}>Required Competencies & Roles</h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>The matching engine uses these to calculate Skill Coverage (S) and Role Coverage (R)</p>
-              </div>
-
-              <button
-                type="button"
-                onClick={addRequirement}
-                className="btn btn-secondary"
-                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-              >
-                <Plus size={14} />
+          {/* Skill Requirements */}
+          <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+              <label style={{ fontSize: '0.85rem', fontWeight: '600' }}>Skill Requirements</label>
+              <button type="button" onClick={addRequirement} className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.78rem' }}>
+                <Plus size={13} />
                 <span>Add Skill</span>
               </button>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {requirements.map((req, idx) => (
                 <div
                   key={idx}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '2fr 1.5fr 1fr auto',
-                    gap: '10px',
+                    gridTemplateColumns: '1.3fr 1.2fr 100px 36px',
+                    gap: '8px',
                     alignItems: 'center',
-                    padding: '10px',
-                    backgroundColor: 'var(--bg-subtle)',
-                    borderRadius: 'var(--radius-md)',
                   }}
                 >
-                  <select
-                    value={req.skillId}
-                    onChange={e => updateRequirement(idx, 'skillId', e.target.value)}
-                    style={{ padding: '8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)' }}
-                  >
+                  <select value={req.skillId} onChange={e => updateRequirement(idx, 'skillId', e.target.value)}>
                     {availableSkills.map(sk => (
-                      <option key={sk.id} value={sk.id}>{sk.name} ({sk.category})</option>
+                      <option key={sk.id} value={sk.id}>{sk.name}</option>
                     ))}
                   </select>
-
                   <input
                     type="text"
-                    placeholder="Role (e.g. Lead, Designer)"
+                    placeholder="Role name"
                     value={req.roleName}
                     onChange={e => updateRequirement(idx, 'roleName', e.target.value)}
-                    style={{ padding: '8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)' }}
                   />
-
-                  <select
-                    value={req.minProficiency}
-                    onChange={e => updateRequirement(idx, 'minProficiency', Number(e.target.value))}
-                    style={{ padding: '8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)' }}
-                  >
-                    <option value="1">Lvl 1 (Beginner)</option>
-                    <option value="2">Lvl 2 (Novice)</option>
-                    <option value="3">Lvl 3 (Competent)</option>
-                    <option value="4">Lvl 4 (Proficient)</option>
-                    <option value="5">Lvl 5 (Expert)</option>
+                  <select value={req.minProficiency} onChange={e => updateRequirement(idx, 'minProficiency', Number(e.target.value))}>
+                    {[1, 2, 3, 4, 5].map(lvl => (
+                      <option key={lvl} value={lvl}>Lvl {lvl}+</option>
+                    ))}
                   </select>
-
                   <button
                     type="button"
                     onClick={() => removeRequirement(idx)}
-                    style={{ color: 'var(--danger)', padding: '6px', cursor: 'pointer' }}
-                    title="Remove"
+                    style={{ padding: '8px', color: 'var(--text-muted)', display: 'flex', justifyContent: 'center' }}
+                    aria-label="Remove skill"
                   >
-                    <Trash2 size={16} />
+                    <Trash2 size={15} />
                   </button>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Form Actions */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--border-light)', paddingTop: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', borderTop: '1px solid var(--border-light)', paddingTop: '16px' }}>
             <Link href="/projects" className="btn btn-secondary">Cancel</Link>
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn btn-primary"
-              style={{ padding: '12px 24px', display: 'flex', alignItems: 'center', gap: '8px' }}
-            >
-              <Sparkles size={16} />
-              <span>{loading ? 'Creating & Matching...' : 'Publish & Run Match Analysis (Opens in New Window ↗)'}</span>
+            <button type="submit" disabled={loading} className="btn btn-primary">
+              <SlidersHorizontal size={14} />
+              <span>{loading ? 'Creating...' : 'Create & Open Matches'}</span>
             </button>
           </div>
         </form>

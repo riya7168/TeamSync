@@ -695,16 +695,15 @@ export default function KanbanBoard({ team, currentUser, onRefresh }) {
             const latest = team.latestContribution || team.contributions[0];
             return (
               <div style={{
-                padding: '14px 16px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #fbf0eb 0%, #fffaf7 100%)',
-                border: '1.5px solid #f2cebe',
-                marginBottom: '14px',
+                padding: '12px 14px',
+                borderRadius: '6px',
+                backgroundColor: 'var(--primary-light)',
+                border: '1px solid var(--primary-border)',
+                marginBottom: '12px',
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.7rem', fontWeight: '800', textTransform: 'uppercase', color: '#c25e38' }}>
-                    <Sparkles size={12} />
-                    <span>Latest Contribution</span>
+                  <span style={{ fontSize: '0.7rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--primary)' }}>
+                    Latest Contribution
                   </span>
                   <span className="badge badge-primary" style={{ fontSize: '0.7rem' }}>
                     +{latest.weight} pts

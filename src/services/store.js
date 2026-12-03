@@ -265,7 +265,7 @@ export async function createUser({ email, passwordHash, name, role = 'STUDENT', 
         role,
         department,
         academicYear,
-        avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150`,
+        avatarUrl: null,
       });
     } catch (dbErr) {
       if (dbErr.message.includes('already exists')) throw dbErr;
@@ -293,7 +293,7 @@ export async function createUser({ email, passwordHash, name, role = 'STUDENT', 
     passwordHash,
     name,
     role,
-    avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150`,
+    avatarUrl: null,
     createdAt: new Date().toISOString(),
   };
 
@@ -779,7 +779,7 @@ export async function createTask({
 
   // Log contribution event
   data.contributions.push({
-    id: `evt-${Date.now()}`,
+    id: `evt-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     teamId,
     userId: createdById,
     taskId: id,
@@ -790,6 +790,32 @@ export async function createTask({
     verified: true,
     timestamp: new Date().toISOString(),
   });
+
+  // Notify assigned teammate ("Work For You")
+  if (assignedToId && assignedToId !== createdById) {
+    if (!data.notifications) data.notifications = [];
+    const creator = data.users.find(u => u.id === createdById);
+    const project = data.projects.find(p => p.id === team.projectId);
+    data.notifications.unshift({
+      id: `notif-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      userId: assignedToId,
+      title: `New Task Assigned: ${title}`,
+      message: `${creator?.name || 'A teammate'} assigned "${title}" to you on ${project?.title || team.name} (${priority} priority).`,
+      type: 'TASK_ASSIGNED',
+      link: `/teams/${teamId}/tasks`,
+      data: JSON.stringify({
+        taskId: id,
+        teamId,
+        projectId: project?.id,
+        projectTitle: project?.title || team.name,
+        priority,
+        assignedById: createdById,
+        assignedByName: creator?.name || 'Teammate',
+      }),
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+  }
 
   writeData(data);
   return newTask;
@@ -837,6 +863,28 @@ export async function updateTaskStatus(taskId, newStatus, userId, blockerText = 
       verified: true,
       timestamp: new Date().toISOString(),
     });
+
+    const creatorId = data.tasks[taskIndex].createdById;
+    if (creatorId && userId && creatorId !== userId) {
+      if (!data.notifications) data.notifications = [];
+      const actor = data.users.find(u => u.id === userId);
+      data.notifications.unshift({
+        id: `notif-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        userId: creatorId,
+        title: `Task Update (${newStatus}): ${data.tasks[taskIndex].title}`,
+        message: `${actor?.name || 'Teammate'} updated "${data.tasks[taskIndex].title}" to ${newStatus}${cleanNote ? `: ${cleanNote}` : ''}.`,
+        type: 'TASK_STATUS_UPDATED',
+        link: `/teams/${data.tasks[taskIndex].teamId}/tasks`,
+        data: JSON.stringify({
+          taskId,
+          teamId: data.tasks[taskIndex].teamId,
+          status: newStatus,
+          statusNote: cleanNote,
+        }),
+        read: false,
+        createdAt: new Date().toISOString(),
+      });
+    }
   }
 
   writeData(data);
@@ -1154,6 +1202,10 @@ export async function logAudit({ userId, action, entityType, entityId, details }
  * Validates team existence, capacity, membership status, and prevents duplicate pending requests.
  * Automatically notifies the team owner / project lead.
  */
+function isBusinessRuleError(err) {
+  return /already|capacity|unauthorized|not found|pending|invalid|must be|only the/i.test(err?.message || '');
+}
+
 export async function createJoinRequest({ teamId, userId, message = '' }) {
   if (!teamId || !userId) {
     throw new Error('teamId and userId are required to submit a join request');
@@ -1169,10 +1221,10 @@ export async function createJoinRequest({ teamId, userId, message = '' }) {
     try {
       return await supabaseDb.createTeamJoinRequest({ teamId, userId, message });
     } catch (err) {
-      if (err.message && !err.message.includes('DATABASE_URL')) {
+      if (isBusinessRuleError(err)) {
         throw err;
       }
-      // Fall through to memory fallback if DB unreachable
+      console.warn('Supabase createTeamJoinRequest failed, falling back to local store:', err.message);
     }
   }
 
@@ -1271,9 +1323,10 @@ export async function respondToJoinRequest({ requestId, approverId, decision }) 
     try {
       return await supabaseDb.respondToJoinRequest({ requestId, approverId, decision: normalizedDecision });
     } catch (err) {
-      if (err.message && !err.message.includes('DATABASE_URL')) {
+      if (isBusinessRuleError(err)) {
         throw err;
       }
+      console.warn('Supabase respondToJoinRequest failed, falling back to local store:', err.message);
     }
   }
 
@@ -1502,15 +1555,56 @@ export async function createTeamInvitation({ teamId, inviterId, inviteeId, role 
     try {
       return await supabaseDb.createTeamInvitation({ teamId, inviterId, inviteeId, role });
     } catch (err) {
-      if (err.message && !err.message.includes('DATABASE_URL')) {
+      if (isBusinessRuleError(err)) {
         throw err;
       }
+      console.warn('Supabase createTeamInvitation failed, falling back to local store:', err.message);
     }
   }
 
-  const team = await getTeamById(teamId);
+  const data = readData();
+  const team = data.teams.find(t => t.id === teamId);
+  if (!team) throw new Error('Target team not found');
+  const project = data.projects.find(p => p.id === team.projectId);
+  const inviter = data.users.find(u => u.id === inviterId);
+  const invitee = data.users.find(u => u.id === inviteeId);
+  if (!invitee) throw new Error('Invited user not found');
+
+  if ((team.memberships || []).some(m => m.userId === inviteeId)) {
+    throw new Error(`${invitee.name} is already a member of this team`);
+  }
+
   if (!data.notifications) data.notifications = [];
-  const notifId = `notif-${Date.now()}`;
+  const existingPending = data.notifications.find(n => {
+    if (n.userId !== inviteeId || n.type !== 'PROJECT_INVITATION') return false;
+    try {
+      const p = JSON.parse(n.data || '{}');
+      return p.teamId === teamId && p.status === 'PENDING';
+    } catch {
+      return false;
+    }
+  });
+  if (existingPending) {
+    throw new Error(`An active invitation has already been sent to ${invitee.name}`);
+  }
+
+  const invitationId = `inv-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+  const invitationData = {
+    invitationId,
+    teamId,
+    teamName: team.name,
+    projectId: project?.id,
+    projectTitle: project?.title || 'Capstone Project',
+    inviterId,
+    inviterName: inviter?.name || 'Project Lead',
+    inviterAvatar: inviter?.avatarUrl || null,
+    role,
+    status: 'PENDING',
+  };
+  const notificationTitle = `Team Invitation: ${project?.title || team.name}`;
+  const notificationMessage = `${inviter?.name || 'Project Lead'} invited you to join ${team.name} as ${role}.`;
+
+  const notifId = `notif-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
   const newNotif = {
     id: notifId,
     userId: inviteeId,
@@ -1552,9 +1646,10 @@ export async function respondToTeamInvitation({ invitationId, userId, decision }
     try {
       return await supabaseDb.respondToTeamInvitation({ invitationId, userId, decision: normalizedDecision });
     } catch (err) {
-      if (err.message && !err.message.includes('DATABASE_URL')) {
+      if (isBusinessRuleError(err)) {
         throw err;
       }
+      console.warn('Supabase respondToTeamInvitation failed, falling back to local store:', err.message);
     }
   }
 

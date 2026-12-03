@@ -23,19 +23,14 @@ export default function SettingsPage() {
   };
 
   return (
-    <div style={{ padding: '40px 0 80px 0' }}>
+    <div style={{ padding: '28px 0 64px 0' }}>
       <div className="container" style={{ maxWidth: '720px' }}>
-        <div style={{ marginBottom: '28px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
-            <span>Account</span>
-            <span>/</span>
-            <span style={{ color: 'var(--primary)', fontWeight: '600' }}>Preferences</span>
-          </div>
-          <h1 style={{ fontSize: '2rem', fontWeight: '800', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-            Account & Collaboration Settings
+        <div style={{ paddingBottom: '18px', borderBottom: '1px solid var(--border-light)', marginBottom: '20px' }}>
+          <h1 style={{ fontSize: '1.55rem', fontWeight: '700', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+            Account &amp; Notification Settings
           </h1>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-            Manage notification preferences and team communication protocols.
+          <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginTop: '3px' }}>
+            Manage notification preferences and team communication settings.
           </p>
         </div>
 

@@ -1,17 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
-  User,
-  Sparkles,
   Save,
   CheckCircle2,
-  Calendar,
-  Clock,
   Plus,
   Trash2,
-  Layers,
-  BookOpen,
 } from 'lucide-react';
 import AvatarUploader from '@/components/common/AvatarUploader';
 
@@ -22,7 +17,6 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
 
-  // Form states
   const [name, setName] = useState('');
   const [department, setDepartment] = useState('Computer Science');
   const [academicYear, setAcademicYear] = useState(3);
@@ -34,10 +28,7 @@ export default function ProfilePage() {
   const [interestsText, setInterestsText] = useState('Web Development, AI/ML, Cloud');
   const [preferredRolesText, setPreferredRolesText] = useState('Full-Stack Developer, Project Lead');
 
-  // User skills
   const [skills, setSkills] = useState([]);
-
-  // Weekly availability slots: [{ dayOfWeek: 1, startHour: 14, endHour: 18 }]
   const [availability, setAvailability] = useState([]);
 
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -46,8 +37,8 @@ export default function ProfilePage() {
     async function loadData() {
       try {
         const [meRes, skillsRes] = await Promise.all([
-          fetch('/api/auth/me').then(r => r.json()),
-          fetch('/api/skills').then(r => r.json()),
+          fetch('/api/auth/me', { cache: 'no-store' }).then(r => r.json()),
+          fetch('/api/skills', { cache: 'no-store' }).then(r => r.json()),
         ]);
 
         if (skillsRes.skills) setAllSkills(skillsRes.skills);
@@ -68,19 +59,19 @@ export default function ProfilePage() {
 
           if (p.interests) {
             try {
-              const parsed = JSON.parse(p.interests);
-              setInterestsText(Array.isArray(parsed) ? parsed.join(', ') : p.interests);
+              const parsed = typeof p.interests === 'string' ? JSON.parse(p.interests) : p.interests;
+              setInterestsText(Array.isArray(parsed) ? parsed.join(', ') : String(p.interests));
             } catch {
-              setInterestsText(p.interests);
+              setInterestsText(String(p.interests));
             }
           }
 
           if (p.preferredRoles) {
             try {
-              const parsed = JSON.parse(p.preferredRoles);
-              setPreferredRolesText(Array.isArray(parsed) ? parsed.join(', ') : p.preferredRoles);
+              const parsed = typeof p.preferredRoles === 'string' ? JSON.parse(p.preferredRoles) : p.preferredRoles;
+              setPreferredRolesText(Array.isArray(parsed) ? parsed.join(', ') : String(p.preferredRoles));
             } catch {
-              setPreferredRolesText(p.preferredRoles);
+              setPreferredRolesText(String(p.preferredRoles));
             }
           }
 
@@ -173,7 +164,7 @@ export default function ProfilePage() {
             window.dispatchEvent(new CustomEvent('teamsync-user-updated', { detail: data.user }));
           }
         }
-        setSuccessMessage('Profile and competency credentials successfully updated!');
+        setSuccessMessage('Profile saved.');
         setTimeout(() => setSuccessMessage(''), 4000);
       }
     } catch (err) {
@@ -185,56 +176,64 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="container" style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)' }}>
-        Loading student competency profile...
+      <div className="container" style={{ padding: '56px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+        Loading profile...
       </div>
     );
   }
 
   return (
-    <div style={{ padding: '40px 0 80px 0' }}>
+    <div style={{ padding: '28px 0 64px 0' }}>
       <div className="container" style={{ maxWidth: '860px' }}>
-        {/* Header */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '16px', marginBottom: '28px' }}>
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '16px',
+          paddingBottom: '18px',
+          borderBottom: '1px solid var(--border-light)',
+          marginBottom: '20px',
+        }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
-              <span>Account</span>
-              <span>/</span>
-              <span style={{ color: 'var(--primary)', fontWeight: '600' }}>Student Competency Profile</span>
-            </div>
-            <h1 style={{ fontSize: '2rem', fontWeight: '800', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-              Competency & Availability Profile
+            <h1 style={{ fontSize: '1.55rem', fontWeight: '700', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+              Student Profile &amp; Availability
             </h1>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-              These attributes are evaluated directly by TeamSync AI to match you with compatible capstone cohorts.
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginTop: '3px' }}>
+              Keep your skills, proficiency levels, interests, and weekly hours up to date for project matching.
             </p>
           </div>
 
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="btn btn-primary"
-            style={{ padding: '10px 20px' }}
-          >
-            <Save size={16} />
-            <span>{saving ? 'Saving...' : 'Save Profile'}</span>
+          <button onClick={handleSave} disabled={saving} className="btn btn-primary">
+            <Save size={15} />
+            <span>{saving ? 'Saving...' : 'Save Changes'}</span>
           </button>
         </div>
+
+        {!user && (
+          <div className="card" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+              Sign in to edit and save your student profile.
+            </span>
+            <Link href="/login?redirect=/profile" className="btn btn-primary">Sign in</Link>
+          </div>
+        )}
 
         {successMessage && (
           <div style={{
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '12px 16px',
+            padding: '10px 14px',
             backgroundColor: 'var(--success-bg)',
             color: 'var(--success)',
             border: '1px solid var(--success-border)',
-            borderRadius: 'var(--radius-md)',
-            marginBottom: '24px',
-            fontSize: '0.9rem',
+            borderRadius: '6px',
+            marginBottom: '18px',
+            fontSize: '0.85rem',
+            fontWeight: '500',
           }}>
-            <CheckCircle2 size={18} />
+            <CheckCircle2 size={15} />
             <span>{successMessage}</span>
           </div>
         )}
@@ -246,30 +245,20 @@ export default function ProfilePage() {
           />
         )}
 
-        <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {/* General Information Card */}
-          <div className="card" style={{ padding: '24px' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '18px' }}>Academic & Personal Background</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {/* General Info */}
+          <div className="card" style={{ padding: '20px' }}>
+            <h2 style={{ fontSize: '1rem', fontWeight: '600', marginBottom: '14px' }}>Basic Information</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Full Name</label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={e => setName(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-                />
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Full Name</label>
+                <input type="text" required value={name} onChange={e => setName(e.target.value)} />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Academic Department</label>
-                  <select
-                    value={department}
-                    onChange={e => setDepartment(e.target.value)}
-                    style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-                  >
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Department</label>
+                  <select value={department} onChange={e => setDepartment(e.target.value)}>
                     <option value="Computer Science">Computer Science</option>
                     <option value="Data Science">Data Science</option>
                     <option value="Information Technology">Information Technology</option>
@@ -279,53 +268,43 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Academic Year</label>
-                  <select
-                    value={academicYear}
-                    onChange={e => setAcademicYear(Number(e.target.value))}
-                    style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-                  >
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Academic Year</label>
+                  <select value={academicYear} onChange={e => setAcademicYear(Number(e.target.value))}>
                     <option value="1">Year 1 (Freshman)</option>
                     <option value="2">Year 2 (Sophomore)</option>
                     <option value="3">Year 3 (Junior)</option>
-                    <option value="4">Year 4 (Senior / Final)</option>
+                    <option value="4">Year 4 (Senior)</option>
+                    <option value="5">Graduate</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Short Introduction & Bio</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Short Bio</label>
                 <textarea
                   rows="3"
-                  placeholder="Summarize your background, interests, and collaborative strengths..."
+                  placeholder="Summarize your technical background and project interests..."
                   value={bio}
                   onChange={e => setBio(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
                 />
               </div>
             </div>
           </div>
 
-          {/* Technical Skills & Proficiencies */}
-          <div className="card" style={{ padding: '24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          {/* Skills */}
+          <div className="card" style={{ padding: '20px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '700' }}>Skills & Proficiencies (Factor S: 40%)</h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Assessed for Skill Coverage (S) and peer mentoring optimization</p>
+                <h2 style={{ fontSize: '1rem', fontWeight: '600' }}>Skills &amp; Proficiency</h2>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Used for project skill matching (1 = Beginner, 5 = Expert)</p>
               </div>
-
-              <button
-                type="button"
-                onClick={handleAddSkill}
-                className="btn btn-secondary"
-                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-              >
-                <Plus size={14} />
+              <button type="button" onClick={handleAddSkill} className="btn btn-secondary" style={{ padding: '6px 10px', fontSize: '0.78rem' }}>
+                <Plus size={13} />
                 <span>Add Skill</span>
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
               {skills.map(sk => {
                 const skillObj = allSkills.find(s => s.id === sk.skillId);
                 return (
@@ -335,35 +314,35 @@ export default function ProfilePage() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      padding: '10px 14px',
-                      backgroundColor: 'var(--bg-subtle)',
-                      borderRadius: 'var(--radius-md)',
+                      padding: '8px 12px',
+                      backgroundColor: 'var(--bg-page)',
+                      borderRadius: '6px',
                       border: '1px solid var(--border-light)',
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: '600', fontSize: '0.875rem' }}>{skillObj?.name || sk.skillId}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{skillObj?.category}</div>
+                      <div style={{ fontWeight: '600', fontSize: '0.85rem' }}>{skillObj?.name || sk.skillId}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{skillObj?.category}</div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <select
                         value={sk.level}
                         onChange={e => handleSkillLevelChange(sk.skillId, e.target.value)}
-                        style={{ padding: '4px 8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)', fontSize: '0.8rem' }}
+                        style={{ width: 'auto', padding: '4px 8px', fontSize: '0.78rem' }}
                       >
-                        <option value="1">Lvl 1 (Beginner)</option>
-                        <option value="2">Lvl 2 (Novice)</option>
-                        <option value="3">Lvl 3 (Competent)</option>
-                        <option value="4">Lvl 4 (Proficient)</option>
-                        <option value="5">Lvl 5 (Expert)</option>
+                        <option value="1">L1</option>
+                        <option value="2">L2</option>
+                        <option value="3">L3</option>
+                        <option value="4">L4</option>
+                        <option value="5">L5</option>
                       </select>
 
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(sk.skillId)}
-                        style={{ color: 'var(--danger)', cursor: 'pointer', padding: '4px' }}
-                        title="Remove"
+                        style={{ color: 'var(--danger)', padding: '4px' }}
+                        title="Remove skill"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -374,64 +353,47 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Weekly Availability Schedule Grid */}
-          <div className="card" style={{ padding: '24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          {/* Weekly Availability */}
+          <div className="card" style={{ padding: '20px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '700' }}>Weekly Availability Schedule (Factor A: 25%)</h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Evaluated to determine shared overlap sync hours with teammates</p>
+                <h2 style={{ fontSize: '1rem', fontWeight: '600' }}>Weekly Availability</h2>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Used to calculate schedule overlap with teammates</p>
               </div>
-
-              <button
-                type="button"
-                onClick={handleAddSlot}
-                className="btn btn-secondary"
-                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-              >
-                <Plus size={14} />
-                <span>Add Time Slot</span>
+              <button type="button" onClick={handleAddSlot} className="btn btn-secondary" style={{ padding: '6px 10px', fontSize: '0.78rem' }}>
+                <Plus size={13} />
+                <span>Add Slot</span>
               </button>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {availability.map((slot, idx) => (
                 <div
                   key={idx}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '2fr 1.5fr 1.5fr auto',
-                    gap: '10px',
+                    gridTemplateColumns: '2fr 1.2fr 1.2fr 36px',
+                    gap: '8px',
                     alignItems: 'center',
-                    padding: '8px 12px',
-                    backgroundColor: 'var(--bg-subtle)',
-                    borderRadius: 'var(--radius-md)',
+                    padding: '8px 10px',
+                    backgroundColor: 'var(--bg-page)',
+                    border: '1px solid var(--border-light)',
+                    borderRadius: '6px',
                   }}
                 >
-                  <select
-                    value={slot.dayOfWeek}
-                    onChange={e => handleSlotChange(idx, 'dayOfWeek', e.target.value)}
-                    style={{ padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)' }}
-                  >
+                  <select value={slot.dayOfWeek} onChange={e => handleSlotChange(idx, 'dayOfWeek', e.target.value)}>
                     {DAYS.map((d, i) => (
                       <option key={i} value={i}>{d}</option>
                     ))}
                   </select>
 
-                  <select
-                    value={slot.startHour}
-                    onChange={e => handleSlotChange(idx, 'startHour', e.target.value)}
-                    style={{ padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)' }}
-                  >
+                  <select value={slot.startHour} onChange={e => handleSlotChange(idx, 'startHour', e.target.value)}>
                     {Array.from({ length: 24 }).map((_, h) => (
                       <option key={h} value={h}>{h}:00</option>
                     ))}
                   </select>
 
-                  <select
-                    value={slot.endHour}
-                    onChange={e => handleSlotChange(idx, 'endHour', e.target.value)}
-                    style={{ padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)' }}
-                  >
+                  <select value={slot.endHour} onChange={e => handleSlotChange(idx, 'endHour', e.target.value)}>
                     {Array.from({ length: 24 }).map((_, h) => (
                       <option key={h + 1} value={h + 1}>{h + 1}:00</option>
                     ))}
@@ -440,80 +402,63 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveSlot(idx)}
-                    style={{ color: 'var(--danger)', cursor: 'pointer', padding: '6px' }}
+                    style={{ color: 'var(--danger)', padding: '6px', display: 'flex', justifyContent: 'center' }}
                     title="Remove slot"
                   >
-                    <Trash2 size={16} />
+                    <Trash2 size={15} />
                   </button>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Interests, Roles & Workload Capacity */}
-          <div className="card" style={{ padding: '24px' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '18px' }}>Project Preferences & Capacity</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {/* Interests & Capacity */}
+          <div className="card" style={{ padding: '20px' }}>
+            <h2 style={{ fontSize: '1rem', fontWeight: '600', marginBottom: '14px' }}>Interests, Roles &amp; Capacity</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>
-                  Project Domain Interests (Comma-separated)
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>
+                  Domain Interests (comma-separated)
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Web Development, AI/ML, FinTech, Robotics"
+                  placeholder="e.g. Web Development, AI/ML, FinTech"
                   value={interestsText}
                   onChange={e => setInterestsText(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>
-                  Preferred Roles (Comma-separated)
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>
+                  Preferred Roles (comma-separated)
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Project Lead, Frontend Lead, Backend Developer, UI/UX Designer"
+                  placeholder="e.g. Project Lead, Frontend Lead, Backend Developer"
                   value={preferredRolesText}
                   onChange={e => setPreferredRolesText(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Weekly Availability (hrs/wk)</label>
-                  <input
-                    type="number"
-                    min="5"
-                    max="40"
-                    value={weeklyAvailabilityHours}
-                    onChange={e => setWeeklyAvailabilityHours(Number(e.target.value))}
-                    style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-                  />
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Weekly Availability (hrs/wk)</label>
+                  <input type="number" min="5" max="40" value={weeklyAvailabilityHours} onChange={e => setWeeklyAvailabilityHours(Number(e.target.value))} />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Max Workload Capacity (hrs/wk)</label>
-                  <input
-                    type="number"
-                    min="5"
-                    max="50"
-                    value={workloadCapacity}
-                    onChange={e => setWorkloadCapacity(Number(e.target.value))}
-                    style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
-                  />
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>Max Workload Capacity (hrs/wk)</label>
+                  <input type="number" min="5" max="50" value={workloadCapacity} onChange={e => setWorkloadCapacity(Number(e.target.value))} />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '4px' }}>Current External Commitments</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', marginBottom: '5px' }}>External Commitments</label>
                 <input
                   type="text"
-                  placeholder="e.g. 2 courses, part-time TA (prevents overload warnings in matching)"
+                  placeholder="e.g. 2 courses, part-time lab assistant"
                   value={currentCommitments}
                   onChange={e => setCurrentCommitments(e.target.value)}
-                  style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}
                 />
               </div>
             </div>

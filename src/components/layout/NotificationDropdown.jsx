@@ -179,15 +179,15 @@ export default function NotificationDropdown() {
           if (!isOpen) fetchNotifications();
         }}
         style={{
-          width: '38px',
-          height: '38px',
-          borderRadius: '50%',
-          backgroundColor: isOpen ? '#fbf0eb' : 'rgba(255, 255, 255, 0.95)',
-          border: `1px solid ${isOpen ? '#c25e38' : '#d6cfc5'}`,
+          width: '34px',
+          height: '34px',
+          borderRadius: '6px',
+          backgroundColor: isOpen ? 'var(--primary-light)' : '#ffffff',
+          border: `1px solid ${isOpen ? 'var(--primary)' : 'var(--border-light)'}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: isOpen ? '#c25e38' : '#57534e',
+          color: isOpen ? 'var(--primary)' : 'var(--text-secondary)',
           cursor: 'pointer',
           position: 'relative',
           transition: 'all var(--transition-fast)',
@@ -195,50 +195,48 @@ export default function NotificationDropdown() {
         title="Notifications"
         aria-label="View notifications"
       >
-        <Bell size={18} />
+        <Bell size={16} />
 
         {/* Unread / Pending Notification Badge */}
         {unreadCount > 0 && (
           <span style={{
             position: 'absolute',
-            top: '-3px',
-            right: '-3px',
-            minWidth: '18px',
-            height: '18px',
+            top: '-4px',
+            right: '-4px',
+            minWidth: '17px',
+            height: '17px',
             padding: '0 4px',
             borderRadius: '9999px',
-            backgroundColor: '#c25e38',
+            backgroundColor: 'var(--primary)',
             color: '#ffffff',
-            fontSize: '0.675rem',
-            fontWeight: '800',
+            fontSize: '0.65rem',
+            fontWeight: '700',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             border: '2px solid #ffffff',
-            boxShadow: '0 2px 4px rgba(194, 94, 56, 0.3)',
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
-      {/* Modern Frosted Notification Dropdown Pane */}
+      {/* Notification Dropdown Pane */}
       {isOpen && (
         <div style={{
           position: 'absolute',
-          top: '48px',
+          top: '42px',
           right: '0',
           width: 'clamp(320px, 92vw, 420px)',
           maxHeight: '80vh',
           backgroundColor: '#ffffff',
-          borderRadius: '16px',
-          border: '1px solid #e7e2da',
-          boxShadow: '0 16px 40px -8px rgba(28, 25, 23, 0.16)',
+          borderRadius: '8px',
+          border: '1px solid var(--border-medium)',
+          boxShadow: 'var(--shadow-lg)',
           zIndex: 100,
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          animation: 'fadeIn 150ms ease-out',
         }}>
           {/* Dropdown Header */}
           <div style={{

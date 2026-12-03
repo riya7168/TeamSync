@@ -36,7 +36,6 @@ export default function Navbar() {
       });
 
       if (!res.ok) {
-        // Retry once on transient 5xx dev recompile errors without dropping UI auth
         if (retryCount < 1) {
           setTimeout(() => loadSession(retryCount + 1), 400);
           return;
@@ -73,8 +72,6 @@ export default function Navbar() {
     }
   }, []);
 
-  // Hydrate immediately from sessionStorage cache so navigation never flashes logged out,
-  // then verify live session with /api/auth/me
   useEffect(() => {
     try {
       const cached = sessionStorage.getItem(SESSION_CACHE_KEY);
@@ -126,7 +123,6 @@ export default function Navbar() {
     }
   };
 
-  // Hide global navbar on dedicated auth split-screen pages
   if (pathname === '/login' || pathname === '/register') {
     return null;
   }
@@ -173,76 +169,59 @@ export default function Navbar() {
       position: 'sticky',
       top: 0,
       zIndex: 50,
-      backgroundColor: 'rgba(248, 246, 241, 0.92)',
-      backdropFilter: 'blur(16px)',
-      WebkitBackdropFilter: 'blur(16px)',
-      borderBottom: '1px solid rgba(214, 207, 197, 0.7)',
-      boxShadow: '0 2px 12px rgba(28, 25, 23, 0.03)',
+      backgroundColor: 'var(--bg-card)',
+      borderBottom: '1px solid var(--border-light)',
       width: '100%',
     }}>
-      {/* Fluid Full-Width Container: anchors brand to left corner and login/auth to right corner */}
       <div style={{
         width: '100%',
+        maxWidth: 'var(--max-width-content)',
+        margin: '0 auto',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        height: '68px',
-        padding: '0 clamp(16px, 3.5vw, 48px)',
+        height: '58px',
+        padding: '0 24px',
         boxSizing: 'border-box',
       }}>
-        {/* Brand Logo anchored to Left Corner */}
-        <Link href="/" style={{
-          display: 'flex',
-          alignItems: 'center',
-          flexShrink: 0,
-        }}>
-          <Logo size={32} textSize="1.25rem" />
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+            <Logo size={26} textSize="1rem" />
+          </Link>
 
-        {/* Spacious Centered Navigation Links */}
-        <nav style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-        }} className="desktop-nav">
-          {navLinks.map((link) => {
-            const Icon = link.icon;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`nav-link ${link.active ? 'active' : ''}`}
-                style={{
-                  fontSize: '0.875rem',
-                  padding: '8px 16px',
-                  borderRadius: '9999px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  whiteSpace: 'nowrap',
-                  fontWeight: link.active ? '700' : '500',
-                  color: link.active ? '#c25e38' : '#57534e',
-                  backgroundColor: link.active ? 'rgba(194, 94, 56, 0.1)' : 'transparent',
-                  transition: 'all var(--transition-fast)',
-                }}
-              >
-                <Icon size={16} style={{ opacity: link.active ? 1 : 0.8 }} />
-                <span>{link.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
+          <nav style={{ display: 'flex', alignItems: 'center', gap: '4px' }} className="desktop-nav">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link ${link.active ? 'active' : ''}`}
+                  style={{
+                    fontSize: '0.84rem',
+                    padding: '6px 10px',
+                    borderRadius: '6px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    whiteSpace: 'nowrap',
+                    fontWeight: link.active ? '600' : '500',
+                    color: link.active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    backgroundColor: link.active ? 'var(--bg-subtle)' : 'transparent',
+                  }}
+                >
+                  <Icon size={15} strokeWidth={1.8} style={{ color: link.active ? 'var(--primary)' : 'currentColor' }} />
+                  <span>{link.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
-        {/* Right Auth / Profile Controls anchored to Right Corner */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          flexShrink: 0,
-        }}>
-          {/* Desktop Auth Controls */}
+        {/* Right Auth Controls */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
           {user ? (
-            <div className="desktop-auth" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="desktop-auth" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <NotificationDropdown />
 
               <Link
@@ -250,20 +229,27 @@ export default function Navbar() {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  padding: '6px 13px',
-                  borderRadius: '9999px',
-                  background: 'rgba(255, 255, 255, 0.95)',
-                  border: '1px solid #d6cfc5',
-                  color: '#1c1917',
-                  fontWeight: '600',
-                  fontSize: '0.825rem',
+                  gap: '7px',
+                  padding: '4px 10px 4px 5px',
+                  borderRadius: '6px',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-light)',
+                  color: 'var(--text-primary)',
+                  fontWeight: '500',
+                  fontSize: '0.82rem',
                 }}
               >
-                <UserAvatar user={user} size={24} />
+                <UserAvatar user={user} size={22} />
                 <span>{user.name.split(' ')[0]}</span>
-                <span className="badge badge-primary" style={{ fontSize: '0.65rem', padding: '2px 6px' }}>
-                  {user.role}
+                <span style={{
+                  fontSize: '0.66rem',
+                  fontWeight: '600',
+                  color: 'var(--text-muted)',
+                  background: 'var(--bg-subtle)',
+                  padding: '2px 5px',
+                  borderRadius: '4px',
+                }}>
+                  {user.role === 'PROJECT_OWNER' ? 'OWNER' : user.role}
                 </span>
               </Link>
 
@@ -271,58 +257,42 @@ export default function Navbar() {
                 onClick={handleLogout}
                 className="btn btn-secondary"
                 style={{
-                  padding: '7px 14px',
+                  padding: '6px 11px',
                   fontSize: '0.8rem',
-                  borderRadius: '9999px',
+                  borderRadius: '6px',
                   gap: '5px',
                 }}
-                title="Log Out"
+                title="Sign Out"
               >
                 <LogOut size={13} />
                 <span>Sign Out</span>
               </button>
             </div>
           ) : !loading ? (
-            <div className="desktop-auth" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="desktop-auth" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Link
                 href="/login"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '8px 16px',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  color: '#57534e',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'all var(--transition-fast)',
-                }}
+                className="btn btn-ghost"
+                style={{ padding: '6px 12px', fontSize: '0.84rem' }}
               >
-                <LogIn size={15} />
+                <LogIn size={14} />
                 <span>Sign In</span>
               </Link>
 
               <Link
                 href="/register"
                 className="btn btn-primary"
-                style={{
-                  padding: '8px 18px',
-                  fontSize: '0.875rem',
-                  borderRadius: '9999px',
-                  gap: '6px',
-                  whiteSpace: 'nowrap',
-                }}
+                style={{ padding: '6px 14px', fontSize: '0.84rem' }}
               >
-                <UserPlus size={15} />
-                <span>Get Started</span>
+                <UserPlus size={14} />
+                <span>Create Account</span>
               </Link>
             </div>
           ) : (
-            <div style={{ width: '120px', height: '34px', borderRadius: '9999px', backgroundColor: 'rgba(214, 207, 197, 0.35)' }} />
+            <div style={{ width: '110px', height: '30px', borderRadius: '6px', backgroundColor: 'var(--bg-subtle)' }} />
           )}
 
-          {/* Compact Mobile/Tablet Auth Bar (always shows Notification Bell + User Pill on <= 768px) */}
+          {/* Compact Mobile Auth Bar (<= 768px) */}
           {user && (
             <div className="mobile-notif-btn" style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
               <NotificationDropdown />
@@ -332,32 +302,32 @@ export default function Navbar() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '4px 10px 4px 5px',
-                  borderRadius: '9999px',
-                  background: 'rgba(255, 255, 255, 0.95)',
-                  border: '1px solid #d6cfc5',
-                  color: '#1c1917',
-                  fontWeight: '600',
+                  padding: '4px 8px 4px 5px',
+                  borderRadius: '6px',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-light)',
+                  color: 'var(--text-primary)',
+                  fontWeight: '500',
                   fontSize: '0.78rem',
                 }}
                 title={`${user.name} (${user.role})`}
               >
-                <UserAvatar user={user} size={24} />
+                <UserAvatar user={user} size={22} />
                 <span>{user.name.split(' ')[0]}</span>
               </Link>
             </div>
           )}
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="mobile-menu-btn"
             style={{
               display: 'none',
-              padding: '7px',
-              borderRadius: '8px',
-              color: '#1c1917',
-              background: '#f2eee6',
+              padding: '6px',
+              borderRadius: '6px',
+              color: 'var(--text-primary)',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border-light)',
             }}
             aria-label="Toggle Navigation Menu"
           >
@@ -369,13 +339,12 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div style={{
-          borderTop: '1px solid #e7e2da',
-          background: 'rgba(255, 253, 250, 0.98)',
-          backdropFilter: 'blur(20px)',
-          padding: '16px 24px 24px 24px',
+          borderTop: '1px solid var(--border-light)',
+          background: 'var(--bg-card)',
+          padding: '12px 16px 20px 16px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '10px',
+          gap: '4px',
         }}>
           {navLinks.map((link) => {
             const Icon = link.icon;
@@ -388,20 +357,21 @@ export default function Navbar() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
-                  padding: '12px 14px',
-                  borderRadius: 'var(--radius-md)',
-                  fontWeight: link.active ? '700' : '500',
-                  color: link.active ? '#c25e38' : '#57534e',
-                  backgroundColor: link.active ? 'rgba(194, 94, 56, 0.09)' : 'transparent',
+                  padding: '10px 12px',
+                  borderRadius: '6px',
+                  fontSize: '0.9rem',
+                  fontWeight: link.active ? '600' : '500',
+                  color: link.active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  backgroundColor: link.active ? 'var(--bg-subtle)' : 'transparent',
                 }}
               >
-                <Icon size={18} />
+                <Icon size={16} style={{ color: link.active ? 'var(--primary)' : 'currentColor' }} />
                 <span>{link.label}</span>
               </Link>
             );
           })}
 
-          <div style={{ borderTop: '1px solid #e7e2da', paddingTop: '12px', marginTop: '4px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '12px', marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {user ? (
               <>
                 <Link
@@ -411,36 +381,36 @@ export default function Navbar() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '10px',
-                    padding: '10px 12px',
-                    borderRadius: 'var(--radius-md)',
-                    background: '#ffffff',
-                    border: '1px solid #e7e2da',
-                    color: '#1c1917',
-                    fontWeight: '600',
+                    padding: '9px 12px',
+                    borderRadius: '6px',
+                    background: 'var(--bg-page)',
+                    border: '1px solid var(--border-light)',
+                    color: 'var(--text-primary)',
+                    fontWeight: '500',
                     fontSize: '0.875rem',
                   }}
                 >
-                  <UserAvatar user={user} size={28} />
+                  <UserAvatar user={user} size={24} />
                   <span>{user.name}</span>
-                  <span className="badge badge-primary" style={{ marginLeft: 'auto', fontSize: '0.65rem' }}>
+                  <span className="badge badge-gray" style={{ marginLeft: 'auto', fontSize: '0.68rem' }}>
                     {user.role}
                   </span>
                 </Link>
                 <button
                   onClick={handleLogout}
                   className="btn btn-secondary"
-                  style={{ width: '100%', padding: '10px', borderRadius: 'var(--radius-md)' }}
+                  style={{ width: '100%', padding: '9px' }}
                 >
-                  <LogOut size={16} />
+                  <LogOut size={15} />
                   <span>Sign Out</span>
                 </button>
               </>
             ) : !loading ? (
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div style={{ display: 'flex', gap: '8px' }}>
                 <Link
                   href="/login"
                   className="btn btn-secondary"
-                  style={{ flex: 1, padding: '10px', borderRadius: 'var(--radius-md)' }}
+                  style={{ flex: 1 }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <LogIn size={15} />
@@ -449,11 +419,11 @@ export default function Navbar() {
                 <Link
                   href="/register"
                   className="btn btn-primary"
-                  style={{ flex: 1, padding: '10px', borderRadius: 'var(--radius-md)' }}
+                  style={{ flex: 1 }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <UserPlus size={15} />
-                  <span>Get Started</span>
+                  <span>Create Account</span>
                 </Link>
               </div>
             ) : null}
@@ -461,9 +431,8 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Responsive Style Overrides */}
       <style jsx global>{`
-        @media (max-width: 1120px) {
+        @media (max-width: 1080px) {
           .desktop-nav {
             display: none !important;
           }
